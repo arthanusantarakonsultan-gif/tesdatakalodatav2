@@ -1,0 +1,613 @@
+<!DOCTYPE html><html lang="id" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LarisData — Keyword per Produk</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="7abf474d916b0189===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'canvas': '#18181A',
+        'on-canvas': '#EAE7E1',
+        'sidebar': '#141416',
+        'on-sidebar': '#EAE7E1',
+        'surface': '#202023',
+        'on-surface': '#EAE7E1',
+        'on-surface-muted': '#A3A09A',
+        'surface-elevated': '#28282C',
+        'on-surface-elevated': '#EAE7E1',
+        'surface-hover': '#313136',
+        'border-subtle': '#2E2E33',
+        'primary': '#EAE7E1',
+        'on-primary': '#18181A',
+        'promo': '#F4A261',
+        'promo-container': '#362518',
+        'on-promo-container': '#F4A261',
+        'scrim': '#000000',
+        'success': '#4ADE80',
+        'on-success': '#052E16',
+        'error': '#F87171',
+        'on-error': '#450A0A',
+        'warning': '#FBBF24',
+        'on-warning': '#451A03',
+        'info': '#60A5FA',
+        'on-info': '#082F49',
+      },
+      borderRadius: {
+        'badge': '6px',
+        'control': '8px',
+        'card': '10px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'metric': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+        'metric-val': ['13px', { lineHeight: '18px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', fontWeight: '400' }],
+        'label-xs': ['10px', { lineHeight: '14px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'interactive': '150ms',
+        'preview-delay': '150ms',
+      },
+      transitionDelay: {
+        'interactive': '0ms',
+        'preview-delay': '300ms',
+      },
+      transitionTimingFunction: {
+        'interactive': 'ease-out',
+        'preview-delay': 'ease-out',
+      },
+    },
+  },
+};
+
+if (typeof document !== 'undefined') {
+  (function initLarisDataTheme() {
+    const STYLE_ID = 'larisdata-dual-mode-css';
+    if (!document.getElementById(STYLE_ID)) {
+      const style = document.createElement('style');
+      style.id = STYLE_ID;
+      style.textContent = `
+        html.dark body { background-color: #18181A; color: #EAE7E1; }
+        html.light body, html.light .bg-canvas { background-color: #F6F5F1 !important; color: #1F242A !important; }
+        html.light .bg-sidebar, html.light .bg-sidebar\\/90 { background-color: #FFFFFF !important; }
+        html.light .bg-surface, html.light .bg-surface\\/80, html.light .bg-surface\\/95 { background-color: #FFFFFF !important; }
+        html.light .bg-canvas\\/80, html.light .bg-canvas\\/85 { background-color: rgba(246, 245, 241, 0.92) !important; }
+        html.light .bg-surface-elevated, html.light .bg-surface-elevated\\/95 { background-color: #ECEAE4 !important; }
+        html.light .hover\\:bg-surface-elevated:hover, html.light .hover\\:bg-surface-hover:hover { background-color: #E2DFD7 !important; }
+        html.light .border-border-subtle { border-color: #DFDCD4 !important; }
+        html.light .text-on-canvas, html.light .text-on-surface, html.light .text-on-sidebar, html.light .text-on-surface-elevated { color: #1F242A !important; }
+        html.light .text-on-surface-muted, html.light .placeholder\\:text-on-surface-muted::placeholder { color: #555D68 !important; }
+        html.light .hover\\:text-on-surface:hover { color: #1F242A !important; }
+        html.light .bg-primary { background-color: #1F242A !important; }
+        html.light .text-on-primary { color: #F6F5F1 !important; }
+        html.light .bg-promo-container { background-color: #FEF3C7 !important; }
+        html.light .text-promo { color: #B45309 !important; }
+        html.light .bg-promo { background-color: #C2410C !important; color: #FFFFFF !important; }
+        html.light .border-promo\\/30, html.light .border-promo\\/40, html.light .border-promo\\/50 { border-color: rgba(180, 83, 9, 0.35) !important; }
+        html.light .text-success { color: #15803D !important; }
+        html.light .bg-on-success\\/25, html.light .bg-on-success\\/40 { background-color: #DCFCE7 !important; }
+        html.light .text-error { color: #B91C1C !important; }
+        html.light .bg-on-error\\/20, html.light .bg-on-error\\/30, html.light .bg-on-error\\/40 { background-color: #FEE2E2 !important; }
+        html.light .text-warning { color: #B45309 !important; }
+        html.light .bg-gradient-to-t .text-on-surface,
+        html.light .bg-scrim\\/60.text-on-surface,
+        html.light .bg-scrim\\/75.text-on-surface,
+        html.light .bg-scrim\\/85.text-on-surface { color: #F8FAFC !important; }
+        html.light .bg-scrim\\/70.text-promo,
+        html.light .bg-scrim\\/75.text-promo,
+        html.light .bg-scrim\\/80.text-promo,
+        html.light .bg-scrim\\/85.text-promo { color: #F4A261 !important; }
+        html.light .bg-scrim\\/85.text-success { color: #4ADE80 !important; }
+        html.light .bg-scrim\\/85.text-warning { color: #FBBF24 !important; }
+        html.light .bg-scrim\\/85.text-error { color: #F87171 !important; }
+        html.light .bg-surface\\/90.text-on-surface { background-color: rgba(255, 255, 255, 0.94) !important; color: #1F242A !important; }
+        html.light input, html.light select, html.light textarea { color: #1F242A !important; }
+      `;
+      document.head.appendChild(style);
+    }
+
+    const applyTheme = (mode) => {
+      const root = document.documentElement;
+      if (mode === 'light') {
+        root.classList.remove('dark');
+        root.classList.add('light');
+      } else {
+        root.classList.remove('light');
+        root.classList.add('dark');
+      }
+      document.querySelectorAll('[data-theme-label]').forEach((el) => {
+        el.textContent = mode === 'light' ? 'Mode Gelap' : 'Mode Terang';
+      });
+      document.querySelectorAll('[data-theme-icon-sun]').forEach((el) => {
+        el.style.display = mode === 'light' ? 'none' : 'block';
+      });
+      document.querySelectorAll('[data-theme-icon-moon]').forEach((el) => {
+        el.style.display = mode === 'light' ? 'block' : 'none';
+      });
+    };
+
+    const saved = (() => {
+      try {
+        return localStorage.getItem('larisdata_theme') || localStorage.getItem('larisin_theme');
+      } catch { return null; }
+    })();
+    applyTheme(saved === 'light' ? 'light' : 'dark');
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const current = document.documentElement.classList.contains('light') ? 'light' : 'dark';
+      applyTheme(current);
+      document.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-theme-toggle]');
+        if (!btn) return;
+        const next = document.documentElement.classList.contains('light') ? 'dark' : 'light';
+        try { localStorage.setItem('larisdata_theme', next); } catch {}
+        applyTheme(next);
+      });
+    });
+  })();
+}
+
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    [hidden] { display: none !important; }
+    * { scrollbar-width: thin; scrollbar-color: #2E2E2E #1A1A1A; }
+  </style>
+</head>
+<body class="bg-canvas text-on-canvas font-body min-h-screen antialiased selection:bg-promo-container selection:text-promo">
+  <div class="min-h-screen flex bg-canvas text-on-canvas">
+    <!-- Left Sidebar -->
+    <aside id="app-sidebar" class="w-[236px] bg-sidebar border-r border-border-subtle min-h-screen shrink-0 hidden lg:flex flex-col sticky top-0 h-screen">
+      <div class="h-14 px-lg flex items-center justify-between border-b border-border-subtle shrink-0">
+        <a href="../jelajahi-desktop/JelajahiDesktop.html" class="inline-flex items-center gap-sm text-on-sidebar min-w-0">
+          <svg class="w-7 h-7 shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="8" class="fill-promo-container"></rect><rect x="0.5" y="0.5" width="31" height="31" rx="7.5" class="stroke-promo/40"></rect><path d="M9 21V15M14 21V11M19 21V13M23 9L18 14L14 11L9 16" class="stroke-promo" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="23" cy="9" r="2" class="fill-promo"></circle></svg>
+          <span class="font-headline text-headline-sm tracking-tight truncate">Laris<span class="text-promo">Data</span></span>
+        </a>
+        <span class="w-7 h-7 rounded-control border border-border-subtle bg-surface flex items-center justify-center text-on-surface-muted" title="Sidebar">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M9 3v18"></path></svg>
+        </span>
+      </div>
+      <nav aria-label="Navigasi Tools" class="flex-1 overflow-y-auto px-sm py-md flex flex-col gap-md text-label-md">
+        <div class="flex flex-col gap-xs">
+          <span class="px-sm py-xs text-label-xs uppercase tracking-wider text-on-surface-muted">MAIN MENU</span>
+          <a href="../jelajahi-desktop/JelajahiDesktop.html" class="flex items-center gap-sm min-h-9 px-sm rounded-control text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+            <span class="truncate">Beranda</span>
+          </a>
+        </div>
+        <div class="flex flex-col gap-xs">
+          <span class="px-sm py-xs text-label-xs uppercase tracking-wider text-on-surface-muted">RESEARCH TOOLS</span>
+          <a href="../jelajahi-desktop/JelajahiDesktop.html" class="flex items-center gap-sm min-h-9 px-sm rounded-control text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg>
+            <span class="truncate">Konten Trending</span>
+          </a>
+          <a href="../produk-trending/ProdukTrending.html" class="flex items-center gap-sm min-h-9 px-sm rounded-control text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path><path d="M3 6h18"></path></svg>
+            <span class="truncate">Produk Trending</span>
+          </a>
+          <a href="../keyword-volume/KeywordVolume.html" class="flex items-center gap-sm min-h-9 px-sm rounded-control text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3v18h18"></path><path d="M18 17V9"></path><path d="M13 17V5"></path><path d="M8 17v-3"></path></svg>
+            <span class="truncate">Keyword Volume</span>
+          </a>
+          <a href="../keyword-per-produk/KeywordPerProduk.html" aria-current="page" class="flex items-center gap-sm min-h-9 px-sm rounded-control bg-promo-container text-promo border border-promo/30 font-medium">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="4"></circle></svg>
+            <span class="truncate">Keyword per Produk</span>
+          </a>
+          <a href="../produk-view/ProdukView.html" class="flex items-center gap-sm min-h-9 px-sm rounded-control text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7V5a2 2 0 0 1 2-2h2"></path><path d="M17 3h2a2 2 0 0 1 2 2v2"></path><path d="M21 17v2a2 2 0 0 1-2 2h-2"></path><path d="M7 21H5a2 2 0 0 1-2-2v-2"></path><circle cx="12" cy="12" r="3"></circle></svg>
+            <span class="truncate">Produk View</span>
+          </a>
+          <a href="../tiktok-tools/TikTokTools.html" class="flex items-center gap-sm min-h-9 px-sm rounded-control text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
+            <span class="truncate">TikTok Tools</span>
+          </a>
+          <a href="../request-produk/RequestProduk.html" class="flex items-center gap-sm min-h-9 px-sm rounded-control text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M12 18v-6"></path><path d="M9 15h6"></path></svg>
+            <span class="truncate">Request Layanan</span>
+          </a>
+        </div>
+        <div class="flex flex-col gap-xs">
+          <span class="px-sm py-xs text-label-xs uppercase tracking-wider text-on-surface-muted">WORKSPACE</span>
+          <a href="../produk-view/ProdukView.html#recent" class="flex items-center gap-sm min-h-9 px-sm rounded-control text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"></path></svg>
+            <span class="truncate">Koleksi Tersimpan</span>
+          </a>
+          <a href="../request-produk/RequestProduk.html#history" class="flex items-center gap-sm min-h-9 px-sm rounded-control text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+            <span class="truncate">Riwayat</span>
+          </a>
+        </div>
+      </nav>
+      <div class="p-sm border-t border-border-subtle flex flex-col gap-sm shrink-0">
+        <div class="p-sm rounded-control bg-surface border border-border-subtle">
+          <div class="flex items-center justify-between gap-xs">
+            <span class="text-label-sm font-semibold text-on-surface truncate">LarisData User</span>
+            <span class="px-1.5 py-0.5 rounded-badge bg-promo-container text-promo text-[10px] font-semibold">MEMBER</span>
+          </div>
+          <p class="text-label-xs text-on-surface-muted mt-1">Sisa akses: 30 hari</p>
+        </div>
+        <div class="flex items-center justify-between px-xs text-label-xs text-on-surface-muted">
+          <span>ID · IDR</span>
+          <span>Keluar</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div id="app" class="flex-1 min-w-0 flex flex-col min-h-screen">
+      <header class="sticky top-0 z-30 bg-canvas border-b border-border-subtle px-lg sm:px-2xl h-14 flex items-center justify-between gap-md">
+        <div class="flex items-center gap-sm text-label-md text-on-surface-muted">
+          <span class="lg:hidden inline-flex items-center gap-xs text-on-canvas font-semibold"><svg class="w-6 h-6 shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="8" class="fill-promo-container"></rect><rect x="0.5" y="0.5" width="31" height="31" rx="7.5" class="stroke-promo/40"></rect><path d="M9 21V15M14 21V11M19 21V13M23 9L18 14L14 11L9 16" class="stroke-promo" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="23" cy="9" r="2" class="fill-promo"></circle></svg>Laris<span class="text-promo">Data</span></span>
+          <span class="hidden lg:inline">Research Tools</span>
+          <span class="hidden lg:inline">/</span>
+          <span class="hidden lg:inline text-on-surface font-medium">Keyword per Produk</span>
+        </div>
+        <div class="flex items-center gap-sm">
+          <button type="button" data-theme-toggle aria-label="Ganti mode warna" class="inline-flex items-center gap-xs h-9 px-md rounded-control bg-surface-elevated text-on-surface border border-border-subtle hover:bg-surface-hover text-label-xs font-medium shrink-0">
+            <svg data-theme-icon-sun class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>
+            <svg data-theme-icon-moon class="w-3.5 h-3.5" style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
+            <span data-theme-label class="hidden sm:inline">Mode Terang</span>
+          </button>
+          <span class="hidden sm:inline-flex px-sm py-xs rounded-badge bg-surface border border-border-subtle text-label-xs text-on-surface-muted">SEO &amp; Pencarian TikTok</span>
+        </div>
+      </header>
+
+      <!-- Mobile Horizontal Tools Strip -->
+      <div class="lg:hidden border-b border-border-subtle bg-sidebar px-lg py-sm overflow-x-auto">
+        <div class="flex items-center gap-xs w-max text-label-sm">
+          <a href="../jelajahi-desktop/JelajahiDesktop.html" class="px-md py-1.5 rounded-control text-on-surface-muted hover:text-on-surface whitespace-nowrap">Konten Trending</a>
+          <a href="../produk-trending/ProdukTrending.html" class="px-md py-1.5 rounded-control text-on-surface-muted hover:text-on-surface whitespace-nowrap">Produk Trending</a>
+          <a href="../keyword-volume/KeywordVolume.html" class="px-md py-1.5 rounded-control text-on-surface-muted hover:text-on-surface whitespace-nowrap">Keyword Volume</a>
+          <a href="../keyword-per-produk/KeywordPerProduk.html" aria-current="page" class="px-md py-1.5 rounded-control bg-promo-container text-promo border border-promo/30 font-medium whitespace-nowrap">Keyword per Produk</a>
+          <a href="../produk-view/ProdukView.html" class="px-md py-1.5 rounded-control text-on-surface-muted hover:text-on-surface whitespace-nowrap">Produk View</a>
+          <a href="../tiktok-tools/TikTokTools.html" class="px-md py-1.5 rounded-control text-on-surface-muted hover:text-on-surface whitespace-nowrap">TikTok Tools</a>
+          <a href="../request-produk/RequestProduk.html" class="px-md py-1.5 rounded-control text-on-surface-muted hover:text-on-surface whitespace-nowrap">Request Layanan</a>
+        </div>
+      </div>
+
+      <main class="flex-1 px-lg sm:px-2xl py-2xl max-w-[1200px] w-full mx-auto flex flex-col gap-xl">
+        <!-- Heading -->
+        <section class="flex flex-col md:flex-row md:items-end justify-between gap-md">
+          <div>
+            <h1 class="font-headline text-headline-lg text-on-canvas">Keyword per Produk</h1>
+            <p class="text-body-md text-on-surface-muted mt-1">Temukan kata kunci pencarian, buyer intent, dan hashtag yang mendatangkan trafik tertinggi ke produk TikTok Shop.</p>
+          </div>
+          <button id="copy-all-btn" type="button" class="h-10 px-lg rounded-control bg-primary text-on-primary font-label text-body-sm font-semibold hover:opacity-90 shrink-0 self-start md:self-auto">Salin Semua Keyword</button>
+        </section>
+
+        <!-- Search / Product Input + Quick Switcher Chips -->
+        <section class="bg-surface border border-border-subtle rounded-card p-lg flex flex-col gap-md">
+          <form id="kp-search-form" class="flex flex-col sm:flex-row gap-sm">
+            <input id="kp-url-input" type="text" placeholder="Tempel URL produk TikTok Shop / Tokopedia atau pilih produk populer di bawah..." class="flex-1 h-11 px-lg rounded-control bg-canvas border border-border-subtle text-body-sm text-on-surface placeholder:text-on-surface-muted focus:border-promo focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <button type="submit" class="h-11 px-xl rounded-control bg-promo text-on-primary font-label text-body-sm font-semibold hover:opacity-90 shrink-0">Analisis Keyword</button>
+          </form>
+
+          <div class="flex items-center gap-sm flex-wrap">
+            <span class="text-label-xs text-on-surface-muted">Produk populer:</span>
+            <button type="button" data-pick="serum" class="pick-chip inline-flex items-center gap-xs px-sm py-1.5 rounded-control bg-promo-container text-promo border border-promo/30 text-label-sm font-medium">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAxu0gZcaQqW02ROxDkYB2T85aHj_BvBwMiDXV-46iIJ9-qBNV95qYGrpREcG5erUnBeiEM8aV5uCukpDLxfZD6eay-rnYJeVehSDQ1jvKt_ctknM_deV3_MQeQGqfwhl2VnhV0qG8MPhWs_RKrKWKZr_648xQJxIzkBdc3jzZv-apHozcdQFkwzDrpSASurweo3fvdI_XHRIU_mmXfq9S3hitu0GChLh31rHI6FkBxWFdOip5D" alt class="w-5 h-5 rounded object-cover" data-stitch-original-src="a8d1611c78358ec3===../../images/thumb_serum.jpg">
+              <span>Serum Niacinamide 10%</span>
+            </button>
+            <button type="button" data-pick="pan" class="pick-chip inline-flex items-center gap-xs px-sm py-1.5 rounded-control bg-canvas text-on-surface-muted border border-border-subtle hover:text-on-surface text-label-sm">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrALvS4QFLT7bT-ENW9IS9vR4qvV0F3Lea-W7em_AfzMBhIcDZQbaZUvVhJVuBjFNFg0PpSiBUeJyXiTruglvpXwSFaZNIIAJGJ2q5SBm2bED8UenpRM8V7CsRVlwIQBuA0Nu9Q3S_v_A3JCjSn71sLOJRIxKuLwNG3eAwu328tohhnbPXSbwY1sshO2uFAgfVMtRhBWrTFAP_3LhMjuIAlRPTFnzI4JDSDHH5EOx9GIQNqxOw" alt class="w-5 h-5 rounded object-cover" data-stitch-original-src="95b14c4a26a4d4f5===../../images/thumb_pan.jpg">
+              <span>Panci Granite 24cm</span>
+            </button>
+            <button type="button" data-pick="earbuds" class="pick-chip inline-flex items-center gap-xs px-sm py-1.5 rounded-control bg-canvas text-on-surface-muted border border-border-subtle hover:text-on-surface text-label-sm">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBZ0C7XWilnuP5XxeUGBprJQyEtC4qitOLB6N72Pi2gDBcN0QzBaLwWcJ7Dsc3j0YvkV4Oxi5OvudScBlXTEgJcuwa0FQaVGIt7_NWH6RlRadlSupRW8Jknntnoy4zXfh3udlnIlm3_2d0n7FCvnWrpeLVFVLmX7s1m012Hg9W3yA2ZQmaU6xdPw1vpERfZ2bEc2sIgtgbgEitTM8yNAb_UqUvEE2AftGmDZmXRb0mMy4YZjlyI8PI" alt class="w-5 h-5 rounded object-cover" data-stitch-original-src="e3993971f1317617===../../images/thumb_earbuds.jpg">
+              <span>TWS Earbuds ANC</span>
+            </button>
+            <button type="button" data-pick="hijab" class="pick-chip inline-flex items-center gap-xs px-sm py-1.5 rounded-control bg-canvas text-on-surface-muted border border-border-subtle hover:text-on-surface text-label-sm">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDCtBd3JJmirQ_3YosP1WtNnOux7GAN-UCm64PXVPeU1ehTCp1rvUVAmDnxBd8HepixkPeDEmxZprWUcuGHkvJwp2PTmQOEiK681QuuM_yv0TzZwAOWP72MwDPeW9WgK1dNljc7jUchho0aLy4Hoxu3faAc3Jq8e4zkdxvbPuJX4xyPallYVsIkXZHd_0mzeP3tZdQA2PTFUkVKeA4nbnRfL2PV3qO2_UTENOhbIgf8FcJSAzo" alt class="w-5 h-5 rounded object-cover" data-stitch-original-src="c6e039532bfee38c===../../images/thumb_hijab.jpg">
+              <span>Pashmina Silk Premium</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Selected Product Summary + 4 KPI Cards -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-md">
+          <div class="lg:col-span-5 bg-surface border border-border-subtle rounded-card p-lg flex items-center gap-md">
+            <img id="sel-thumb" src="https://lh3.googleusercontent.com/aida/ALJJyrAxu0gZcaQqW02ROxDkYB2T85aHj_BvBwMiDXV-46iIJ9-qBNV95qYGrpREcG5erUnBeiEM8aV5uCukpDLxfZD6eay-rnYJeVehSDQ1jvKt_ctknM_deV3_MQeQGqfwhl2VnhV0qG8MPhWs_RKrKWKZr_648xQJxIzkBdc3jzZv-apHozcdQFkwzDrpSASurweo3fvdI_XHRIU_mmXfq9S3hitu0GChLh31rHI6FkBxWFdOip5D" alt class="w-16 h-16 rounded-control object-cover border border-border-subtle shrink-0" data-stitch-original-src="a8d1611c78358ec3===../../images/thumb_serum.jpg">
+            <div class="min-w-0 flex-1">
+              <span id="sel-cat" class="inline-block px-sm py-0.5 rounded-badge bg-promo-container text-promo text-label-xs font-semibold">Kecantikan</span>
+              <h2 id="sel-title" class="font-headline text-headline-sm text-on-surface mt-1 truncate">Serum Niacinamide 10% Brightening Booster</h2>
+              <p id="sel-shop" class="text-label-sm text-on-surface-muted truncate">GlowLab Skin ID · Rp 79.000 · Komisi 15%</p>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 grid grid-cols-2 sm:grid-cols-4 gap-md">
+            <div class="bg-surface border border-border-subtle rounded-card p-md flex flex-col justify-between">
+              <span class="text-label-xs text-on-surface-muted">Total Keyword</span>
+              <p id="kpi-count" class="font-metric text-headline-sm text-on-surface mt-xs">7</p>
+            </div>
+            <div class="bg-surface border border-border-subtle rounded-card p-md flex flex-col justify-between">
+              <span class="text-label-xs text-on-surface-muted">Total Volume/Bln</span>
+              <p id="kpi-vol" class="font-metric text-headline-sm text-promo mt-xs">489,1 rb</p>
+            </div>
+            <div class="bg-surface border border-border-subtle rounded-card p-md flex flex-col justify-between">
+              <span class="text-label-xs text-on-surface-muted">Rata-rata Relevansi</span>
+              <p id="kpi-rel" class="font-metric text-headline-sm text-on-surface mt-xs">88%</p>
+            </div>
+            <div class="bg-surface border border-border-subtle rounded-card p-md flex flex-col justify-between">
+              <span class="text-label-xs text-on-surface-muted">Posisi Terbaik</span>
+              <p id="kpi-pos" class="font-metric text-headline-sm text-success mt-xs">#1</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Keyword Table Card with Filter & Sort -->
+        <section class="bg-surface border border-border-subtle rounded-card overflow-hidden flex flex-col">
+          <div class="p-lg border-b border-border-subtle flex flex-col sm:flex-row sm:items-center justify-between gap-md">
+            <div class="flex items-center gap-xs flex-wrap" role="tablist" aria-label="Filter tipe keyword">
+              <button type="button" data-intent="all" class="intent-tab px-md py-1.5 rounded-control bg-surface-elevated text-on-surface text-label-md font-medium">Semua</button>
+              <button type="button" data-intent="Buyer Intent" class="intent-tab px-md py-1.5 rounded-control text-on-surface-muted hover:text-on-surface text-label-md">Buyer Intent</button>
+              <button type="button" data-intent="Produk" class="intent-tab px-md py-1.5 rounded-control text-on-surface-muted hover:text-on-surface text-label-md">Produk</button>
+              <button type="button" data-intent="Edukasi" class="intent-tab px-md py-1.5 rounded-control text-on-surface-muted hover:text-on-surface text-label-md">Edukasi</button>
+            </div>
+            <div class="flex items-center gap-sm">
+              <input id="kw-filter-input" type="text" placeholder="Cari kata kunci..." class="h-9 px-md rounded-control bg-canvas border border-border-subtle text-label-md text-on-surface placeholder:text-on-surface-muted focus:border-promo focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-border-subtle text-label-xs uppercase tracking-wider text-on-surface-muted bg-canvas/50">
+                  <th class="py-md px-lg">Kata Kunci</th>
+                  <th class="py-md px-md">Intent</th>
+                  <th class="py-md px-md">Volume / Bln</th>
+                  <th class="py-md px-md">Tren 7H</th>
+                  <th class="py-md px-md">Relevansi</th>
+                  <th class="py-md px-md">Posisi</th>
+                  <th class="py-md px-md">Kompetisi</th>
+                  <th class="py-md px-lg text-right">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="pk-rows" class="divide-y divide-border-subtle text-body-sm"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Recommended Hashtags Card -->
+        <section class="bg-surface border border-border-subtle rounded-card p-lg flex flex-col gap-md">
+          <div class="flex items-center justify-between gap-md flex-wrap">
+            <div>
+              <h2 class="font-headline text-headline-sm text-on-surface">Hashtag Rekomendasi</h2>
+              <p class="text-label-md text-on-surface-muted">Gunakan kombinasi hashtag ini pada caption video agar masuk ke pencarian produk yang tepat.</p>
+            </div>
+            <button id="copy-tags-btn" type="button" class="px-md py-2 rounded-control bg-surface-elevated border border-border-subtle text-label-md text-on-surface hover:border-promo/50">Salin Semua Hashtag</button>
+          </div>
+          <div id="hashtag-list" class="flex flex-wrap gap-sm"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" aria-live="polite" class="fixed bottom-xl right-xl z-50 flex flex-col gap-sm pointer-events-none"></div>
+
+  <script data-stitch-original-script="a8d1611c78358ec3===../../images/thumb_serum.jpg|||95b14c4a26a4d4f5===../../images/thumb_pan.jpg|||e3993971f1317617===../../images/thumb_earbuds.jpg|||c6e039532bfee38c===../../images/thumb_hijab.jpg">
+    const MAP = {
+      serum: {
+        title: 'Serum Niacinamide 10% Brightening Booster',
+        cat: 'Kecantikan',
+        shop: 'GlowLab Skin ID · Rp 79.000 · Komisi 15%',
+        thumb: 'https://lh3.googleusercontent.com/aida/ALJJyrAxu0gZcaQqW02ROxDkYB2T85aHj_BvBwMiDXV-46iIJ9-qBNV95qYGrpREcG5erUnBeiEM8aV5uCukpDLxfZD6eay-rnYJeVehSDQ1jvKt_ctknM_deV3_MQeQGqfwhl2VnhV0qG8MPhWs_RKrKWKZr_648xQJxIzkBdc3jzZv-apHozcdQFkwzDrpSASurweo3fvdI_XHRIU_mmXfq9S3hitu0GChLh31rHI6FkBxWFdOip5D',
+        totalVol: '489,1 rb',
+        avgRel: '88%',
+        bestPos: '#1',
+        tags: ['#serumniacinamide', '#serumwajah', '#bekasjerawat', '#skincareviral', '#glowingskin', '#racuntiktokshop'],
+        kws: [
+          { kw: 'serum niacinamide 10%', intent: 'Produk', vol: '94.200', trend: '+42%', rel: 98, pos: '#1', comp: 'Sedang' },
+          { kw: 'serum penghilang bekas jerawat', intent: 'Buyer Intent', vol: '148.200', trend: '+68%', rel: 94, pos: '#2', comp: 'Tinggi' },
+          { kw: 'serum mencerahkan wajah kusam', intent: 'Buyer Intent', vol: '61.500', trend: '+31%', rel: 89, pos: '#3', comp: 'Sedang' },
+          { kw: 'niacinamide lokal terbaik', intent: 'Buyer Intent', vol: '28.900', trend: '+54%', rel: 85, pos: '#2', comp: 'Rendah' },
+          { kw: 'skincare glowing murah', intent: 'Produk', vol: '72.100', trend: '+19%', rel: 79, pos: '#5', comp: 'Tinggi' },
+          { kw: 'cara layer serum niacinamide', intent: 'Edukasi', vol: '46.800', trend: '+27%', rel: 86, pos: '#2', comp: 'Rendah' },
+          { kw: 'review serum niacinamide 7 hari', intent: 'Edukasi', vol: '37.400', trend: '+83%', rel: 84, pos: '#1', comp: 'Rendah' },
+        ],
+      },
+      pan: {
+        title: 'Panci Granite Anti Lengket 24cm Tutup Kaca',
+        cat: 'Rumah Tangga',
+        shop: 'DapurKita Official · Rp 149.000 · Komisi 10%',
+        thumb: 'https://lh3.googleusercontent.com/aida/ALJJyrALvS4QFLT7bT-ENW9IS9vR4qvV0F3Lea-W7em_AfzMBhIcDZQbaZUvVhJVuBjFNFg0PpSiBUeJyXiTruglvpXwSFaZNIIAJGJ2q5SBm2bED8UenpRM8V7CsRVlwIQBuA0Nu9Q3S_v_A3JCjSn71sLOJRIxKuLwNG3eAwu328tohhnbPXSbwY1sshO2uFAgfVMtRhBWrTFAP_3LhMjuIAlRPTFnzI4JDSDHH5EOx9GIQNqxOw',
+        totalVol: '312,4 rb',
+        avgRel: '89%',
+        bestPos: '#1',
+        tags: ['#pancigranite', '#wajanantilengket', '#alatmasakestetik', '#perlengkapandapur', '#racundapur'],
+        kws: [
+          { kw: 'panci granite anti lengket', intent: 'Produk', vol: '96.500', trend: '+58%', rel: 99, pos: '#1', comp: 'Sedang' },
+          { kw: 'wajan granite aesthetic', intent: 'Produk', vol: '54.300', trend: '+41%', rel: 92, pos: '#2', comp: 'Rendah' },
+          { kw: 'panci mpasi anti lengket', intent: 'Buyer Intent', vol: '41.800', trend: '+36%', rel: 88, pos: '#3', comp: 'Rendah' },
+          { kw: 'peralatan masak estetik murah', intent: 'Buyer Intent', vol: '66.400', trend: '+29%', rel: 81, pos: '#4', comp: 'Sedang' },
+          { kw: 'panci induksi 24cm', intent: 'Produk', vol: '19.200', trend: '+22%', rel: 77, pos: '#2', comp: 'Rendah' },
+          { kw: 'cara merawat panci granite', intent: 'Edukasi', vol: '34.200', trend: '+15%', rel: 85, pos: '#1', comp: 'Rendah' },
+        ],
+      },
+      earbuds: {
+        title: 'TWS Earbuds ENC Low Latency Bluetooth 5.3',
+        cat: 'Elektronik',
+        shop: 'AudioTech ID · Rp 119.000 · Komisi 12%',
+        thumb: 'https://lh3.googleusercontent.com/aida/ALJJyrBZ0C7XWilnuP5XxeUGBprJQyEtC4qitOLB6N72Pi2gDBcN0QzBaLwWcJ7Dsc3j0YvkV4Oxi5OvudScBlXTEgJcuwa0FQaVGIt7_NWH6RlRadlSupRW8Jknntnoy4zXfh3udlnIlm3_2d0n7FCvnWrpeLVFVLmX7s1m012Hg9W3yA2ZQmaU6xdPw1vpERfZ2bEc2sIgtgbgEitTM8yNAb_UqUvEE2AftGmDZmXRb0mMy4YZjlyI8PI',
+        totalVol: '264,4 rb',
+        avgRel: '87%',
+        bestPos: '#1',
+        tags: ['#twsgaming', '#earbudsmurah', '#headsetwireless', '#gadgetviral', '#twsanc'],
+        kws: [
+          { kw: 'tws gaming low latency', intent: 'Buyer Intent', vol: '74.300', trend: '+49%', rel: 97, pos: '#1', comp: 'Sedang' },
+          { kw: 'earbuds bluetooth murah bagus', intent: 'Buyer Intent', vol: '88.100', trend: '+34%', rel: 91, pos: '#2', comp: 'Tinggi' },
+          { kw: 'headset wireless bass nendang', intent: 'Produk', vol: '47.600', trend: '+28%', rel: 86, pos: '#3', comp: 'Sedang' },
+          { kw: 'tws enc mic jernih', intent: 'Buyer Intent', vol: '31.500', trend: '+61%', rel: 84, pos: '#1', comp: 'Rendah' },
+          { kw: 'tws tahan air olahraga', intent: 'Produk', vol: '22.900', trend: '+17%', rel: 78, pos: '#4', comp: 'Rendah' },
+        ],
+      },
+      hijab: {
+        title: 'Hijab Pashmina Silk Premium Anti Kusut',
+        cat: 'Fashion',
+        shop: 'ModestWear ID · Rp 45.000 · Komisi 15%',
+        thumb: 'https://lh3.googleusercontent.com/aida/ALJJyrDCtBd3JJmirQ_3YosP1WtNnOux7GAN-UCm64PXVPeU1ehTCp1rvUVAmDnxBd8HepixkPeDEmxZprWUcuGHkvJwp2PTmQOEiK681QuuM_yv0TzZwAOWP72MwDPeW9WgK1dNljc7jUchho0aLy4Hoxu3faAc3Jq8e4zkdxvbPuJX4xyPallYVsIkXZHd_0mzeP3tZdQA2PTFUkVKeA4nbnRfL2PV3qO2_UTENOhbIgf8FcJSAzo',
+        totalVol: '398,0 rb',
+        avgRel: '91%',
+        bestPos: '#1',
+        tags: ['#pashminasilk', '#hijabpremium', '#tutorialpashmina', '#ootdhijab', '#pashminaviral'],
+        kws: [
+          { kw: 'pashmina silk premium', intent: 'Produk', vol: '112.400', trend: '+64%', rel: 98, pos: '#1', comp: 'Tinggi' },
+          { kw: 'pashmina bahan adem anti kusut', intent: 'Buyer Intent', vol: '84.600', trend: '+45%', rel: 93, pos: '#1', comp: 'Sedang' },
+          { kw: 'tutorial hijab pashmina simpel', intent: 'Edukasi', vol: '129.000', trend: '+39%', rel: 88, pos: '#2', comp: 'Sedang' },
+          { kw: 'pashmina silk kondangan', intent: 'Buyer Intent', vol: '72.000', trend: '+52%', rel: 85, pos: '#3', comp: 'Rendah' },
+        ],
+      },
+    };
+
+    const state = { current: 'serum', intent: 'all', query: '' };
+    const tbody = document.getElementById('pk-rows');
+
+    function showToast(msg) {
+      const el = document.createElement('div');
+      el.className = 'px-lg py-md rounded-control bg-surface-elevated border border-border-subtle text-body-sm text-on-surface shadow-lg';
+      el.textContent = msg;
+      document.getElementById('toast-container').appendChild(el);
+      setTimeout(() => el.remove(), 2000);
+    }
+
+    function render() {
+      const item = MAP[state.current];
+      document.getElementById('sel-title').textContent = item.title;
+      document.getElementById('sel-cat').textContent = item.cat;
+      document.getElementById('sel-shop').textContent = item.shop;
+      document.getElementById('sel-thumb').src = item.thumb;
+      document.getElementById('kpi-count').textContent = item.kws.length;
+      document.getElementById('kpi-vol').textContent = item.totalVol;
+      document.getElementById('kpi-rel').textContent = item.avgRel;
+      document.getElementById('kpi-pos').textContent = item.bestPos;
+
+      const filtered = item.kws.filter((k) => {
+        if (state.intent !== 'all' && k.intent !== state.intent) return false;
+        if (state.query && !k.kw.toLowerCase().includes(state.query)) return false;
+        return true;
+      });
+
+      tbody.innerHTML = filtered.map((k) => {
+        const compCls = k.comp === 'Rendah' ? 'bg-success/15 text-success' : k.comp === 'Sedang' ? 'bg-warning/15 text-warning' : 'bg-error/15 text-error';
+        const intentCls = k.intent === 'Buyer Intent' ? 'bg-promo-container text-promo' : 'bg-surface-elevated text-on-surface-muted';
+        return `
+          <tr class="hover:bg-surface-elevated/60 transition-colors">
+            <td class="py-md px-lg font-medium text-on-surface">${k.kw}</td>
+            <td class="py-md px-md whitespace-nowrap"><span class="px-sm py-0.5 rounded-badge text-label-xs font-medium ${intentCls}">${k.intent}</span></td>
+            <td class="py-md px-md font-metric text-on-surface whitespace-nowrap">${k.vol}</td>
+            <td class="py-md px-md font-metric text-success whitespace-nowrap">${k.trend}</td>
+            <td class="py-md px-md whitespace-nowrap">
+              <div class="flex items-center gap-sm">
+                <div class="w-16 h-1.5 rounded-full bg-canvas overflow-hidden">
+                  <div class="h-full bg-promo rounded-full" style="width:${k.rel}%"></div>
+                </div>
+                <span class="text-label-sm font-metric text-on-surface">${k.rel}%</span>
+              </div>
+            </td>
+            <td class="py-md px-md text-success font-metric whitespace-nowrap">${k.pos}</td>
+            <td class="py-md px-md whitespace-nowrap"><span class="px-sm py-0.5 rounded-badge text-label-xs font-medium ${compCls}">${k.comp}</span></td>
+            <td class="py-md px-lg text-right whitespace-nowrap">
+              <button type="button" data-copy-kw="${k.kw}" class="px-sm py-1 rounded-badge bg-surface-elevated border border-border-subtle text-label-xs text-on-surface hover:border-promo/50">Salin</button>
+            </td>
+          </tr>
+        `;
+      }).join('') || `<tr><td colspan="8" class="py-xl text-center text-on-surface-muted">Tidak ada kata kunci yang cocok.</td></tr>`;
+
+      document.getElementById('hashtag-list').innerHTML = item.tags.map((t) => `
+        <button type="button" data-copy-kw="${t}" class="px-md py-1.5 rounded-control bg-canvas border border-border-subtle hover:border-promo/40 text-label-md text-promo font-mono">${t}</button>
+      `).join('');
+    }
+
+    document.querySelectorAll('[data-pick]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.current = btn.dataset.pick;
+        document.querySelectorAll('[data-pick]').forEach((b) => {
+          const active = b.dataset.pick === state.current;
+          b.className = active
+            ? 'pick-chip inline-flex items-center gap-xs px-sm py-1.5 rounded-control bg-promo-container text-promo border border-promo/30 text-label-sm font-medium'
+            : 'pick-chip inline-flex items-center gap-xs px-sm py-1.5 rounded-control bg-canvas text-on-surface-muted border border-border-subtle hover:text-on-surface text-label-sm';
+        });
+        render();
+      });
+    });
+
+    document.querySelectorAll('[data-intent]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.intent = btn.dataset.intent;
+        document.querySelectorAll('[data-intent]').forEach((b) => {
+          const active = b.dataset.intent === state.intent;
+          b.className = active
+            ? 'intent-tab px-md py-1.5 rounded-control bg-surface-elevated text-on-surface text-label-md font-medium'
+            : 'intent-tab px-md py-1.5 rounded-control text-on-surface-muted hover:text-on-surface text-label-md';
+        });
+        render();
+      });
+    });
+
+    document.getElementById('kw-filter-input').addEventListener('input', (e) => {
+      state.query = e.target.value.toLowerCase().trim();
+      render();
+    });
+
+    document.getElementById('kp-search-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const val = document.getElementById('kp-url-input').value.toLowerCase();
+      if (val.includes('panci') || val.includes('pan')) state.current = 'pan';
+      else if (val.includes('tws') || val.includes('earbud')) state.current = 'earbuds';
+      else if (val.includes('hijab') || val.includes('pashmina')) state.current = 'hijab';
+      else state.current = 'serum';
+      render();
+      showToast('Keyword produk berhasil dimuat');
+    });
+
+    document.addEventListener('click', (e) => {
+      const copyBtn = e.target.closest('[data-copy-kw]');
+      if (copyBtn) {
+        navigator.clipboard?.writeText(copyBtn.dataset.copyKw);
+        showToast(`"${copyBtn.dataset.copyKw}" disalin`);
+      }
+    });
+
+    document.getElementById('copy-all-btn').addEventListener('click', () => {
+      const list = MAP[state.current].kws.map((k) => k.kw).join(', ');
+      navigator.clipboard?.writeText(list);
+      showToast('Semua keyword disalin ke clipboard');
+    });
+
+    document.getElementById('copy-tags-btn').addEventListener('click', () => {
+      const tags = MAP[state.current].tags.join(' ');
+      navigator.clipboard?.writeText(tags);
+      showToast('Semua hashtag disalin ke clipboard');
+    });
+
+    render();
+  </script>
+
+
+</body></html>

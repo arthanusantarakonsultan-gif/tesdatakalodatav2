@@ -1,0 +1,1971 @@
+<!DOCTYPE html><html lang="id" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LarisData — Jelajahi Konten Jualan TikTok</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="7abf474d916b0189===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'canvas': '#18181A',
+        'on-canvas': '#EAE7E1',
+        'sidebar': '#141416',
+        'on-sidebar': '#EAE7E1',
+        'surface': '#202023',
+        'on-surface': '#EAE7E1',
+        'on-surface-muted': '#A3A09A',
+        'surface-elevated': '#28282C',
+        'on-surface-elevated': '#EAE7E1',
+        'surface-hover': '#313136',
+        'border-subtle': '#2E2E33',
+        'primary': '#EAE7E1',
+        'on-primary': '#18181A',
+        'promo': '#F4A261',
+        'promo-container': '#362518',
+        'on-promo-container': '#F4A261',
+        'scrim': '#000000',
+        'success': '#4ADE80',
+        'on-success': '#052E16',
+        'error': '#F87171',
+        'on-error': '#450A0A',
+        'warning': '#FBBF24',
+        'on-warning': '#451A03',
+        'info': '#60A5FA',
+        'on-info': '#082F49',
+      },
+      borderRadius: {
+        'badge': '6px',
+        'control': '8px',
+        'card': '10px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'metric': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+        'metric-val': ['13px', { lineHeight: '18px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', fontWeight: '400' }],
+        'label-xs': ['10px', { lineHeight: '14px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'interactive': '150ms',
+        'preview-delay': '150ms',
+      },
+      transitionDelay: {
+        'interactive': '0ms',
+        'preview-delay': '300ms',
+      },
+      transitionTimingFunction: {
+        'interactive': 'ease-out',
+        'preview-delay': 'ease-out',
+      },
+    },
+  },
+};
+
+if (typeof document !== 'undefined') {
+  (function initLarisDataTheme() {
+    const STYLE_ID = 'larisdata-dual-mode-css';
+    if (!document.getElementById(STYLE_ID)) {
+      const style = document.createElement('style');
+      style.id = STYLE_ID;
+      style.textContent = `
+        html.dark body { background-color: #18181A; color: #EAE7E1; }
+        html.light body, html.light .bg-canvas { background-color: #F6F5F1 !important; color: #1F242A !important; }
+        html.light .bg-sidebar, html.light .bg-sidebar\\/90 { background-color: #FFFFFF !important; }
+        html.light .bg-surface, html.light .bg-surface\\/80, html.light .bg-surface\\/95 { background-color: #FFFFFF !important; }
+        html.light .bg-canvas\\/80, html.light .bg-canvas\\/85 { background-color: rgba(246, 245, 241, 0.92) !important; }
+        html.light .bg-surface-elevated, html.light .bg-surface-elevated\\/95 { background-color: #ECEAE4 !important; }
+        html.light .hover\\:bg-surface-elevated:hover, html.light .hover\\:bg-surface-hover:hover { background-color: #E2DFD7 !important; }
+        html.light .border-border-subtle { border-color: #DFDCD4 !important; }
+        html.light .text-on-canvas, html.light .text-on-surface, html.light .text-on-sidebar, html.light .text-on-surface-elevated { color: #1F242A !important; }
+        html.light .text-on-surface-muted, html.light .placeholder\\:text-on-surface-muted::placeholder { color: #555D68 !important; }
+        html.light .hover\\:text-on-surface:hover { color: #1F242A !important; }
+        html.light .bg-primary { background-color: #1F242A !important; }
+        html.light .text-on-primary { color: #F6F5F1 !important; }
+        html.light .bg-promo-container { background-color: #FEF3C7 !important; }
+        html.light .text-promo { color: #B45309 !important; }
+        html.light .bg-promo { background-color: #C2410C !important; color: #FFFFFF !important; }
+        html.light .border-promo\\/30, html.light .border-promo\\/40, html.light .border-promo\\/50 { border-color: rgba(180, 83, 9, 0.35) !important; }
+        html.light .text-success { color: #15803D !important; }
+        html.light .bg-on-success\\/25, html.light .bg-on-success\\/40 { background-color: #DCFCE7 !important; }
+        html.light .text-error { color: #B91C1C !important; }
+        html.light .bg-on-error\\/20, html.light .bg-on-error\\/30, html.light .bg-on-error\\/40 { background-color: #FEE2E2 !important; }
+        html.light .text-warning { color: #B45309 !important; }
+        html.light .bg-gradient-to-t .text-on-surface,
+        html.light .bg-scrim\\/60.text-on-surface,
+        html.light .bg-scrim\\/75.text-on-surface,
+        html.light .bg-scrim\\/85.text-on-surface { color: #F8FAFC !important; }
+        html.light .bg-scrim\\/70.text-promo,
+        html.light .bg-scrim\\/75.text-promo,
+        html.light .bg-scrim\\/80.text-promo,
+        html.light .bg-scrim\\/85.text-promo { color: #F4A261 !important; }
+        html.light .bg-scrim\\/85.text-success { color: #4ADE80 !important; }
+        html.light .bg-scrim\\/85.text-warning { color: #FBBF24 !important; }
+        html.light .bg-scrim\\/85.text-error { color: #F87171 !important; }
+        html.light .bg-surface\\/90.text-on-surface { background-color: rgba(255, 255, 255, 0.94) !important; color: #1F242A !important; }
+        html.light input, html.light select, html.light textarea { color: #1F242A !important; }
+      `;
+      document.head.appendChild(style);
+    }
+
+    const applyTheme = (mode) => {
+      const root = document.documentElement;
+      if (mode === 'light') {
+        root.classList.remove('dark');
+        root.classList.add('light');
+      } else {
+        root.classList.remove('light');
+        root.classList.add('dark');
+      }
+      document.querySelectorAll('[data-theme-label]').forEach((el) => {
+        el.textContent = mode === 'light' ? 'Mode Gelap' : 'Mode Terang';
+      });
+      document.querySelectorAll('[data-theme-icon-sun]').forEach((el) => {
+        el.style.display = mode === 'light' ? 'none' : 'block';
+      });
+      document.querySelectorAll('[data-theme-icon-moon]').forEach((el) => {
+        el.style.display = mode === 'light' ? 'block' : 'none';
+      });
+    };
+
+    const saved = (() => {
+      try {
+        return localStorage.getItem('larisdata_theme') || localStorage.getItem('larisin_theme');
+      } catch { return null; }
+    })();
+    applyTheme(saved === 'light' ? 'light' : 'dark');
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const current = document.documentElement.classList.contains('light') ? 'light' : 'dark';
+      applyTheme(current);
+      document.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-theme-toggle]');
+        if (!btn) return;
+        const next = document.documentElement.classList.contains('light') ? 'dark' : 'light';
+        try { localStorage.setItem('larisdata_theme', next); } catch {}
+        applyTheme(next);
+      });
+    });
+  })();
+}
+
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    [hidden] { display: none !important; }
+    * { scrollbar-width: thin; scrollbar-color: #2E2E2E #1A1A1A; }
+    @keyframes pulse-shimmer {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 0.85; }
+    }
+    .skeleton-pulse { animation: pulse-shimmer 1.4s ease-in-out infinite; }
+    @keyframes kenburns-preview {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.08); }
+    }
+    .preview-active .thumb-img {
+      animation: kenburns-preview 3.5s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-canvas text-on-canvas font-body min-h-screen antialiased selection:bg-promo-container selection:text-promo">
+  <div class="min-h-screen flex bg-canvas text-on-canvas">
+    <!-- Left Sidebar (matching reference layout) -->
+    <aside id="app-sidebar" class="w-[236px] bg-sidebar border-r border-border-subtle min-h-screen shrink-0 hidden lg:flex flex-col sticky top-0 h-screen">
+      <div class="h-14 px-lg flex items-center justify-between border-b border-border-subtle shrink-0">
+        <a href="../jelajahi-desktop/JelajahiDesktop.html" class="inline-flex items-center gap-sm text-on-sidebar min-w-0">
+          <svg class="w-7 h-7 shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="8" class="fill-promo-container"></rect><rect x="0.5" y="0.5" width="31" height="31" rx="7.5" class="stroke-promo/40"></rect><path d="M9 21V15M14 21V11M19 21V13M23 9L18 14L14 11L9 16" class="stroke-promo" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="23" cy="9" r="2" class="fill-promo"></circle></svg>
+          <span class="font-headline text-headline-sm tracking-tight truncate">Laris<span class="text-promo">Data</span></span>
+        </a>
+        <span class="w-7 h-7 rounded-control border border-border-subtle bg-surface flex items-center justify-center text-on-surface-muted" title="Sidebar">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M9 3v18"></path></svg>
+        </span>
+      </div>
+
+      <nav aria-label="Navigasi Tools" class="flex-1 overflow-y-auto px-sm py-md flex flex-col gap-md text-label-md">
+        <div class="flex flex-col gap-xs">
+          <span class="px-sm py-xs text-label-xs uppercase tracking-wider text-on-surface-muted">MAIN MENU</span>
+          <a href="../jelajahi-desktop/JelajahiDesktop.html" class="flex items-center gap-sm min-h-9 px-sm rounded-control text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+            <span class="truncate">Beranda</span>
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-xs">
+          <span class="px-sm py-xs text-label-xs uppercase tracking-wider text-on-surface-muted">RESEARCH TOOLS</span>
+          <a href="../jelajahi-desktop/JelajahiDesktop.html" aria-current="page" class="flex items-center gap-sm min-h-9 px-sm rounded-control bg-promo-container text-promo border border-promo/30 font-medium">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg>
+            <span class="truncate">Konten Trending</span>
+          </a>
+          <a href="../produk-trending/ProdukTrending.html" class="flex items-center gap-sm min-h-9 px-sm rounded-control text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path><path d="M3 6h18"></path></svg>
+            <span class="truncate">Produk Trending</span>
+          </a>
+          <a href="../keyword-volume/KeywordVolume.html" class="flex items-center gap-sm min-h-9 px-sm rounded-control text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3v18h18"></path><path d="M18 17V9"></path><path d="M13 17V5"></path><path d="M8 17v-3"></path></svg>
+            <span class="truncate">Keyword Volume</span>
+          </a>
+          <a href="../keyword-per-produk/KeywordPerProduk.html" class="flex items-center gap-sm min-h-9 px-sm rounded-control text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="4"></circle></svg>
+            <span class="truncate">Keyword per Produk</span>
+          </a>
+          <a href="../produk-view/ProdukView.html" class="flex items-center gap-sm min-h-9 px-sm rounded-control text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7V5a2 2 0 0 1 2-2h2"></path><path d="M17 3h2a2 2 0 0 1 2 2v2"></path><path d="M21 17v2a2 2 0 0 1-2 2h-2"></path><path d="M7 21H5a2 2 0 0 1-2-2v-2"></path><circle cx="12" cy="12" r="3"></circle></svg>
+            <span class="truncate">Produk View</span>
+          </a>
+          <a href="../tiktok-tools/TikTokTools.html" class="flex items-center gap-sm min-h-9 px-sm rounded-control text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
+            <span class="truncate">TikTok Tools</span>
+          </a>
+          <a href="../request-produk/RequestProduk.html" class="flex items-center gap-sm min-h-9 px-sm rounded-control text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M12 18v-6"></path><path d="M9 15h6"></path></svg>
+            <span class="truncate">Request Layanan</span>
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-xs">
+          <span class="px-sm py-xs text-label-xs uppercase tracking-wider text-on-surface-muted">WORKSPACE</span>
+          <a href="../produk-view/ProdukView.html#recent" class="flex items-center gap-sm min-h-9 px-sm rounded-control text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"></path></svg>
+            <span class="truncate">Koleksi Tersimpan</span>
+          </a>
+          <a href="../request-produk/RequestProduk.html#history" class="flex items-center gap-sm min-h-9 px-sm rounded-control text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+            <span class="truncate">Riwayat</span>
+          </a>
+        </div>
+      </nav>
+
+      <!-- Bottom Member Card & Footer -->
+      <div class="p-sm border-t border-border-subtle flex flex-col gap-sm shrink-0">
+        <div class="p-sm rounded-control bg-surface border border-border-subtle">
+          <div class="flex items-center justify-between gap-xs">
+            <span class="text-label-sm font-semibold text-on-surface truncate">LarisData User</span>
+            <span class="px-1.5 py-0.5 rounded-badge bg-promo-container text-promo text-[10px] font-semibold">MEMBER</span>
+          </div>
+          <p class="text-label-xs text-on-surface-muted mt-1">Sisa akses: 30 hari</p>
+        </div>
+        <div class="flex items-center justify-between px-xs text-label-xs text-on-surface-muted">
+          <span>ID · IDR</span>
+          <span class="inline-flex items-center gap-1 text-on-surface-muted">Keluar</span>
+        </div>
+      </div>
+    </aside>
+
+    <div id="app" class="flex-1 min-w-0 flex flex-col min-h-screen">
+      <!-- 1. TopBar -->
+      <header data-component="TopBar" class="sticky top-0 z-30 bg-canvas border-b border-border-subtle px-lg sm:px-2xl h-14 flex items-center justify-between gap-md">
+        <div class="flex items-center gap-sm text-label-md text-on-surface-muted">
+          <span class="lg:hidden inline-flex items-center gap-xs text-on-canvas font-semibold"><svg class="w-6 h-6 shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="8" class="fill-promo-container"></rect><rect x="0.5" y="0.5" width="31" height="31" rx="7.5" class="stroke-promo/40"></rect><path d="M9 21V15M14 21V11M19 21V13M23 9L18 14L14 11L9 16" class="stroke-promo" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="23" cy="9" r="2" class="fill-promo"></circle></svg>Laris<span class="text-promo">Data</span></span>
+          <span class="hidden lg:inline">Research Tools</span>
+          <span class="hidden lg:inline">/</span>
+          <span class="hidden lg:inline text-on-surface font-medium">Konten Trending</span>
+        </div>
+        <div class="flex items-center gap-sm">
+          <button type="button" data-theme-toggle aria-label="Ganti mode warna" class="inline-flex items-center gap-xs h-9 px-md rounded-control bg-surface-elevated text-on-surface border border-border-subtle hover:bg-surface-hover text-label-xs font-medium shrink-0">
+            <svg data-theme-icon-sun class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>
+            <svg data-theme-icon-moon class="w-3.5 h-3.5" style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
+            <span data-theme-label class="hidden sm:inline">Mode Terang</span>
+          </button>
+          <button id="bug-report-btn" type="button" aria-label="Laporkan bug" title="Laporkan bug" class="inline-flex items-center justify-center w-9 h-9 rounded-control bg-surface-elevated text-on-surface border border-border-subtle hover:bg-surface-hover">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m8 2 1.88 1.88"></path><path d="M14.12 3.88 16 2"></path><path d="M9 7.13v-1a3.003 3.003 0 1 1 6 0v1"></path><path d="M12 20c-3.3 0-6-2.7-6-6v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3c0 3.3-2.7 6-6 6"></path></svg>
+          </button>
+        </div>
+      </header>
+      <div class="px-lg sm:px-2xl pb-3xl flex-1 flex flex-col">
+
+    <!-- 2. PageHeading (tengah) -->
+    <section data-component="PageHeading" class="w-full pt-md pb-2xl flex flex-col items-center text-center">
+      <h1 class="font-headline text-headline-lg text-on-canvas inline-flex items-center justify-center gap-md flex-wrap text-balance">
+        <span data-design-text-token="headline-lg">Jelajahi konten jualan yang sedang tren di TikTok</span>
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-control bg-surface border border-border-subtle text-promo" aria-hidden="true">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline><polyline points="16 7 22 7 22 13"></polyline></svg>
+        </span>
+      </h1>
+    </section>
+
+    <!-- 3. Toolbar: ContentTabs (kiri) + FilterBar (kanan) -->
+    <section aria-label="Filter dan navigasi konten" class="w-full flex flex-col lg:flex-row lg:items-center lg:justify-between gap-md pb-xl border-b border-border-subtle">
+      <!-- ContentTabs -->
+      <div data-component="ContentTabs" role="tablist" aria-label="Jenis konten" class="flex items-center gap-xl shrink-0">
+        <button role="tab" id="tab-all" data-tab="all" aria-selected="true" tabindex="0" class="min-h-10 px-xs pb-sm border-b-2 border-primary text-on-surface font-body text-body-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-interactive">
+          <span data-design-text-token="body-sm">Semua</span>
+        </button>
+      </div>
+
+      <!-- FilterBar (Desktop) -->
+      <div data-component="FilterBar" id="desktop-filter-bar" class="hidden md:flex flex-wrap items-center justify-start lg:justify-end gap-sm relative">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Mobile Filter Trigger -->
+      <div class="flex md:hidden items-center justify-between gap-sm">
+        <button id="mobile-filter-open-btn" type="button" class="inline-flex items-center gap-sm min-h-10 px-lg rounded-control bg-surface-elevated text-on-surface border border-border-subtle font-label text-label-md hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>
+          <span>Filter</span>
+          <span id="mobile-filter-count" class="hidden px-1.5 py-0.5 rounded-full bg-primary text-on-primary text-label-xs font-semibold">0</span>
+        </button>
+        <button id="mobile-reset-btn" type="button" class="hidden min-h-10 px-md rounded-control text-on-surface-muted hover:text-on-surface font-label text-label-md">
+          Reset filter
+        </button>
+      </div>
+    </section>
+
+    <!-- Result count & active summary -->
+    <div class="flex items-center justify-between py-md text-label-md text-on-surface-muted">
+      <span id="result-summary" data-design-text-token="label-md">Memuat konten...</span>
+      <span id="sort-summary-label" class="text-label-sm text-on-surface-muted hidden sm:inline">Urutan: Top Sales</span>
+    </div>
+
+    <!-- 4. VideoGrid -->
+    <main id="main-content" class="w-full flex-1">
+      <div id="video-grid" data-component="VideoGrid" class="grid grid-cols-2 sm:grid-cols-3 min-[900px]:grid-cols-4 min-[1100px]:grid-cols-6 gap-x-4 gap-y-5"></div>
+
+      <!-- EmptyState -->
+      <div id="empty-state" data-component="EmptyState" hidden class="py-3xl flex flex-col items-center justify-center text-center gap-md">
+        <div class="w-14 h-14 rounded-card bg-surface border border-border-subtle flex items-center justify-center text-on-surface-muted">
+          <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path><path d="M8 11h6"></path></svg>
+        </div>
+        <div class="flex flex-col gap-xs">
+          <h2 class="font-headline text-headline-sm text-on-surface">Tidak ada konten yang cocok</h2>
+          <p class="font-body text-body-sm text-on-surface-muted max-w-md">Coba ubah atau reset filter untuk melihat video jualan yang sedang tren lainnya.</p>
+        </div>
+        <button id="empty-reset-btn" type="button" class="min-h-10 px-lg rounded-control bg-surface-elevated text-on-surface border border-border-subtle hover:bg-surface-hover font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-interactive">
+          Reset filter
+        </button>
+      </div>
+
+      <!-- ErrorState -->
+      <div id="error-state" hidden class="py-3xl flex flex-col items-center justify-center text-center gap-md">
+        <div class="w-14 h-14 rounded-card bg-surface border border-border-subtle flex items-center justify-center text-error">
+          <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+        </div>
+        <div class="flex flex-col gap-xs">
+          <h2 class="font-headline text-headline-sm text-on-surface">Gagal memuat data</h2>
+          <p class="font-body text-body-sm text-on-surface-muted">Terjadi kendala saat mengambil daftar konten tren.</p>
+        </div>
+        <button id="retry-btn" type="button" class="min-h-10 px-lg rounded-control bg-primary text-on-primary font-label text-label-md hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-opacity duration-interactive">
+          Coba lagi
+        </button>
+      </div>
+
+      <!-- Infinite Scroll Sentinel & Load More -->
+      <div id="scroll-sentinel" class="w-full py-2xl flex items-center justify-center">
+        <button id="load-more-btn" type="button" hidden class="min-h-10 px-xl rounded-control bg-surface-elevated text-on-surface border border-border-subtle hover:bg-surface-hover font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-interactive">
+          Muat lebih banyak
+        </button>
+      </div>
+    </main>
+      </div>
+    </div>
+  </div>
+
+  <!-- VideoDetailModal -->
+  <div id="video-modal-backdrop" data-component="VideoDetailModal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-video-title" class="fixed inset-0 z-50 bg-scrim/80 flex items-center justify-center p-0 sm:p-lg">
+    <div id="video-modal-panel" class="w-full h-full sm:h-[85vh] sm:max-h-[640px] sm:max-w-[720px] bg-canvas border-0 sm:border sm:border-border-subtle rounded-none sm:rounded-[12px] overflow-y-auto sm:overflow-hidden flex flex-col sm:flex-row">
+      <!-- Left: Player (305px desktop, full height, no padding, only 60px play button) -->
+      <div class="w-full aspect-[2/3] sm:aspect-auto sm:w-[305px] sm:h-full shrink-0 bg-canvas relative overflow-hidden">
+        <img id="modal-media-img" src alt class="w-full h-full object-cover">
+        <button id="modal-play-toggle" type="button" aria-label="Putar atau jeda pratinjau" class="absolute inset-0 m-auto w-[60px] h-[60px] rounded-full bg-scrim/60 text-on-surface flex items-center justify-center hover:bg-scrim/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-interactive">
+          <svg id="modal-play-icon" class="w-6 h-6 fill-current ml-0.5" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg>
+        </button>
+        <div id="modal-playing-bar" hidden class="absolute inset-x-md bottom-md bg-scrim/75 rounded-badge px-md py-xs flex items-center justify-between text-label-xs text-on-surface">
+          <span>Memutar pratinjau tanpa suara</span>
+          <span id="modal-play-timer" class="tabular-nums">00:00</span>
+        </div>
+      </div>
+
+      <!-- Right: Details (padding 16px) -->
+      <div class="flex-1 min-w-0 p-4 flex flex-col gap-3 sm:overflow-y-auto">
+        <!-- 1. Title 15px bold single line ellipsis + X button -->
+        <div class="flex items-center justify-between gap-2 min-w-0">
+          <h2 id="modal-video-title" class="text-[15px] font-bold text-on-surface truncate flex-1 min-w-0"></h2>
+          <button id="modal-close-btn" type="button" aria-label="Tutup modal detail" class="w-8 h-8 rounded-control bg-surface text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated flex items-center justify-center shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-interactive">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+          </button>
+        </div>
+
+        <!-- 2. Info row 11px gray + right-aligned TikTok & copy icons -->
+        <div class="flex items-center justify-between gap-2 text-label-sm text-on-surface-muted min-w-0">
+          <div class="flex items-center gap-2 min-w-0 flex-wrap">
+            <span class="inline-flex items-center gap-1 shrink-0">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+              <span id="modal-duration" class="tabular-nums">00:19</span>
+            </span>
+            <span class="inline-flex items-center gap-1.5 min-w-0">
+              <img id="modal-creator-avatar" src alt class="w-4 h-4 rounded-full object-cover shrink-0 bg-surface-elevated">
+              <span id="modal-creator" class="truncate text-on-surface"></span>
+            </span>
+            <span id="modal-published" class="shrink-0"></span>
+          </div>
+          <div class="flex items-center gap-1 shrink-0">
+            <a id="modal-tiktok-link" href="https://www.tiktok.com" target="_blank" rel="noopener noreferrer" aria-label="Buka di TikTok" title="Buka di TikTok" class="w-7 h-7 rounded-control hover:bg-surface-elevated text-on-surface-muted hover:text-on-surface flex items-center justify-center transition-colors duration-interactive">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></svg>
+            </a>
+            <button id="modal-copy-link" type="button" aria-label="Salin link" title="Salin link" class="w-7 h-7 rounded-control hover:bg-surface-elevated text-on-surface-muted hover:text-on-surface flex items-center justify-center transition-colors duration-interactive">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- 3. Chip Status jualan -->
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-badge bg-surface border border-border-subtle text-label-sm text-on-surface">
+            <svg class="w-3.5 h-3.5 text-on-surface-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path><path d="M3 6h18"></path><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+            <span>Status jualan</span>
+          </span>
+        </div>
+
+        <!-- 4. Grid 2x2 Metrik -->
+        <div class="grid grid-cols-2 gap-2">
+          <div class="bg-surface rounded-card p-3 flex flex-col gap-1">
+            <span class="text-label-sm text-on-surface-muted flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+              <span>Tayangan</span>
+            </span>
+            <p id="modal-m-views" class="text-headline-sm font-bold text-on-surface tabular-nums"></p>
+            <span class="text-label-sm text-on-surface-muted flex items-center gap-1">
+              <svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg>
+              <span id="modal-m-likes" class="tabular-nums"></span>
+            </span>
+          </div>
+
+          <div class="bg-surface rounded-card p-3 flex flex-col gap-1">
+            <span class="text-label-sm text-on-surface-muted flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+              <span>Perkiraan GMV</span>
+            </span>
+            <p id="modal-m-gmv" class="text-headline-sm font-bold text-on-surface tabular-nums"></p>
+            <span id="modal-m-gmv-per-1k" class="text-label-sm text-on-surface-muted tabular-nums"></span>
+          </div>
+
+          <div class="bg-surface rounded-card p-3 flex flex-col gap-1">
+            <span class="text-label-sm text-on-surface-muted flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
+              <span>Tingkat interaksi</span>
+            </span>
+            <p id="modal-m-engagement" class="text-headline-sm font-bold text-on-surface tabular-nums"></p>
+          </div>
+
+          <div class="bg-surface rounded-card p-3 flex flex-col gap-1">
+            <span class="text-label-sm text-on-surface-muted flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="21" r="1"></circle><circle cx="19" cy="21" r="1"></circle><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"></path></svg>
+              <span>Perkiraan penjualan</span>
+            </span>
+            <p id="modal-m-sales" class="text-headline-sm font-bold text-on-surface tabular-nums"></p>
+          </div>
+        </div>
+
+        <!-- 5. Card Produk -->
+        <div class="bg-surface border border-border-subtle rounded-card p-3 flex items-center gap-3 min-w-0">
+          <img id="modal-product-img" src alt class="w-12 h-12 rounded-control object-cover border border-border-subtle bg-surface-elevated shrink-0">
+          <div class="min-w-0 flex-1 flex flex-col gap-1">
+            <p id="modal-product-name" class="text-body-sm font-medium text-on-surface truncate"></p>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span id="modal-product-price" class="text-body-sm font-semibold text-error tabular-nums"></span>
+              <span id="modal-product-sold" class="text-label-sm text-on-surface-muted tabular-nums"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. Aksi Integrasi -->
+        <div class="pt-1 flex flex-col gap-2">
+          <div class="grid grid-cols-2 gap-2">
+            <button id="modal-save-ref-btn" type="button" class="inline-flex items-center justify-center gap-1.5 min-h-9 px-3 rounded-control bg-surface-elevated border border-border-subtle text-on-surface hover:bg-surface-hover font-label text-label-sm transition-colors duration-interactive">
+              <span>Simpan Video</span>
+            </button>
+            <button id="modal-copy-video-btn" type="button" class="inline-flex items-center justify-center gap-1.5 min-h-9 px-3 rounded-control bg-surface-elevated border border-border-subtle text-on-surface hover:bg-surface-hover font-label text-label-sm transition-colors duration-interactive">
+              <span>Salin Link Video TikTokShop</span>
+            </button>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <button id="modal-copy-shop-btn" type="button" class="inline-flex items-center justify-center gap-1.5 min-h-9 px-3 rounded-control bg-promo text-on-primary font-label text-label-sm font-semibold hover:opacity-90 transition-opacity duration-interactive">
+              <span>Salin Link TikTokShop</span>
+            </button>
+            <a href="https://www.tiktok.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 min-h-9 px-3 rounded-control bg-surface-elevated border border-border-subtle text-on-surface hover:bg-surface-hover font-label text-label-sm transition-colors duration-interactive">
+              <span>Buka di TikTok</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bug Report Modal -->
+  <div id="bug-modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="bug-modal-title" class="fixed inset-0 z-50 bg-scrim/80 flex items-center justify-center p-lg">
+    <form id="bug-form" class="w-full max-w-md bg-surface border border-border-subtle rounded-card p-xl flex flex-col gap-lg">
+      <div class="flex items-start justify-between gap-md">
+        <div>
+          <h2 id="bug-modal-title" class="font-headline text-headline-sm text-on-surface">Laporkan bug</h2>
+          <p class="font-body text-body-sm text-on-surface-muted mt-xs">Ceritakan kendala yang Anda alami di LarisData.</p>
+        </div>
+        <button id="bug-close-btn" type="button" aria-label="Tutup dialog" class="w-10 h-10 rounded-control bg-surface-elevated text-on-surface hover:bg-surface-hover flex items-center justify-center">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+        </button>
+      </div>
+      <div class="flex flex-col gap-md">
+        <label class="flex flex-col gap-xs">
+          <span class="font-label text-label-md text-on-surface">Ringkasan masalah</span>
+          <input id="bug-summary" type="text" required placeholder="Contoh: Filter kategori tidak menutup" class="w-full min-h-10 px-md rounded-control bg-canvas border border-border-subtle text-on-surface text-body-sm focus:border-primary focus:ring-0">
+        </label>
+        <label class="flex flex-col gap-xs">
+          <span class="font-label text-label-md text-on-surface">Detail tambahan</span>
+          <textarea id="bug-detail" rows="3" placeholder="Langkah kejadian atau browser yang dipakai..." class="w-full p-md rounded-control bg-canvas border border-border-subtle text-on-surface text-body-sm focus:border-primary focus:ring-0"></textarea>
+        </label>
+      </div>
+      <div class="flex items-center justify-end gap-sm">
+        <button id="bug-cancel-btn" type="button" class="min-h-10 px-lg rounded-control bg-surface-elevated text-on-surface hover:bg-surface-hover font-label text-label-md">Batal</button>
+        <button type="submit" class="min-h-10 px-lg rounded-control bg-primary text-on-primary hover:opacity-90 font-label text-label-md">Kirim laporan</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Mobile Filter Bottom Sheet -->
+  <div id="mobile-sheet-backdrop" hidden role="dialog" aria-modal="true" aria-label="Filter konten" class="fixed inset-0 z-50 bg-scrim/80 flex items-end md:hidden">
+    <div class="w-full max-h-[85vh] bg-surface border-t border-border-subtle rounded-t-card flex flex-col">
+      <div class="flex items-center justify-between p-lg border-b border-border-subtle">
+        <h2 class="font-headline text-headline-sm text-on-surface">Filter konten</h2>
+        <button id="mobile-sheet-close" type="button" aria-label="Tutup filter" class="w-10 h-10 rounded-control bg-surface-elevated text-on-surface flex items-center justify-center">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+        </button>
+      </div>
+      <div id="mobile-sheet-body" class="p-lg overflow-y-auto flex flex-col gap-lg"></div>
+      <div class="p-lg border-t border-border-subtle flex items-center gap-sm">
+        <button id="mobile-sheet-reset" type="button" class="min-h-10 px-lg rounded-control bg-surface-elevated text-on-surface font-label text-label-md">Reset</button>
+        <button id="mobile-sheet-apply" type="button" class="flex-1 min-h-10 px-lg rounded-control bg-primary text-on-primary font-label text-label-md">Terapkan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" aria-live="polite" class="fixed bottom-xl right-xl z-50 flex flex-col gap-sm pointer-events-none"></div>
+
+  <script data-stitch-original-script="a8d1611c78358ec3===../../images/thumb_serum.jpg|||77513845fd5be8d6===../../images/thumb_liptint.jpg|||c6e039532bfee38c===../../images/thumb_hijab.jpg|||d12be8f6099af328===../../images/thumb_bag.jpg|||7471bec256f8fca9===../../images/thumb_sambal.jpg|||e4537054f4bb050e===../../images/thumb_matcha.jpg|||95b14c4a26a4d4f5===../../images/thumb_pan.jpg|||3cad13c194edc27d===../../images/thumb_vacuum.jpg|||e3993971f1317617===../../images/thumb_earbuds.jpg|||962a13e00a4c94a7===../../images/thumb_tripod.jpg|||6b087d378ffc3a1a===../../images/thumb_honey.jpg|||c5d151f4e99d68e0===../../images/thumb_baby.jpg|||2f3fc41c0e8bf0a1===../../images/thumb_sunscreen.jpg|||5ed062e46e22d405===../../images/thumb_organizer.jpg">
+    // =========================================================================
+    // 1. DATA & TYPES (60 realistic Indonesian & SEA TikTok commerce items)
+    // =========================================================================
+    const THUMBS = [
+      "https://lh3.googleusercontent.com/aida/ALJJyrAxu0gZcaQqW02ROxDkYB2T85aHj_BvBwMiDXV-46iIJ9-qBNV95qYGrpREcG5erUnBeiEM8aV5uCukpDLxfZD6eay-rnYJeVehSDQ1jvKt_ctknM_deV3_MQeQGqfwhl2VnhV0qG8MPhWs_RKrKWKZr_648xQJxIzkBdc3jzZv-apHozcdQFkwzDrpSASurweo3fvdI_XHRIU_mmXfq9S3hitu0GChLh31rHI6FkBxWFdOip5D",
+      "https://lh3.googleusercontent.com/aida/ALJJyrCK-C4KTrZGRJAIKaHDjApYlC1keQRu82UqbBczj_TUaXGLKkBRReAIcfx4go0vk5AsVz_LjdWvNcVLVKOcj8-AaE4pQvzm7t2GvAf1JAFVdlepsspMxSGqQZkQRkg0YLTXHYdRzKm2vRUWNOOUQk1pLFJcnthceXHXJXCxflz_N5IE0iYl9QLs5chNcRcRyT2nuCW2NghcP1PDLuba9Cf-EqBVGa6CweiTkYaJ-50BWUhyqb7nHN6X",
+      "https://lh3.googleusercontent.com/aida/ALJJyrDCtBd3JJmirQ_3YosP1WtNnOux7GAN-UCm64PXVPeU1ehTCp1rvUVAmDnxBd8HepixkPeDEmxZprWUcuGHkvJwp2PTmQOEiK681QuuM_yv0TzZwAOWP72MwDPeW9WgK1dNljc7jUchho0aLy4Hoxu3faAc3Jq8e4zkdxvbPuJX4xyPallYVsIkXZHd_0mzeP3tZdQA2PTFUkVKeA4nbnRfL2PV3qO2_UTENOhbIgf8FcJSAzo",
+      "https://lh3.googleusercontent.com/aida/ALJJyrCSb-gs7tZ7rA_fFHnf7P4NlEysFaELiUd0HsOm61dZDUougygJH9iJcc1YGDpUt85qD7LFj4-UCLiwO-pGsfUpUW0XrqfymcbT6-IC_BBNHEu2UV_BjMne1SdBOi5sSEBa71uEUXI5kprESC42Fh8DB5gr4SoaU4u_NCGBWKbe46TTTKbq3CwucN245Cnyt_AiXoUp2t1KjjM6x39V8K8CXYhvHG-GT3B-VkO946jjQxULoA",
+      "https://lh3.googleusercontent.com/aida/ALJJyrCBU-zskAbppSxLHq_OIdT3tO3F4t_FgjwvMCIuPgQvuqN6A8A_4vGZEpuoVKE_nXji_MKXotmTDH8kejwnYP7O-5hPWbSNfMgN9zBHWqkn2I0uu6xDLJlGsFLgXRcEfmGeMSvoEBdEMxrMA080XJkT_sC46aTff5slvkX6Cd9Gx2nluGlzTChWxVsIj-BPa0dIcwa1FsJci0TrtprEcrXyFjB7EoI-HUjmtLXaJB57dsYXNeHtsQ",
+      "https://lh3.googleusercontent.com/aida/ALJJyrAWd4ndeDMc5hFNsdb-9lp_Qq0vUTkP1qYaNcu7S-bI7hTvTODyrG5grX60LIZRDUdBJKqIf0b5wvmA5d15ty3tJ_p1cHRx4gW-X9ZzMpMyC6rok5n6jKjhQZzaTSi96bppol7uDRdg_xDlnV_dagyKY9vA9bgxJccZDgGAlyVeirOjWKi1mo2gkpyLCYBRnyiGQvaTnQU6M-ngzLyP-zX94FldsBYIKerAmLVn2w78yJdzbcfg",
+      "https://lh3.googleusercontent.com/aida/ALJJyrALvS4QFLT7bT-ENW9IS9vR4qvV0F3Lea-W7em_AfzMBhIcDZQbaZUvVhJVuBjFNFg0PpSiBUeJyXiTruglvpXwSFaZNIIAJGJ2q5SBm2bED8UenpRM8V7CsRVlwIQBuA0Nu9Q3S_v_A3JCjSn71sLOJRIxKuLwNG3eAwu328tohhnbPXSbwY1sshO2uFAgfVMtRhBWrTFAP_3LhMjuIAlRPTFnzI4JDSDHH5EOx9GIQNqxOw",
+      "https://lh3.googleusercontent.com/aida/ALJJyrAHhEkwTaJKHjY9pDnzifbSyl70qWaSGUqO0JbYq0GKOrBecVhh3gq1ibi4GM7gD7aZPox42a0TBbYYZ5y5L1Q2wa24wA7gQFw_NLh8jEs_x2cRlEq5ugUeHDcmRR7W5RhHJgUtCVJnMMS8BEy7pC2CLk8i3Ne0erO_reavvT518Tj1p_NUuh0_eJDPojxI9Q_1z8PHwBvNL3HTq-GgvOnsfV-4xS3Vm0gA0C7EQMmrnmk2g62Etg",
+      "https://lh3.googleusercontent.com/aida/ALJJyrBZ0C7XWilnuP5XxeUGBprJQyEtC4qitOLB6N72Pi2gDBcN0QzBaLwWcJ7Dsc3j0YvkV4Oxi5OvudScBlXTEgJcuwa0FQaVGIt7_NWH6RlRadlSupRW8Jknntnoy4zXfh3udlnIlm3_2d0n7FCvnWrpeLVFVLmX7s1m012Hg9W3yA2ZQmaU6xdPw1vpERfZ2bEc2sIgtgbgEitTM8yNAb_UqUvEE2AftGmDZmXRb0mMy4YZjlyI8PI",
+      "https://lh3.googleusercontent.com/aida/ALJJyrAd2s3rpUpNG0hVGCsShhXDIjTRlyMz0gx3VXKyxFo2bZpQHVN_v9SAFo-pW9RgUDi-QFzU_86vECEO4Y1xFzuJflD1nKtEhaersxYy4hRHvgu_j3_TXdzd1HiK67JqbGEGifLkiS-8RAgjeNKJnnZNbR_P8UiZkuTv2P44RZWnBA05t17m3E250NyhjlyIznx35klNxG8vmb4cwy_HqIhjQWWOcvy8ldQsPutFGx7Ehldioymr",
+      "https://lh3.googleusercontent.com/aida/ALJJyrBq3Maox0HBcn41KFNGoYYzUBsjuBMV5l3pDht0P0mgPh0OFo2D6J5r69pS0U0IeA5SlnPKAkvNhyUUcm50KTvRCcXdces50THIPYXEhwzU2Hc8gCzSjMGRfwlPx6_L_SINahTDYJefk_q1oB13CpwervzoJaXXJGxf7Bmk3pQzovWWw4W1OYP_aR8YDfOq_F8ktTzeq7kKmeCwz2PzrxFqpCGYG28Ot6Vf0gGyHIdhIUUhCrBK",
+      "https://lh3.googleusercontent.com/aida/ALJJyrC1obYppQH5777_md7v65yd3t2zNuScCYXA2_nL3ezgIrMVsdSHxv0xVm6vSJgT2vqiPppq4pbEaN331BVbxvb8eIpvQvgIef_ru0OON2LD0DZBtoqjB9vMv3YgOkcuaLAmY-WDSMSi9EW2eWv_c_b-JpGJDz9tWsFLwk-I5oBeJiVBJNS9cNRHQ91BLeXUDlEE1QKRAhfXoVh4dmcxZ8ZJO81587Sz-37LZLhSNhfYxF9NFME",
+      "https://lh3.googleusercontent.com/aida/ALJJyrBshmlLgodMf20t65YppKq7lWsrl5RdsxczJh1FCQ1b12WGflj8e13zGKkKLcrAzI43Xk4oCZshYIW3-t_lSwRPIOXp8gjYU4Lz1KbWw2h5K5bBxWfiKZ9yJKdonl5NTbjHGzC0_UXPOXva_FbEZGHgM11CBcAmINZHef8KcsONdNx4z26sYe3sqhuzl1-XWPsBaZ3e93-g8o0BYycVcxcOtPrFg4Xq0slkGwdPEi6CR_9g9Jcwi4nb6lc",
+      "https://lh3.googleusercontent.com/aida/ALJJyrCq9H-7Y9Fjgs0DWySC3Z5CO6SQWCVtt0ALQGM4yC9zujSCsCLZHwifQZ0OiWzrndsDYpUgMQ0DgTT_5Xy3FC6aaspuyWZHHgCwtf5jMEzSdwH0WZ2ierEk55Et9QeuQ_EfIgep7aFI-jk-rsyREQLRKAH6EpoAeHC1B2_JM88v7zf7bwSJpNqNvMZTrBEYVNJjkcWv8YbNnpxYyZoXtdHjUhMcAmmOV0TSTQDZy5WZFu2dusi1yXwocA"
+    ];
+
+    const CATEGORIES = [
+      "Kecantikan",
+      "Fashion",
+      "Makanan & Minuman",
+      "Rumah Tangga",
+      "Elektronik",
+      "Kesehatan",
+      "Ibu & Bayi"
+    ];
+
+    const SUBCATEGORIES_MAP = {
+      "Kecantikan": ["Serum & Essence", "Lip Tint & Makeup", "Sunscreen & UV"],
+      "Fashion": ["Hijab & Pashmina", "Tas & Aksesoris"],
+      "Makanan & Minuman": ["Sambal & Lauk", "Minuman & Matcha"],
+      "Rumah Tangga": ["Alat Masak", "Elektronik Rumah", "Penyimpanan & Rak"],
+      "Elektronik": ["Audio & TWS", "Aksesoris Konten"],
+      "Kesehatan": ["Madu & Herbal"],
+      "Ibu & Bayi": ["Perlengkapan Bayi"]
+    };
+
+    const SEED_CATALOG = [
+      { cat: "Kecantikan", subcat: "Serum & Essence", img: 0, priceIdr: 89000, sold: 4200, prod: "Serum Niacinamide 10% Brightening 30ml", titles: [
+        "Jujur baru 7 hari pakai serum ini bekas jerawat memudar drastis, wajib coba!",
+        "Battle serum pencerah lokal harga di bawah 100rb yang lagi viral banget",
+        "Cara layer serum niacinamide biar kulit glowing tanpa breakout di kulit berminyak"
+      ]},
+      { cat: "Kecantikan", subcat: "Lip Tint & Makeup", img: 1, priceIdr: 49000, sold: 8700, prod: "Velvet Matte Lip Tint Shade Terracotta", titles: [
+        "Swatch 5 shade lip tint transferproof buat makan gorengan tetap stay seharian",
+        "Lip tint anti kering harga pelajar yang warnanya natural di bibir gelap"
+      ]},
+      { cat: "Kecantikan", subcat: "Sunscreen & UV", img: 12, priceIdr: 79000, sold: 3100, prod: "Sunscreen Gel SPF 50 PA++++ Non-Whitecast", titles: [
+        "Tes kamera UV sunscreen gel ringan yang gak bikin kusam dan gak pedih di mata",
+        "Rekomendasi sunscreen buat kulit acne-prone yang gampang meresap dalam 10 detik"
+      ]},
+      { cat: "Fashion", subcat: "Hijab & Pashmina", img: 2, priceIdr: 35000, sold: 12400, prod: "Pashmina Crinkle Airflow Premium Sage", titles: [
+        "Tutorial 3 gaya hijab pashmina simpel tanpa jarum pentul buat ngantor",
+        "Pashmina bahan adem anti kusut yang langsung tegak di dahi tanpa setrika"
+      ]},
+      { cat: "Fashion", subcat: "Tas & Aksesoris", img: 3, priceIdr: 125000, sold: 2500, prod: "Tas Selempang Kulit Sintetis Minimalis", titles: [
+        "What's in my bag: tas selempang muat iPad mini dan dompet panjang, jahitan rapi!",
+        "Tas kerja look mahal padahal harganya cuma 120 ribuan aja, cek keranjang"
+      ]},
+      { cat: "Makanan & Minuman", subcat: "Sambal & Lauk", img: 4, priceIdr: 38000, sold: 6800, prod: "Sambal Cumi Asin Pedas Mantap 200gr", titles: [
+        "Makan nasi hangat pakai sambal cumi ini doang udah nambah dua piring, cumi gak pelit",
+        "Stok lauk anak kos paling praktis tahan 1 bulan tanpa pengawet, pedasnya nagih"
+      ]},
+      { cat: "Makanan & Minuman", subcat: "Minuman & Matcha", img: 5, priceIdr: 65000, sold: 1900, prod: "Bubuk Matcha Ceremonial Grade 100gr", titles: [
+        "Resep es matcha latte ala kafe modal 6 ribuan per gelas dari rumah",
+        "Review matcha murni tanpa gula yang warnanya hijau pekat dan creamy banget"
+      ]},
+      { cat: "Rumah Tangga", subcat: "Alat Masak", img: 6, priceIdr: 157000, sold: 2500, prod: "Wajan Keramik Anti Lengket 24cm Kompor Induksi", titles: [
+        "Masak telur tanpa minyak sama sekali beneran meluncur licin di wajan keramik ini",
+        "Upgrade alat dapur estetik warna cream, cepat panas dan gampang dicuci"
+      ]},
+      { cat: "Rumah Tangga", subcat: "Elektronik Rumah", img: 7, priceIdr: 215000, sold: 1400, prod: "Vacuum Cleaner Cordless Mini 12000Pa", titles: [
+        "Sedot debu kasur dan sofa pakai vacuum mini ini hasilnya bikin kaget, daya hisap kencang",
+        "Alat wajib punya buat pemilik anabul bersihin bulu di karpet dan jok mobil"
+      ]},
+      { cat: "Rumah Tangga", subcat: "Penyimpanan & Rak", img: 13, priceIdr: 92000, sold: 3600, prod: "Rak Akrilik Organizer Skincare 3 Susun", titles: [
+        "Makeover meja rias berantakan jadi rapi banget pakai rak akrilik bening tebal",
+        "Kotak penyimpanan serbaguna muat botol tinggi dan palette makeup sekaligus"
+      ]},
+      { cat: "Elektronik", subcat: "Audio & TWS", img: 8, priceIdr: 149000, sold: 5200, prod: "TWS Earbuds ANC Low Latency Bluetooth 5.3", titles: [
+        "Unboxing TWS 150 ribuan yang udah ada fitur noise cancelling dan mic jernih buat zoom",
+        "Tes delay main game dan dengerin musik bass nendang baterai tahan 30 jam"
+      ]},
+      { cat: "Elektronik", subcat: "Aksesoris Konten", img: 9, priceIdr: 118000, sold: 2900, prod: "Tripod Tongsis Aluminium 1.7m + Ring Light", titles: [
+        "Setup ngonten pemula modal hemat: tripod kokoh tinggi 170cm plus lampu magnetik",
+        "Alat bantu rekam video unboxing sendiri biar stabil dan pencahayaan selalu cerah"
+      ]},
+      { cat: "Kesehatan", subcat: "Madu & Herbal", img: 10, priceIdr: 135000, sold: 4100, prod: "Madu Hutan Liar Murni Kalimantan 500ml", titles: [
+        "Ciri-ciri madu hutan asli tanpa campuran gula, rutin minum pagi hari badan lebih fit",
+        "Madu mentah panen lestari kemasan kaca aman sampai tujuan, cek promo bundling"
+      ]},
+      { cat: "Ibu & Bayi", subcat: "Perlengkapan Bayi", img: 11, priceIdr: 185000, sold: 1700, prod: "Gendongan Bayi Ergonomis M-Shape Katun", titles: [
+        "Gendongan M-shape anti pegal buat ibu baru, bahan katun adem gak bikin bayi gerah",
+        "Cara pakai gendongan depan yang aman untuk tulang pinggul si kecil dari newborn"
+      ]}
+    ];
+
+    const CREATORS = [
+      "@nadia.review", "@rizkyaffiliates", "@dapur.bunda.id", "@glowup.sari",
+      "@gadgethemat", "@ootd.tasya", "@homeby.rina", "@sehatalami.id",
+      "@parenting.kia", "@kulinernusantara", "@cekkualitas", "@belanja.pintar"
+    ];
+
+    const COUNTRIES = ["Indonesia", "Malaysia", "Thailand", "Vietnam", "Filipina"];
+
+    function buildDummyVideos() {
+      const items = [];
+      const baseViews = [
+        14800000, 11800000, 9400000, 7200000, 5600000, 4100000, 3200000, 2600000,
+        1950000, 1420000, 1180000, 960000, 845000, 720000, 610000, 540000,
+        430000, 380000, 290000, 240000, 185000, 142000, 118000, 95000,
+        84000, 72000, 65000, 51000, 44000, 38000
+      ];
+
+      for (let i = 0; i < 60; i++) {
+        const seed = SEED_CATALOG[i % SEED_CATALOG.length];
+        const title = seed.titles[i % seed.titles.length];
+        const isPhoto = i % 5 === 4;
+        const country = i < 40 ? "Indonesia" : COUNTRIES[1 + (i % 4)];
+        const views = Math.round(baseViews[i % baseViews.length] * (i >= 30 ? 0.87 : 1));
+        const hasSales = i % 7 !== 3;
+        const sales = hasSales ? Math.max(7, Math.round(views / (1100 + (i % 5) * 350))) : null;
+        const gmvIdr = hasSales ? Math.round(sales * seed.priceIdr) : null;
+        const likes = Math.max(140, Math.round(views * (0.018 + (i % 4) * 0.006)));
+        const durations = [11, 14, 19, 24, 31, 38, 45, 58, 67, 82];
+        const durationSec = isPhoto ? undefined : durations[i % durations.length];
+
+        const dObj = new Date(Date.UTC(2026, 11, 20 - (i % 30)));
+        const publishedAt = dObj.toISOString().slice(0, 10);
+
+        items.push({
+          id: `vid_${String(i + 1).padStart(3, "0")}`,
+          type: isPhoto ? "photo" : "video",
+          thumbnailUrl: THUMBS[seed.img],
+          videoUrl: isPhoto ? undefined : `https://www.tiktok.com/@creator/video/74000000${i + 1}`,
+          durationSec,
+          title,
+          creatorName: CREATORS[i % CREATORS.length],
+          creatorAvatarUrl: THUMBS[(seed.img + 3) % THUMBS.length],
+          product: {
+            name: seed.prod,
+            imageUrl: THUMBS[seed.img],
+            category: seed.cat,
+            subcategory: seed.subcat,
+            priceIdr: seed.priceIdr,
+            totalSold: seed.sold
+          },
+          country,
+          isAd: i % 3 === 0,
+          isAI: i % 6 === 2,
+          likes,
+          views,
+          sales,
+          gmvIdr,
+          publishedAt
+        });
+      }
+      return items;
+    }
+
+    const ALL_VIDEOS = buildDummyVideos();
+
+    // =========================================================================
+    // 2. SERVICE: getVideos(filters, cursor)
+    // =========================================================================
+    function getVideos(filters, cursor = 0, limit = 24) {
+      let list = ALL_VIDEOS.slice();
+
+      if (filters.tab === "photo") {
+        list = list.filter((v) => v.type === "photo");
+      }
+      if (filters.country && filters.country !== "Semua") {
+        list = list.filter((v) => v.country === filters.country);
+      }
+      if (filters.mainCategory && filters.mainCategory !== "Semua") {
+        list = list.filter((v) => v.product.category === filters.mainCategory);
+      }
+      if (filters.subCategory && filters.subCategory !== "Semua") {
+        list = list.filter((v) => v.product.subcategory === filters.subCategory);
+      }
+      if (filters.duration && filters.duration !== "Semua") {
+        list = list.filter((v) => {
+          if (v.type === "photo" || v.durationSec == null) return false;
+          if (filters.duration === "<15") return v.durationSec < 15;
+          if (filters.duration === "15-30") return v.durationSec >= 15 && v.durationSec <= 30;
+          if (filters.duration === "31-60") return v.durationSec >= 31 && v.durationSec <= 60;
+          if (filters.duration === ">60") return v.durationSec > 60;
+          return true;
+        });
+      }
+      if (filters.minViews && filters.minViews !== "Semua") {
+        const minMap = { "100k": 100000, "1m": 1000000, "5m": 5000000, "10m": 10000000 };
+        const threshold = minMap[filters.minViews] || 0;
+        list = list.filter((v) => v.views >= threshold);
+      }
+      if (filters.promo === "ad") {
+        list = list.filter((v) => v.isAd);
+      } else if (filters.promo === "organic") {
+        list = list.filter((v) => !v.isAd);
+      }
+      if (filters.source === "original") {
+        list = list.filter((v) => !v.isAI);
+      } else if (filters.source === "ai") {
+        list = list.filter((v) => v.isAI);
+      }
+      if (filters.fromDate && filters.toDate) {
+        list = list.filter((v) => v.publishedAt >= filters.fromDate && v.publishedAt <= filters.toDate);
+      }
+
+      if (filters.sortBy === "top_sales") {
+        list.sort((a, b) => (b.sales || 0) - (a.sales || 0));
+      } else if (filters.sortBy === "gmv") {
+        list.sort((a, b) => (b.gmvIdr || 0) - (a.gmvIdr || 0));
+      } else if (filters.sortBy === "latest") {
+        list.sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
+      } else {
+        list.sort((a, b) => b.views - a.views);
+      }
+
+      const items = list.slice(cursor, cursor + limit);
+      const nextCursor = cursor + limit < list.length ? cursor + limit : null;
+      return { items, total: list.length, nextCursor };
+    }
+
+    // =========================================================================
+    // 3. FORMATTERS & STORAGE HELPERS
+    // =========================================================================
+    function formatCompact(num) {
+      if (num == null) return "-";
+      if (num >= 1000000000) return `${(num / 1000000000).toFixed(1).replace(".", ",").replace(/,0$/, "")} M`;
+      if (num >= 1000000) return `${(num / 1000000).toFixed(1).replace(".", ",").replace(/,0$/, "")} jt`;
+      if (num >= 1000) return `${(num / 1000).toFixed(1).replace(".", ",").replace(/,0$/, "")} rb`;
+      return num.toLocaleString("id-ID");
+    }
+
+    function formatGmv(idr) {
+      if (idr == null) return "-";
+      return `Rp${formatCompact(idr)}`;
+    }
+
+    function formatFullIdr(idr) {
+      if (idr == null) return "-";
+      return `Rp${Math.round(idr).toLocaleString("id-ID")}`;
+    }
+
+    function formatRelativeIndo(iso) {
+      const diff = Math.max(0, Math.round((new Date("2026-12-14") - new Date(iso)) / 86400000));
+      if (diff === 0) return "Diposting hari ini";
+      if (diff === 1) return "Diposting kemarin";
+      if (diff < 7) return `Diposting ${diff} hari lalu`;
+      return "Diposting minggu lalu";
+    }
+
+    function formatDuration(sec) {
+      if (sec == null) return "Foto";
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    const MONTHS_ID = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
+    function formatIndoDate(iso) {
+      const [y, m, d] = iso.split("-").map(Number);
+      return `${d} ${MONTHS_ID[m - 1]} ${y}`;
+    }
+
+    function safeGetStorage(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
+    function safeSetStorage(key, val) {
+      try {
+        localStorage.setItem(key, JSON.stringify(val));
+      } catch {
+        // sandboxed iframe fallback
+      }
+    }
+
+    // =========================================================================
+    // 4. APPLICATION STATE & URL SYNC
+    // =========================================================================
+    const DEFAULT_FILTERS = {
+      tab: "all",
+      country: "Indonesia",
+      mainCategory: "Semua",
+      subCategory: "Semua",
+      sortBy: "top_sales",
+      duration: "Semua",
+      minViews: "Semua",
+      promo: "all",
+      source: "all",
+      fromDate: "2026-12-14",
+      toDate: "2026-12-20"
+    };
+
+    function loadFiltersFromUrl() {
+      const f = { ...DEFAULT_FILTERS };
+      try {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get("tab")) f.tab = params.get("tab");
+        if (params.get("country")) f.country = params.get("country");
+        if (params.get("mainCat")) f.mainCategory = params.get("mainCat");
+        if (params.get("subCat")) f.subCategory = params.get("subCat");
+        if (params.get("sort")) f.sortBy = params.get("sort");
+        if (params.get("duration")) f.duration = params.get("duration");
+        if (params.get("views")) f.minViews = params.get("views");
+        if (params.get("promo")) f.promo = params.get("promo");
+        if (params.get("source")) f.source = params.get("source");
+        if (params.get("from")) f.fromDate = params.get("from");
+        if (params.get("to")) f.toDate = params.get("to");
+      } catch {}
+      return f;
+    }
+
+    function syncStateToUrl(videoId = null) {
+      try {
+        const params = new URLSearchParams();
+        if (state.filters.tab !== DEFAULT_FILTERS.tab) params.set("tab", state.filters.tab);
+        if (state.filters.country !== DEFAULT_FILTERS.country) params.set("country", state.filters.country);
+        if (state.filters.mainCategory !== DEFAULT_FILTERS.mainCategory) params.set("mainCat", state.filters.mainCategory);
+        if (state.filters.subCategory !== DEFAULT_FILTERS.subCategory) params.set("subCat", state.filters.subCategory);
+        if (state.filters.sortBy !== DEFAULT_FILTERS.sortBy) params.set("sort", state.filters.sortBy);
+        if (state.filters.duration !== DEFAULT_FILTERS.duration) params.set("duration", state.filters.duration);
+        if (state.filters.minViews !== DEFAULT_FILTERS.minViews) params.set("views", state.filters.minViews);
+        if (state.filters.promo !== DEFAULT_FILTERS.promo) params.set("promo", state.filters.promo);
+        if (state.filters.source !== DEFAULT_FILTERS.source) params.set("source", state.filters.source);
+        if (state.filters.fromDate !== DEFAULT_FILTERS.fromDate) params.set("from", state.filters.fromDate);
+        if (state.filters.toDate !== DEFAULT_FILTERS.toDate) params.set("to", state.filters.toDate);
+        if (videoId) params.set("video", videoId);
+        const qs = params.toString();
+        const nextUrl = qs ? `${window.location.pathname}?${qs}` : window.location.pathname;
+        window.history.replaceState({}, "", nextUrl);
+      } catch {}
+    }
+
+    const state = {
+      filters: loadFiltersFromUrl(),
+      items: [],
+      total: 0,
+      nextCursor: null,
+      openDropdown: null,
+      categoryQuery: "",
+      subCategoryQuery: "",
+      calYear: 2026,
+      calMonth: 11,
+      draftFromDate: "2026-12-14",
+      draftToDate: "2026-12-20",
+      calPickingEnd: false,
+      likedIds: new Set(safeGetStorage("trenjual_likes", [])),
+      bookmarkedIds: new Set(safeGetStorage("trenjual_bookmarks", [])),
+      activeVideoId: null,
+      playTimer: null,
+      playSec: 0
+    };
+
+    function isAnyFilterActive() {
+      const f = state.filters;
+      return (
+        f.country !== DEFAULT_FILTERS.country ||
+        f.mainCategory !== DEFAULT_FILTERS.mainCategory ||
+        f.subCategory !== DEFAULT_FILTERS.subCategory ||
+        f.sortBy !== DEFAULT_FILTERS.sortBy ||
+        f.duration !== DEFAULT_FILTERS.duration ||
+        f.minViews !== DEFAULT_FILTERS.minViews ||
+        f.promo !== DEFAULT_FILTERS.promo ||
+        f.source !== DEFAULT_FILTERS.source ||
+        f.fromDate !== DEFAULT_FILTERS.fromDate ||
+        f.toDate !== DEFAULT_FILTERS.toDate
+      );
+    }
+
+    function countActiveFilters() {
+      const f = state.filters;
+      let c = 0;
+      if (f.country !== DEFAULT_FILTERS.country) c++;
+      if (f.mainCategory !== DEFAULT_FILTERS.mainCategory) c++;
+      if (f.subCategory !== DEFAULT_FILTERS.subCategory) c++;
+      if (f.sortBy !== DEFAULT_FILTERS.sortBy) c++;
+      if (f.duration !== DEFAULT_FILTERS.duration) c++;
+      if (f.minViews !== DEFAULT_FILTERS.minViews) c++;
+      if (f.promo !== DEFAULT_FILTERS.promo) c++;
+      if (f.source !== DEFAULT_FILTERS.source) c++;
+      if (f.fromDate !== DEFAULT_FILTERS.fromDate || f.toDate !== DEFAULT_FILTERS.toDate) c++;
+      return c;
+    }
+
+    // =========================================================================
+    // 5. TOAST
+    // =========================================================================
+    function showToast(message) {
+      const container = document.getElementById("toast-container");
+      const el = document.createElement("div");
+      el.className = "pointer-events-auto bg-surface border border-border-subtle text-on-surface px-lg py-sm rounded-control font-label text-label-md flex items-center gap-sm transition-opacity duration-interactive";
+      el.innerHTML = `<span class="w-2 h-2 rounded-full bg-success shrink-0"></span><span>${message}</span>`;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = "0";
+        setTimeout(() => el.remove(), 180);
+      }, 2200);
+    }
+
+    // =========================================================================
+    // 6. FILTER BAR RENDERING (Desktop controls + Reset)
+    // =========================================================================
+    function renderDesktopFilterBar() {
+      const bar = document.getElementById("desktop-filter-bar");
+      const f = state.filters;
+
+      const sortLabels = {
+        "top_sales": "Top Sales",
+        "views": "Tayangan Tertinggi",
+        "gmv": "GMV Tertinggi",
+        "latest": "Terbaru"
+      };
+      const durLabels = { "Semua": "Durasi", "<15": "<15 dtk", "15-30": "15-30 dtk", "31-60": "31-60 dtk", ">60": ">60 dtk" };
+      const viewLabels = { "Semua": "Jumlah tayangan", "100k": ">100 rb", "1m": ">1 jt", "5m": ">5 jt", "10m": ">10 jt" };
+      const promoLabels = { "all": "Promosi", "ad": "Iklan", "organic": "Organik" };
+      const sourceLabels = { "all": "Sumber", "original": "Asli", "ai": "AI" };
+
+      const sortSummaryEl = document.getElementById("sort-summary-label");
+      if (sortSummaryEl) sortSummaryEl.textContent = `Urutan: ${sortLabels[f.sortBy] || "Top Sales"}`;
+
+      const defs = [
+        {
+          id: "country",
+          label: f.country,
+          active: f.country !== DEFAULT_FILTERS.country,
+          count: f.country !== DEFAULT_FILTERS.country ? 1 : 0
+        },
+        {
+          id: "mainCategory",
+          label: f.mainCategory !== "Semua" ? f.mainCategory : "Main Kategori",
+          active: f.mainCategory !== "Semua",
+          count: f.mainCategory !== "Semua" ? 1 : 0
+        },
+        {
+          id: "subCategory",
+          label: f.subCategory !== "Semua" ? f.subCategory : "Sub Kategori",
+          active: f.subCategory !== "Semua",
+          count: f.subCategory !== "Semua" ? 1 : 0
+        },
+        {
+          id: "sortBy",
+          label: sortLabels[f.sortBy] || "Top Sales",
+          active: f.sortBy !== DEFAULT_FILTERS.sortBy,
+          count: 0
+        },
+        {
+          id: "duration",
+          label: durLabels[f.duration],
+          active: f.duration !== "Semua",
+          count: f.duration !== "Semua" ? 1 : 0
+        },
+        {
+          id: "views",
+          label: viewLabels[f.minViews],
+          active: f.minViews !== "Semua",
+          count: f.minViews !== "Semua" ? 1 : 0
+        },
+        {
+          id: "promo",
+          label: promoLabels[f.promo],
+          active: f.promo !== "all",
+          count: f.promo !== "all" ? 1 : 0
+        },
+        {
+          id: "source",
+          label: sourceLabels[f.source],
+          active: f.source !== "all",
+          count: f.source !== "all" ? 1 : 0
+        },
+        {
+          id: "date",
+          label: `Periode: ${formatIndoDate(f.fromDate)} - ${formatIndoDate(f.toDate)}`,
+          active: f.fromDate !== DEFAULT_FILTERS.fromDate || f.toDate !== DEFAULT_FILTERS.toDate,
+          count: 0
+        }
+      ];
+
+      bar.innerHTML = defs.map((d) => {
+        const borderCls = d.active ? "border-primary text-on-surface" : "border-border-subtle text-on-surface-muted hover:text-on-surface";
+        const isOpen = state.openDropdown === d.id;
+        return `
+          <div class="relative" data-filter-wrap="${d.id}">
+            <button
+              type="button"
+              data-filter-trigger="${d.id}"
+              aria-expanded="${isOpen}"
+              class="inline-flex items-center gap-xs min-h-10 px-md rounded-control bg-surface-elevated hover:bg-surface-hover border ${borderCls} font-label text-label-md whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-interactive"
+            >
+              <span>${d.label}</span>
+              ${d.count > 0 ? `<span class="px-1.5 py-0.5 rounded-full bg-primary text-on-primary text-label-xs font-semibold leading-none">${d.count}</span>` : ""}
+              <svg class="w-3.5 h-3.5 opacity-75 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            ${isOpen ? renderDropdownPanel(d.id) : ""}
+          </div>
+        `;
+      }).join("") + (isAnyFilterActive() ? `
+        <button
+          id="desktop-reset-btn"
+          type="button"
+          class="inline-flex items-center gap-xs min-h-10 px-md rounded-control text-on-surface-muted hover:text-on-surface font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-interactive"
+        >
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          <span>Reset filter</span>
+        </button>
+      ` : "");
+
+      // Mobile count badge
+      const mCount = document.getElementById("mobile-filter-count");
+      const mReset = document.getElementById("mobile-reset-btn");
+      const activeCnt = countActiveFilters();
+      if (activeCnt > 0) {
+        mCount.textContent = String(activeCnt);
+        mCount.classList.remove("hidden");
+        mReset.classList.remove("hidden");
+      } else {
+        mCount.classList.add("hidden");
+        mReset.classList.add("hidden");
+      }
+    }
+
+    function getAvailableSubcategories() {
+      const mc = state.filters.mainCategory;
+      if (mc && mc !== "Semua" && SUBCATEGORIES_MAP[mc]) {
+        return SUBCATEGORIES_MAP[mc];
+      }
+      return Object.values(SUBCATEGORIES_MAP).flat();
+    }
+
+    function renderDropdownPanel(id) {
+      const f = state.filters;
+      const baseCls = "absolute right-0 top-full mt-sm z-40 min-w-[220px] bg-surface border border-border-subtle rounded-card p-sm flex flex-col gap-xs";
+
+      if (id === "country") {
+        return `<div class="${baseCls}">${COUNTRIES.map((c) => optBtn("country", c, c, f.country === c)).join("")}</div>`;
+      }
+      if (id === "mainCategory") {
+        const filtered = ["Semua", ...CATEGORIES].filter((c) => c.toLowerCase().includes(state.categoryQuery.toLowerCase()));
+        return `
+          <div class="absolute right-0 top-full mt-sm z-40 w-64 bg-surface border border-border-subtle rounded-card p-sm flex flex-col gap-sm">
+            <input
+              id="cat-search-input"
+              type="text"
+              value="${state.categoryQuery}"
+              placeholder="Cari main kategori..."
+              class="w-full min-h-10 px-md rounded-control bg-canvas border border-border-subtle text-on-surface text-label-md focus:border-primary focus:ring-0"
+            />
+            <div class="flex flex-col gap-xs max-h-56 overflow-y-auto">
+              ${filtered.map((c) => optBtn("mainCategory", c, c === "Semua" ? "Semua Main Kategori" : c, f.mainCategory === c)).join("") || `<p class="px-md py-sm text-label-md text-on-surface-muted">Tidak ditemukan</p>`}
+            </div>
+          </div>
+        `;
+      }
+      if (id === "subCategory") {
+        const pool = getAvailableSubcategories();
+        const filtered = ["Semua", ...pool].filter((c) => c.toLowerCase().includes(state.subCategoryQuery.toLowerCase()));
+        return `
+          <div class="absolute right-0 top-full mt-sm z-40 w-64 bg-surface border border-border-subtle rounded-card p-sm flex flex-col gap-sm">
+            <input
+              id="subcat-search-input"
+              type="text"
+              value="${state.subCategoryQuery}"
+              placeholder="Cari sub kategori..."
+              class="w-full min-h-10 px-md rounded-control bg-canvas border border-border-subtle text-on-surface text-label-md focus:border-primary focus:ring-0"
+            />
+            <div class="flex flex-col gap-xs max-h-56 overflow-y-auto">
+              ${filtered.map((c) => optBtn("subCategory", c, c === "Semua" ? "Semua Sub Kategori" : c, f.subCategory === c)).join("") || `<p class="px-md py-sm text-label-md text-on-surface-muted">Tidak ditemukan</p>`}
+            </div>
+          </div>
+        `;
+      }
+      if (id === "sortBy") {
+        const opts = [
+          ["top_sales", "Top Sales (Penjualan Tertinggi)"],
+          ["views", "Tayangan Tertinggi"],
+          ["gmv", "GMV Tertinggi"],
+          ["latest", "Terbaru"]
+        ];
+        return `<div class="${baseCls} min-w-[250px]">${opts.map(([v, l]) => optBtn("sortBy", v, l, f.sortBy === v)).join("")}</div>`;
+      }
+      if (id === "duration") {
+        const opts = [["Semua", "Semua durasi"], ["<15", "<15 dtk"], ["15-30", "15-30 dtk"], ["31-60", "31-60 dtk"], [">60", ">60 dtk"]];
+        return `<div class="${baseCls}">${opts.map(([v, l]) => optBtn("duration", v, l, f.duration === v)).join("")}</div>`;
+      }
+      if (id === "views") {
+        const opts = [["Semua", "Semua tayangan"], ["100k", ">100 rb"], ["1m", ">1 jt"], ["5m", ">5 jt"], ["10m", ">10 jt"]];
+        return `<div class="${baseCls}">${opts.map(([v, l]) => optBtn("minViews", v, l, f.minViews === v)).join("")}</div>`;
+      }
+      if (id === "promo") {
+        const opts = [["all", "Semua"], ["ad", "Iklan"], ["organic", "Organik"]];
+        return `<div class="${baseCls}">${opts.map(([v, l]) => optBtn("promo", v, l, f.promo === v)).join("")}</div>`;
+      }
+      if (id === "source") {
+        const opts = [["all", "Semua"], ["original", "Asli"], ["ai", "AI"]];
+        return `<div class="${baseCls}">${opts.map(([v, l]) => optBtn("source", v, l, f.source === v)).join("")}</div>`;
+      }
+      if (id === "date") {
+        const FULL_MONTHS_ID = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+        const buildMonth = (yr, mo) => {
+          const title = `${FULL_MONTHS_ID[mo]} ${yr}`;
+          const firstDow = (new Date(Date.UTC(yr, mo, 1)).getUTCDay() + 6) % 7; // Mon=0..Sun=6
+          const daysInMonth = new Date(Date.UTC(yr, mo + 1, 0)).getUTCDate();
+          const prevDays = new Date(Date.UTC(yr, mo, 0)).getUTCDate();
+          const cells = [];
+          for (let i = firstDow - 1; i >= 0; i--) {
+            cells.push({ day: prevDays - i, iso: null, outside: true });
+          }
+          for (let d = 1; d <= daysInMonth; d++) {
+            const iso = `${yr}-${String(mo + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+            cells.push({ day: d, iso, outside: false });
+          }
+          while (cells.length < 42) {
+            cells.push({ day: cells.length - (firstDow + daysInMonth) + 1, iso: null, outside: true });
+          }
+          const dFrom = state.draftFromDate;
+          const dTo = state.draftToDate;
+          return `
+            <div class="flex flex-col gap-xs">
+              <div class="grid grid-cols-7 gap-y-1 text-center text-[11px] font-medium text-on-surface-muted pb-1">
+                <span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span><span>Min</span>
+              </div>
+              <div class="grid grid-cols-7 gap-y-1 text-center text-label-sm tabular-nums">
+                ${cells.map((c) => {
+                  if (c.outside) {
+                    return `<span class="h-8 flex items-center justify-center text-on-surface-muted/35 select-none">${c.day}</span>`;
+                  }
+                  const isStart = dFrom && c.iso === dFrom;
+                  const isEnd = dTo && c.iso === dTo;
+                  const inRange = dFrom && dTo && c.iso > dFrom && c.iso < dTo;
+                  let cls = "h-8 w-full flex items-center justify-center rounded-control transition-colors ";
+                  if (isStart || isEnd) {
+                    cls += "bg-on-surface text-canvas font-semibold";
+                  } else if (inRange) {
+                    cls += "bg-surface-elevated text-on-surface font-medium rounded-none";
+                  } else {
+                    cls += "text-on-surface-muted hover:bg-surface-elevated hover:text-on-surface";
+                  }
+                  return `<button type="button" data-cal-day="${c.iso}" class="${cls}">${c.day}</button>`;
+                }).join("")}
+              </div>
+            </div>
+          `;
+        };
+
+        const m1Year = state.calYear;
+        const m1Month = state.calMonth;
+        const m2Date = new Date(Date.UTC(m1Year, m1Month + 1, 1));
+        const m2Year = m2Date.getUTCFullYear();
+        const m2Month = m2Date.getUTCMonth();
+
+        return `
+          <div class="absolute right-0 top-full mt-sm z-40 w-[560px] max-w-[92vw] bg-surface border border-border-subtle rounded-card p-lg flex flex-col gap-md shadow-2xl">
+            <div class="flex items-center justify-between gap-md">
+              <button type="button" data-cal-nav="-1" aria-label="Bulan sebelumnya" class="w-8 h-8 rounded-control bg-surface-elevated border border-border-subtle text-on-surface hover:bg-surface-hover flex items-center justify-center">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
+              </button>
+              <div class="flex-1 grid grid-cols-2 text-center font-headline text-label-md font-semibold text-on-surface">
+                <span>${FULL_MONTHS_ID[m1Month]} ${m1Year}</span>
+                <span>${FULL_MONTHS_ID[m2Month]} ${m2Year}</span>
+              </div>
+              <button type="button" data-cal-nav="1" aria-label="Bulan berikutnya" class="w-8 h-8 rounded-control bg-surface-elevated border border-border-subtle text-on-surface hover:bg-surface-hover flex items-center justify-center">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-lg">
+              ${buildMonth(m1Year, m1Month)}
+              ${buildMonth(m2Year, m2Month)}
+            </div>
+
+            <div class="pt-md border-t border-border-subtle flex flex-wrap items-center justify-between gap-sm">
+              <div class="flex items-center gap-xs">
+                <button type="button" data-date-preset="7d" class="px-sm py-1.5 rounded-control text-label-xs font-medium text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated">7 hari</button>
+                <button type="button" data-date-preset="15d" class="px-sm py-1.5 rounded-control text-label-xs font-medium text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated">15 hari</button>
+                <button type="button" data-date-preset="30d" class="px-sm py-1.5 rounded-control text-label-xs font-medium text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated">30 hari</button>
+              </div>
+              <div class="flex items-center gap-xs">
+                <button type="button" id="cal-clear-btn" class="h-8 px-md rounded-control bg-canvas border border-border-subtle text-label-xs font-medium text-on-surface hover:bg-surface-elevated">Kosongkan</button>
+                <button type="button" id="apply-date-range-btn" class="h-8 px-md rounded-control bg-on-surface text-canvas text-label-xs font-semibold hover:opacity-90">Kirim</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+      return "";
+    }
+
+    function optBtn(key, val, label, selected) {
+      return `
+        <button type="button" data-filter-set="${key}" data-filter-val="${val}" class="w-full min-h-10 px-md rounded-control flex items-center justify-between text-left font-label text-label-md ${selected ? "bg-surface-elevated text-on-surface font-semibold" : "text-on-surface-muted hover:bg-surface-elevated hover:text-on-surface"}">
+          <span>${label}</span>
+          ${selected ? `<span class="text-primary">✓</span>` : ""}
+        </button>
+      `;
+    }
+
+    // =========================================================================
+    // 7. VIDEO CARD & SKELETON RENDERING
+    // =========================================================================
+    function renderSkeletons(count = 12) {
+      const grid = document.getElementById("video-grid");
+      grid.innerHTML = Array.from({ length: count }, () => `
+        <div data-component="CardSkeleton" class="bg-surface border border-border-subtle rounded-card p-sm flex flex-col gap-sm">
+          <div class="aspect-[2/3] w-full rounded-card bg-surface-elevated skeleton-pulse"></div>
+          <div class="grid grid-cols-3 gap-xs py-xs">
+            <div class="h-7 rounded bg-surface-elevated skeleton-pulse"></div>
+            <div class="h-7 rounded bg-surface-elevated skeleton-pulse"></div>
+            <div class="h-7 rounded bg-surface-elevated skeleton-pulse"></div>
+          </div>
+          <div class="flex gap-xs">
+            <div class="flex-1 h-10 rounded-control bg-surface-elevated skeleton-pulse"></div>
+            <div class="w-10 h-10 rounded-control bg-surface-elevated skeleton-pulse"></div>
+            <div class="w-10 h-10 rounded-control bg-surface-elevated skeleton-pulse"></div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function buildCardHtml(v) {
+      const isLiked = state.likedIds.has(v.id);
+      const isBookmarked = state.bookmarkedIds.has(v.id);
+      const durText = formatDuration(v.durationSec);
+
+      return `
+        <article
+          data-component="VideoCard"
+          data-video-id="${v.id}"
+          class="bg-surface border border-border-subtle rounded-card p-sm flex flex-col gap-sm relative"
+        >
+          <!-- A. Thumbnail 2:3 -->
+          <div class="relative aspect-[2/3] w-full rounded-card overflow-hidden bg-surface-elevated group cursor-pointer" data-open-video="${v.id}">
+            <img
+              src="${v.thumbnailUrl}"
+              alt="${v.title}"
+              loading="lazy"
+              onerror="this.style.display='none';this.nextElementSibling.hidden=false;"
+              class="thumb-img w-full h-full object-cover transition-transform duration-interactive"
+            />
+            <div hidden class="w-full h-full bg-surface-elevated flex items-center justify-center text-on-surface-muted">
+              <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+            </div>
+
+            <!-- Top-left badges -->
+            <div class="absolute top-sm left-sm flex items-center gap-xs flex-wrap">
+              <span data-design-text-token="label-xs" class="px-1.5 py-0.5 rounded-badge bg-scrim/60 text-on-surface font-label text-label-xs tabular-nums">${durText}</span>
+              ${v.isAd ? `<span data-design-text-token="label-xs" class="px-1.5 py-0.5 rounded-badge bg-scrim/60 text-on-surface font-label text-label-xs">Iklan</span>` : ""}
+              ${v.isAI ? `<span data-design-text-token="label-xs" class="px-1.5 py-0.5 rounded-badge bg-scrim/60 text-on-surface font-label text-label-xs">AI</span>` : ""}
+            </div>
+
+            <!-- Top-right heart + count -->
+            <div class="absolute top-sm right-sm flex flex-col items-center gap-1 z-10">
+              <button
+                type="button"
+                data-like-btn="${v.id}"
+                aria-label="${isLiked ? "Batal suka video" : "Suka video"}"
+                aria-pressed="${isLiked}"
+                class="w-10 h-10 rounded-full bg-scrim/60 text-on-surface flex items-center justify-center hover:bg-scrim/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-interactive"
+              >
+                <svg class="w-4 h-4 ${isLiked ? "fill-error text-error" : ""}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+              </button>
+              <span data-like-count="${v.id}" data-design-text-token="label-xs" class="px-1.5 py-0.5 rounded-badge bg-scrim/60 font-label text-label-xs text-on-surface tabular-nums">${formatCompact(v.likes + (isLiked ? 1 : 0))}</span>
+            </div>
+
+            <!-- Center play button -->
+            <button
+              type="button"
+              data-open-video="${v.id}"
+              aria-label="Putar ${v.title}"
+              class="absolute inset-0 m-auto w-11 h-11 rounded-full bg-scrim/60 text-on-surface flex items-center justify-center hover:bg-scrim/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-interactive"
+            >
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+            </button>
+
+            <!-- Hover preview indicator -->
+            <div data-preview-pill class="hidden absolute top-1/2 left-1/2 -translate-x-1/2 mt-7 px-sm py-0.5 rounded-badge bg-scrim/75 text-on-surface font-label text-label-xs pointer-events-none">
+              Pratinjau
+            </div>
+
+            <!-- Bottom gradient + product + 2-line title -->
+            <div class="absolute inset-x-0 bottom-0 p-sm pt-lg bg-gradient-to-t from-scrim/95 via-scrim/80 to-transparent flex items-end gap-sm pointer-events-none">
+              <img src="${v.product.imageUrl}" alt="${v.product.name}" class="w-9 h-9 rounded-badge object-cover shrink-0 border border-border-subtle bg-surface-elevated" />
+              <h3 data-design-text-token="label-md" class="font-body text-label-md text-on-surface line-clamp-2 leading-snug">
+                ${v.title}
+              </h3>
+            </div>
+          </div>
+
+          <!-- B. MetricRow (3 centered columns) -->
+          <div data-component="MetricRow" class="grid grid-cols-3 gap-xs text-center py-xs border-b border-border-subtle">
+            <div class="flex flex-col">
+              <span data-design-text-token="metric-val" class="font-metric text-metric-val text-on-surface tabular-nums">${formatCompact(v.views)}</span>
+              <span data-design-text-token="label-xs" class="font-label text-label-xs text-on-surface-muted">Tayangan</span>
+            </div>
+            <div class="flex flex-col">
+              <span data-design-text-token="metric-val" class="font-metric text-metric-val text-on-surface tabular-nums">${formatCompact(v.sales)}</span>
+              <span data-design-text-token="label-xs" class="font-label text-label-xs text-on-surface-muted">Penjualan</span>
+            </div>
+            <div class="flex flex-col">
+              <span data-design-text-token="metric-val" class="font-metric text-metric-val text-on-surface tabular-nums">${formatGmv(v.gmvIdr)}</span>
+              <span data-design-text-token="label-xs" class="font-label text-label-xs text-on-surface-muted">GMV</span>
+            </div>
+          </div>
+
+          <!-- C. Action Row -->
+          <div class="flex items-center gap-xs relative">
+            <button
+              type="button"
+              data-open-video="${v.id}"
+              class="flex-1 min-h-10 rounded-control bg-surface-elevated text-on-surface-elevated font-label text-label-md hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-interactive"
+            >
+              <span data-design-text-token="label-md">Lihat</span>
+            </button>
+            <button
+              type="button"
+              data-bookmark-btn="${v.id}"
+              aria-label="${isBookmarked ? "Hapus bookmark" : "Simpan ke bookmark"}"
+              aria-pressed="${isBookmarked}"
+              class="w-10 h-10 rounded-control bg-surface-elevated text-on-surface hover:bg-surface-hover flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-interactive"
+            >
+              <svg class="w-4 h-4 ${isBookmarked ? "fill-promo text-promo" : ""}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+            </button>
+            <button
+              type="button"
+              data-more-btn="${v.id}"
+              aria-label="Opsi lainnya"
+              class="w-10 h-10 rounded-control bg-surface-elevated text-on-surface hover:bg-surface-hover flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-interactive"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="1"/><circle cx="12" cy="5" r="1"/><circle cx="12" cy="19" r="1"/></svg>
+            </button>
+          </div>
+        </article>
+      `;
+    }
+
+    // =========================================================================
+    // 8. LOAD & REFRESH PIPELINE
+    // =========================================================================
+    function refreshGrid(reset = true) {
+      const grid = document.getElementById("video-grid");
+      const empty = document.getElementById("empty-state");
+      const err = document.getElementById("error-state");
+      const loadMoreBtn = document.getElementById("load-more-btn");
+      const summary = document.getElementById("result-summary");
+
+      err.hidden = true;
+
+      if (reset) {
+        const res = getVideos(state.filters, 0, 24);
+        state.items = res.items;
+        state.total = res.total;
+        state.nextCursor = res.nextCursor;
+        grid.innerHTML = state.items.map(buildCardHtml).join("");
+      } else if (state.nextCursor !== null) {
+        const res = getVideos(state.filters, state.nextCursor, 24);
+        state.items = state.items.concat(res.items);
+        state.nextCursor = res.nextCursor;
+        grid.insertAdjacentHTML("beforeend", res.items.map(buildCardHtml).join(""));
+      }
+
+      if (state.items.length === 0) {
+        grid.hidden = true;
+        empty.hidden = false;
+        loadMoreBtn.hidden = true;
+        summary.textContent = "0 konten ditemukan";
+      } else {
+        grid.hidden = false;
+        empty.hidden = true;
+        loadMoreBtn.hidden = state.nextCursor === null;
+        summary.textContent = `Menampilkan ${state.items.length} dari ${state.total} konten`;
+      }
+
+      attachHoverPreview();
+      syncStateToUrl(state.activeVideoId);
+    }
+
+    function attachHoverPreview() {
+      document.querySelectorAll('[data-component="VideoCard"]').forEach((card) => {
+        if (card.dataset.hoverBound) return;
+        card.dataset.hoverBound = "1";
+        let timer = null;
+        card.addEventListener("mouseenter", () => {
+          timer = setTimeout(() => {
+            card.classList.add("preview-active");
+            const pill = card.querySelector("[data-preview-pill]");
+            if (pill) pill.classList.remove("hidden");
+          }, 300);
+        });
+        card.addEventListener("mouseleave", () => {
+          clearTimeout(timer);
+          card.classList.remove("preview-active");
+          const pill = card.querySelector("[data-preview-pill]");
+          if (pill) pill.classList.add("hidden");
+        });
+      });
+    }
+
+    // =========================================================================
+    // 9. MODAL DETAIL, BUG DIALOG, MOBILE BOTTOM SHEET
+    // =========================================================================
+    function openVideoModal(videoId) {
+      const v = ALL_VIDEOS.find((x) => x.id === videoId);
+      if (!v) return;
+      state.activeVideoId = v.id;
+      syncStateToUrl(v.id);
+
+      document.getElementById("modal-media-img").src = v.thumbnailUrl;
+      document.getElementById("modal-media-img").alt = v.title;
+      document.getElementById("modal-video-title").textContent = v.title;
+      document.getElementById("modal-duration").textContent = formatDuration(v.durationSec);
+      document.getElementById("modal-creator-avatar").src = v.creatorAvatarUrl;
+      document.getElementById("modal-creator-avatar").alt = v.creatorName;
+      document.getElementById("modal-creator").textContent = v.creatorName;
+      document.getElementById("modal-published").textContent = formatRelativeIndo(v.publishedAt);
+      document.getElementById("modal-tiktok-link").href = v.videoUrl || "https://www.tiktok.com";
+
+      const likeTotal = v.likes + (state.likedIds.has(v.id) ? 1 : 0);
+      document.getElementById("modal-m-views").textContent = formatCompact(v.views);
+      document.getElementById("modal-m-likes").textContent = formatCompact(likeTotal);
+      document.getElementById("modal-m-gmv").textContent = formatGmv(v.gmvIdr);
+      document.getElementById("modal-m-gmv-per-1k").textContent =
+        v.gmvIdr != null && v.views > 0
+          ? `${formatFullIdr((v.gmvIdr / v.views) * 1000)} per 1.000 tayangan`
+          : "-";
+      document.getElementById("modal-m-engagement").textContent =
+        v.views > 0 ? `${((likeTotal / v.views) * 100).toFixed(1).replace(".", ",")}%` : "-";
+      document.getElementById("modal-m-sales").textContent = formatCompact(v.sales);
+
+      document.getElementById("modal-product-img").src = v.product.imageUrl;
+      document.getElementById("modal-product-img").alt = v.product.name;
+      document.getElementById("modal-product-name").textContent = v.product.name;
+      document.getElementById("modal-product-price").textContent = formatFullIdr(v.product.priceIdr);
+      document.getElementById("modal-product-sold").textContent =
+        v.product.totalSold != null ? `${formatCompact(v.product.totalSold)} terjual` : "-";
+
+      document.getElementById("video-modal-backdrop").hidden = false;
+      document.getElementById("modal-close-btn").focus();
+    }
+
+    function closeVideoModal() {
+      state.activeVideoId = null;
+      clearInterval(state.playTimer);
+      document.getElementById("modal-playing-bar").hidden = true;
+      document.getElementById("video-modal-backdrop").hidden = true;
+      syncStateToUrl(null);
+    }
+
+    function openMobileSheet() {
+      const f = state.filters;
+      const subPool = getAvailableSubcategories();
+      const body = document.getElementById("mobile-sheet-body");
+      body.innerHTML = `
+        <div class="flex flex-col gap-sm">
+          <span class="font-label text-label-md text-on-surface">Negara</span>
+          <div class="flex flex-wrap gap-sm">
+            ${COUNTRIES.map((c) => `<button type="button" data-ms-country="${c}" class="min-h-10 px-md rounded-control border font-label text-label-md ${f.country === c ? "border-primary bg-surface-elevated text-on-surface" : "border-border-subtle text-on-surface-muted"}">${c}</button>`).join("")}
+          </div>
+        </div>
+        <div class="flex flex-col gap-sm">
+          <span class="font-label text-label-md text-on-surface">Main Kategori</span>
+          <div class="flex flex-wrap gap-sm">
+            ${["Semua", ...CATEGORIES].map((c) => `<button type="button" data-ms-maincat="${c}" class="min-h-10 px-md rounded-control border font-label text-label-md ${f.mainCategory === c ? "border-primary bg-surface-elevated text-on-surface" : "border-border-subtle text-on-surface-muted"}">${c}</button>`).join("")}
+          </div>
+        </div>
+        <div class="flex flex-col gap-sm">
+          <span class="font-label text-label-md text-on-surface">Sub Kategori</span>
+          <div class="flex flex-wrap gap-sm">
+            ${["Semua", ...subPool].map((c) => `<button type="button" data-ms-subcat="${c}" class="min-h-10 px-md rounded-control border font-label text-label-md ${f.subCategory === c ? "border-primary bg-surface-elevated text-on-surface" : "border-border-subtle text-on-surface-muted"}">${c}</button>`).join("")}
+          </div>
+        </div>
+        <div class="flex flex-col gap-sm">
+          <span class="font-label text-label-md text-on-surface">Urutkan (Top Sales)</span>
+          <div class="flex flex-wrap gap-sm">
+            ${[["top_sales", "Top Sales"], ["views", "Tayangan"], ["gmv", "GMV"], ["latest", "Terbaru"]].map(([v, l]) => `<button type="button" data-ms-sort="${v}" class="min-h-10 px-md rounded-control border font-label text-label-md ${f.sortBy === v ? "border-primary bg-surface-elevated text-on-surface" : "border-border-subtle text-on-surface-muted"}">${l}</button>`).join("")}
+          </div>
+        </div>
+        <div class="flex flex-col gap-sm">
+          <span class="font-label text-label-md text-on-surface">Periode Tanggal</span>
+          <div class="grid grid-cols-2 gap-sm">
+            <input id="ms-date-from" type="date" value="${f.fromDate}" min="2026-12-01" max="2026-12-31" class="min-h-10 px-sm rounded-control bg-canvas border border-border-subtle text-on-surface text-label-sm" />
+            <input id="ms-date-to" type="date" value="${f.toDate}" min="2026-12-01" max="2026-12-31" class="min-h-10 px-sm rounded-control bg-canvas border border-border-subtle text-on-surface text-label-sm" />
+          </div>
+        </div>
+        <div class="flex flex-col gap-sm">
+          <span class="font-label text-label-md text-on-surface">Durasi</span>
+          <div class="flex flex-wrap gap-sm">
+            ${[["Semua", "Semua"], ["<15", "<15 dtk"], ["15-30", "15-30 dtk"], ["31-60", "31-60 dtk"], [">60", ">60 dtk"]].map(([v, l]) => `<button type="button" data-ms-dur="${v}" class="min-h-10 px-md rounded-control border font-label text-label-md ${f.duration === v ? "border-primary bg-surface-elevated text-on-surface" : "border-border-subtle text-on-surface-muted"}">${l}</button>`).join("")}
+          </div>
+        </div>
+        <div class="flex flex-col gap-sm">
+          <span class="font-label text-label-md text-on-surface">Jumlah tayangan</span>
+          <div class="flex flex-wrap gap-sm">
+            ${[["Semua", "Semua"], ["100k", ">100 rb"], ["1m", ">1 jt"], ["5m", ">5 jt"], ["10m", ">10 jt"]].map(([v, l]) => `<button type="button" data-ms-views="${v}" class="min-h-10 px-md rounded-control border font-label text-label-md ${f.minViews === v ? "border-primary bg-surface-elevated text-on-surface" : "border-border-subtle text-on-surface-muted"}">${l}</button>`).join("")}
+          </div>
+        </div>
+        <div class="flex flex-col gap-sm">
+          <span class="font-label text-label-md text-on-surface">Promosi</span>
+          <div class="flex flex-wrap gap-sm">
+            ${[["all", "Semua"], ["ad", "Iklan"], ["organic", "Organik"]].map(([v, l]) => `<button type="button" data-ms-promo="${v}" class="min-h-10 px-md rounded-control border font-label text-label-md ${f.promo === v ? "border-primary bg-surface-elevated text-on-surface" : "border-border-subtle text-on-surface-muted"}">${l}</button>`).join("")}
+          </div>
+        </div>
+        <div class="flex flex-col gap-sm">
+          <span class="font-label text-label-md text-on-surface">Sumber</span>
+          <div class="flex flex-wrap gap-sm">
+            ${[["all", "Semua"], ["original", "Asli"], ["ai", "AI"]].map(([v, l]) => `<button type="button" data-ms-source="${v}" class="min-h-10 px-md rounded-control border font-label text-label-md ${f.source === v ? "border-primary bg-surface-elevated text-on-surface" : "border-border-subtle text-on-surface-muted"}">${l}</button>`).join("")}
+          </div>
+        </div>
+      `;
+      document.getElementById("mobile-sheet-backdrop").hidden = false;
+    }
+
+    // =========================================================================
+    // 10. EVENT WIRING
+    // =========================================================================
+    document.addEventListener("click", (e) => {
+      // Filter dropdown trigger
+      const trigger = e.target.closest("[data-filter-trigger]");
+      if (trigger) {
+        const id = trigger.dataset.filterTrigger;
+        state.openDropdown = state.openDropdown === id ? null : id;
+        renderDesktopFilterBar();
+        const searchInput = document.getElementById("cat-search-input") || document.getElementById("subcat-search-input");
+        if (searchInput) searchInput.focus();
+        return;
+      }
+
+      // Filter single option
+      const opt = e.target.closest("[data-filter-set]");
+      if (opt) {
+        const key = opt.dataset.filterSet;
+        const val = opt.dataset.filterVal;
+        state.filters[key] = val;
+        if (key === "mainCategory") {
+          const validSubs = getAvailableSubcategories();
+          if (state.filters.subCategory !== "Semua" && !validSubs.includes(state.filters.subCategory)) {
+            state.filters.subCategory = "Semua";
+          }
+        }
+        state.openDropdown = null;
+        renderDesktopFilterBar();
+        refreshGrid(true);
+        return;
+      }
+
+      // Calendar month navigation (< / >)
+      const calNav = e.target.closest("[data-cal-nav]");
+      if (calNav) {
+        const delta = Number(calNav.dataset.calNav);
+        const d = new Date(Date.UTC(state.calYear, state.calMonth + delta, 1));
+        state.calYear = d.getUTCFullYear();
+        state.calMonth = d.getUTCMonth();
+        renderDesktopFilterBar();
+        return;
+      }
+
+      // Calendar day click (range picking)
+      const calDay = e.target.closest("[data-cal-day]");
+      if (calDay) {
+        const iso = calDay.dataset.calDay;
+        if (!state.calPickingEnd || !state.draftFromDate) {
+          state.draftFromDate = iso;
+          state.draftToDate = iso;
+          state.calPickingEnd = true;
+        } else {
+          if (iso < state.draftFromDate) {
+            state.draftToDate = state.draftFromDate;
+            state.draftFromDate = iso;
+          } else {
+            state.draftToDate = iso;
+          }
+          state.calPickingEnd = false;
+        }
+        renderDesktopFilterBar();
+        return;
+      }
+
+      // Date template preset (7 hari, 15 hari, 30 hari)
+      const preset = e.target.closest("[data-date-preset]");
+      if (preset) {
+        const p = preset.dataset.datePreset;
+        const end = "2026-12-20";
+        const days = p === "7d" ? 6 : p === "15d" ? 14 : 29;
+        const startObj = new Date(Date.UTC(2026, 11, 20 - days));
+        const start = startObj.toISOString().slice(0, 10);
+        state.draftFromDate = start;
+        state.draftToDate = end;
+        state.calPickingEnd = false;
+        state.filters.fromDate = start;
+        state.filters.toDate = end;
+        state.openDropdown = null;
+        renderDesktopFilterBar();
+        refreshGrid(true);
+        return;
+      }
+
+      // Kosongkan
+      if (e.target.closest("#cal-clear-btn")) {
+        state.draftFromDate = "";
+        state.draftToDate = "";
+        state.calPickingEnd = false;
+        renderDesktopFilterBar();
+        return;
+      }
+
+      // Kirim
+      if (e.target.closest("#apply-date-range-btn")) {
+        if (state.draftFromDate && state.draftToDate) {
+          state.filters.fromDate = state.draftFromDate;
+          state.filters.toDate = state.draftToDate;
+        } else {
+          state.filters.fromDate = DEFAULT_FILTERS.fromDate;
+          state.filters.toDate = DEFAULT_FILTERS.toDate;
+        }
+        state.openDropdown = null;
+        renderDesktopFilterBar();
+        refreshGrid(true);
+        return;
+      }
+
+      // Close dropdown on outside click
+      if (state.openDropdown && !e.target.closest("[data-filter-wrap]")) {
+        state.openDropdown = null;
+        renderDesktopFilterBar();
+      }
+
+      // Reset buttons
+      if (e.target.closest("#desktop-reset-btn") || e.target.closest("#empty-reset-btn") || e.target.closest("#mobile-reset-btn")) {
+        state.filters = { ...DEFAULT_FILTERS };
+        state.openDropdown = null;
+        renderDesktopFilterBar();
+        refreshGrid(true);
+        return;
+      }
+
+      // Tabs
+      const tabBtn = e.target.closest("[data-tab]");
+      if (tabBtn) {
+        state.filters.tab = tabBtn.dataset.tab;
+        document.querySelectorAll("[data-tab]").forEach((b) => {
+          const active = b.dataset.tab === state.filters.tab;
+          b.setAttribute("aria-selected", String(active));
+          b.tabIndex = active ? 0 : -1;
+          b.className = active
+            ? "min-h-10 px-xs pb-sm border-b-2 border-primary text-on-surface font-body text-body-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-interactive"
+            : "min-h-10 px-xs pb-sm border-b-2 border-transparent text-on-surface-muted hover:text-on-surface font-body text-body-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-interactive";
+        });
+        refreshGrid(true);
+        return;
+      }
+
+      // Like button
+      const likeBtn = e.target.closest("[data-like-btn]");
+      if (likeBtn) {
+        e.stopPropagation();
+        const id = likeBtn.dataset.likeBtn;
+        const added = !state.likedIds.has(id);
+        if (added) state.likedIds.add(id);
+        else state.likedIds.delete(id);
+        safeSetStorage("trenjual_likes", Array.from(state.likedIds));
+        showToast(added ? "Ditambahkan ke video yang disukai" : "Dihapus dari video yang disukai");
+        refreshGrid(true);
+        return;
+      }
+
+      // Bookmark button
+      const bmBtn = e.target.closest("[data-bookmark-btn]");
+      if (bmBtn) {
+        e.stopPropagation();
+        const id = bmBtn.dataset.bookmarkBtn;
+        const added = !state.bookmarkedIds.has(id);
+        if (added) state.bookmarkedIds.add(id);
+        else state.bookmarkedIds.delete(id);
+        safeSetStorage("trenjual_bookmarks", Array.from(state.bookmarkedIds));
+        showToast(added ? "Disimpan ke Bookmark" : "Dihapus dari Bookmark");
+        refreshGrid(true);
+        return;
+      }
+
+      // More menu
+      const moreBtn = e.target.closest("[data-more-btn]");
+      if (moreBtn) {
+        e.stopPropagation();
+        const existing = document.getElementById("card-context-menu");
+        if (existing) existing.remove();
+        const id = moreBtn.dataset.moreBtn;
+        const menu = document.createElement("div");
+        menu.id = "card-context-menu";
+        menu.className = "absolute right-sm bottom-12 z-30 w-44 bg-surface border border-border-subtle rounded-card p-xs flex flex-col gap-xs";
+        menu.innerHTML = `
+          <button type="button" data-ctx-copy="${id}" class="w-full min-h-10 px-md rounded-control text-left font-label text-label-md text-on-surface hover:bg-surface-elevated">Salin link</button>
+          <button type="button" data-ctx-open="${id}" class="w-full min-h-10 px-md rounded-control text-left font-label text-label-md text-on-surface hover:bg-surface-elevated">Buka di TikTok</button>
+          <button type="button" data-ctx-report="${id}" class="w-full min-h-10 px-md rounded-control text-left font-label text-label-md text-error hover:bg-surface-elevated">Laporkan</button>
+        `;
+        moreBtn.closest('[data-component="VideoCard"]').appendChild(menu);
+        return;
+      }
+
+      const ctxCopy = e.target.closest("[data-ctx-copy]");
+      if (ctxCopy) {
+        try { navigator.clipboard?.writeText(`${window.location.origin}${window.location.pathname}?video=${ctxCopy.dataset.ctxCopy}`); } catch {}
+        document.getElementById("card-context-menu")?.remove();
+        showToast("Tautan video disalin");
+        return;
+      }
+      const ctxOpen = e.target.closest("[data-ctx-open]");
+      if (ctxOpen) {
+        document.getElementById("card-context-menu")?.remove();
+        showToast("Membuka tautan TikTok di tab baru");
+        return;
+      }
+      const ctxReport = e.target.closest("[data-ctx-report]");
+      if (ctxReport) {
+        document.getElementById("card-context-menu")?.remove();
+        document.getElementById("bug-modal-backdrop").hidden = false;
+        return;
+      }
+
+      if (!e.target.closest("#card-context-menu")) {
+        document.getElementById("card-context-menu")?.remove();
+      }
+
+      // Open video detail modal
+      const openTrig = e.target.closest("[data-open-video]");
+      if (openTrig) {
+        openVideoModal(openTrig.dataset.openVideo);
+        return;
+      }
+
+      // Mobile sheet options
+      const msCountry = e.target.closest("[data-ms-country]");
+      if (msCountry) { state.filters.country = msCountry.dataset.msCountry; openMobileSheet(); return; }
+      const msMainCat = e.target.closest("[data-ms-maincat]");
+      if (msMainCat) {
+        state.filters.mainCategory = msMainCat.dataset.msMaincat;
+        const validSubs = getAvailableSubcategories();
+        if (state.filters.subCategory !== "Semua" && !validSubs.includes(state.filters.subCategory)) {
+          state.filters.subCategory = "Semua";
+        }
+        openMobileSheet();
+        return;
+      }
+      const msSubCat = e.target.closest("[data-ms-subcat]");
+      if (msSubCat) { state.filters.subCategory = msSubCat.dataset.msSubcat; openMobileSheet(); return; }
+      const msSort = e.target.closest("[data-ms-sort]");
+      if (msSort) { state.filters.sortBy = msSort.dataset.msSort; openMobileSheet(); return; }
+      const msDur = e.target.closest("[data-ms-dur]");
+      if (msDur) { state.filters.duration = msDur.dataset.msDur; openMobileSheet(); return; }
+      const msViews = e.target.closest("[data-ms-views]");
+      if (msViews) { state.filters.minViews = msViews.dataset.msViews; openMobileSheet(); return; }
+      const msPromo = e.target.closest("[data-ms-promo]");
+      if (msPromo) { state.filters.promo = msPromo.dataset.msPromo; openMobileSheet(); return; }
+      const msSource = e.target.closest("[data-ms-source]");
+      if (msSource) { state.filters.source = msSource.dataset.msSource; openMobileSheet(); return; }
+    });
+
+    document.addEventListener("input", (e) => {
+      if (e.target.id === "cat-search-input") {
+        state.categoryQuery = e.target.value;
+        renderDesktopFilterBar();
+        const input = document.getElementById("cat-search-input");
+        if (input) {
+          input.focus();
+          input.setSelectionRange(input.value.length, input.value.length);
+        }
+      }
+      if (e.target.id === "subcat-search-input") {
+        state.subCategoryQuery = e.target.value;
+        renderDesktopFilterBar();
+        const input = document.getElementById("subcat-search-input");
+        if (input) {
+          input.focus();
+          input.setSelectionRange(input.value.length, input.value.length);
+        }
+      }
+    });
+
+    document.addEventListener("change", (e) => {
+      if (e.target.id === "date-from-input" || e.target.id === "ms-date-from") {
+        state.filters.fromDate = e.target.value;
+        renderDesktopFilterBar();
+        refreshGrid(true);
+      }
+      if (e.target.id === "date-to-input" || e.target.id === "ms-date-to") {
+        state.filters.toDate = e.target.value;
+        renderDesktopFilterBar();
+        refreshGrid(true);
+      }
+    });
+
+    // Modal & Dialog listeners
+    document.getElementById("modal-close-btn").addEventListener("click", closeVideoModal);
+    document.getElementById("video-modal-backdrop").addEventListener("click", (e) => {
+      if (e.target.id === "video-modal-backdrop") closeVideoModal();
+    });
+    document.getElementById("modal-play-toggle").addEventListener("click", () => {
+      const bar = document.getElementById("modal-playing-bar");
+      if (bar.hidden) {
+        bar.hidden = false;
+        state.playSec = 0;
+        clearInterval(state.playTimer);
+        state.playTimer = setInterval(() => {
+          state.playSec++;
+          document.getElementById("modal-play-timer").textContent = formatDuration(state.playSec);
+        }, 1000);
+      } else {
+        bar.hidden = true;
+        clearInterval(state.playTimer);
+      }
+    });
+    document.getElementById("modal-copy-link").addEventListener("click", () => {
+      if (!state.activeVideoId) return;
+      try { navigator.clipboard?.writeText(`${window.location.origin}${window.location.pathname}?video=${state.activeVideoId}`); } catch {}
+      showToast("Tautan video disalin");
+    });
+    document.getElementById("modal-save-ref-btn").addEventListener("click", () => {
+      showToast("Referensi video disimpan ke daftar inspirasi");
+    });
+    document.getElementById("modal-copy-video-btn").addEventListener("click", () => {
+      const v = ALL_VIDEOS.find((x) => x.id === state.activeVideoId);
+      const url = v?.videoUrl || `https://www.tiktok.com/@creator/video/${state.activeVideoId || "740000001"}`;
+      try { navigator.clipboard?.writeText(url); } catch {}
+      showToast("Link Video TikTokShop disalin");
+    });
+    document.getElementById("modal-copy-shop-btn").addEventListener("click", () => {
+      const idNum = (state.activeVideoId || "vid_001").replace(/\D/g, "") || "1";
+      const url = `https://shop-id.tokopedia.com/pdp/1738843871477400${idNum.padStart(3, "0")}`;
+      try { navigator.clipboard?.writeText(url); } catch {}
+      showToast("Link TikTokShop disalin");
+    });
+
+    document.getElementById("bug-report-btn").addEventListener("click", () => {
+      document.getElementById("bug-modal-backdrop").hidden = false;
+    });
+    document.getElementById("bug-close-btn").addEventListener("click", () => {
+      document.getElementById("bug-modal-backdrop").hidden = true;
+    });
+    document.getElementById("bug-cancel-btn").addEventListener("click", () => {
+      document.getElementById("bug-modal-backdrop").hidden = true;
+    });
+    document.getElementById("bug-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      document.getElementById("bug-modal-backdrop").hidden = true;
+      e.target.reset();
+      showToast("Terima kasih! Laporan bug telah dikirim.");
+    });
+
+    document.getElementById("mobile-filter-open-btn").addEventListener("click", openMobileSheet);
+    document.getElementById("mobile-sheet-close").addEventListener("click", () => {
+      document.getElementById("mobile-sheet-backdrop").hidden = true;
+    });
+    document.getElementById("mobile-sheet-reset").addEventListener("click", () => {
+      state.filters = { ...DEFAULT_FILTERS, categories: [] };
+      openMobileSheet();
+    });
+    document.getElementById("mobile-sheet-apply").addEventListener("click", () => {
+      document.getElementById("mobile-sheet-backdrop").hidden = true;
+      renderDesktopFilterBar();
+      refreshGrid(true);
+    });
+
+    document.getElementById("load-more-btn").addEventListener("click", () => refreshGrid(false));
+    document.getElementById("retry-btn").addEventListener("click", () => refreshGrid(true));
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeVideoModal();
+        document.getElementById("bug-modal-backdrop").hidden = true;
+        document.getElementById("mobile-sheet-backdrop").hidden = true;
+        if (state.openDropdown) {
+          state.openDropdown = null;
+          renderDesktopFilterBar();
+        }
+      }
+    });
+
+    // Infinite scroll IntersectionObserver
+    if ("IntersectionObserver" in window) {
+      const obs = new IntersectionObserver((entries) => {
+        if (entries[0].isIntersecting && state.nextCursor !== null) {
+          refreshGrid(false);
+        }
+      }, { rootMargin: "200px" });
+      obs.observe(document.getElementById("scroll-sentinel"));
+    }
+
+    // Boot
+    renderDesktopFilterBar();
+    refreshGrid(true);
+    try {
+      const initialVideo = new URLSearchParams(window.location.search).get("video");
+      if (initialVideo) openVideoModal(initialVideo);
+    } catch {}
+  </script>
+
+
+</body></html>

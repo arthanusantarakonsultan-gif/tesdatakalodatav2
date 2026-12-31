@@ -1,0 +1,1053 @@
+<!DOCTYPE html><html lang="id" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LarisData — Jelajahi Keyword Volume TikTok</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="7abf474d916b0189===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'canvas': '#18181A',
+        'on-canvas': '#EAE7E1',
+        'sidebar': '#141416',
+        'on-sidebar': '#EAE7E1',
+        'surface': '#202023',
+        'on-surface': '#EAE7E1',
+        'on-surface-muted': '#A3A09A',
+        'surface-elevated': '#28282C',
+        'on-surface-elevated': '#EAE7E1',
+        'surface-hover': '#313136',
+        'border-subtle': '#2E2E33',
+        'primary': '#EAE7E1',
+        'on-primary': '#18181A',
+        'promo': '#F4A261',
+        'promo-container': '#362518',
+        'on-promo-container': '#F4A261',
+        'scrim': '#000000',
+        'success': '#4ADE80',
+        'on-success': '#052E16',
+        'error': '#F87171',
+        'on-error': '#450A0A',
+        'warning': '#FBBF24',
+        'on-warning': '#451A03',
+        'info': '#60A5FA',
+        'on-info': '#082F49',
+      },
+      borderRadius: {
+        'badge': '6px',
+        'control': '8px',
+        'card': '10px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'metric': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+        'metric-val': ['13px', { lineHeight: '18px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', fontWeight: '400' }],
+        'label-xs': ['10px', { lineHeight: '14px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'interactive': '150ms',
+        'preview-delay': '150ms',
+      },
+      transitionDelay: {
+        'interactive': '0ms',
+        'preview-delay': '300ms',
+      },
+      transitionTimingFunction: {
+        'interactive': 'ease-out',
+        'preview-delay': 'ease-out',
+      },
+    },
+  },
+};
+
+if (typeof document !== 'undefined') {
+  (function initLarisDataTheme() {
+    const STYLE_ID = 'larisdata-dual-mode-css';
+    if (!document.getElementById(STYLE_ID)) {
+      const style = document.createElement('style');
+      style.id = STYLE_ID;
+      style.textContent = `
+        html.dark body { background-color: #18181A; color: #EAE7E1; }
+        html.light body, html.light .bg-canvas { background-color: #F6F5F1 !important; color: #1F242A !important; }
+        html.light .bg-sidebar, html.light .bg-sidebar\\/90 { background-color: #FFFFFF !important; }
+        html.light .bg-surface, html.light .bg-surface\\/80, html.light .bg-surface\\/95 { background-color: #FFFFFF !important; }
+        html.light .bg-canvas\\/80, html.light .bg-canvas\\/85 { background-color: rgba(246, 245, 241, 0.92) !important; }
+        html.light .bg-surface-elevated, html.light .bg-surface-elevated\\/95 { background-color: #ECEAE4 !important; }
+        html.light .hover\\:bg-surface-elevated:hover, html.light .hover\\:bg-surface-hover:hover { background-color: #E2DFD7 !important; }
+        html.light .border-border-subtle { border-color: #DFDCD4 !important; }
+        html.light .text-on-canvas, html.light .text-on-surface, html.light .text-on-sidebar, html.light .text-on-surface-elevated { color: #1F242A !important; }
+        html.light .text-on-surface-muted, html.light .placeholder\\:text-on-surface-muted::placeholder { color: #555D68 !important; }
+        html.light .hover\\:text-on-surface:hover { color: #1F242A !important; }
+        html.light .bg-primary { background-color: #1F242A !important; }
+        html.light .text-on-primary { color: #F6F5F1 !important; }
+        html.light .bg-promo-container { background-color: #FEF3C7 !important; }
+        html.light .text-promo { color: #B45309 !important; }
+        html.light .bg-promo { background-color: #C2410C !important; color: #FFFFFF !important; }
+        html.light .border-promo\\/30, html.light .border-promo\\/40, html.light .border-promo\\/50 { border-color: rgba(180, 83, 9, 0.35) !important; }
+        html.light .text-success { color: #15803D !important; }
+        html.light .bg-on-success\\/25, html.light .bg-on-success\\/40 { background-color: #DCFCE7 !important; }
+        html.light .text-error { color: #B91C1C !important; }
+        html.light .bg-on-error\\/20, html.light .bg-on-error\\/30, html.light .bg-on-error\\/40 { background-color: #FEE2E2 !important; }
+        html.light .text-warning { color: #B45309 !important; }
+        html.light .bg-gradient-to-t .text-on-surface,
+        html.light .bg-scrim\\/60.text-on-surface,
+        html.light .bg-scrim\\/75.text-on-surface,
+        html.light .bg-scrim\\/85.text-on-surface { color: #F8FAFC !important; }
+        html.light .bg-scrim\\/70.text-promo,
+        html.light .bg-scrim\\/75.text-promo,
+        html.light .bg-scrim\\/80.text-promo,
+        html.light .bg-scrim\\/85.text-promo { color: #F4A261 !important; }
+        html.light .bg-scrim\\/85.text-success { color: #4ADE80 !important; }
+        html.light .bg-scrim\\/85.text-warning { color: #FBBF24 !important; }
+        html.light .bg-scrim\\/85.text-error { color: #F87171 !important; }
+        html.light .bg-surface\\/90.text-on-surface { background-color: rgba(255, 255, 255, 0.94) !important; color: #1F242A !important; }
+        html.light input, html.light select, html.light textarea { color: #1F242A !important; }
+      `;
+      document.head.appendChild(style);
+    }
+
+    const applyTheme = (mode) => {
+      const root = document.documentElement;
+      if (mode === 'light') {
+        root.classList.remove('dark');
+        root.classList.add('light');
+      } else {
+        root.classList.remove('light');
+        root.classList.add('dark');
+      }
+      document.querySelectorAll('[data-theme-label]').forEach((el) => {
+        el.textContent = mode === 'light' ? 'Mode Gelap' : 'Mode Terang';
+      });
+      document.querySelectorAll('[data-theme-icon-sun]').forEach((el) => {
+        el.style.display = mode === 'light' ? 'none' : 'block';
+      });
+      document.querySelectorAll('[data-theme-icon-moon]').forEach((el) => {
+        el.style.display = mode === 'light' ? 'block' : 'none';
+      });
+    };
+
+    const saved = (() => {
+      try {
+        return localStorage.getItem('larisdata_theme') || localStorage.getItem('larisin_theme');
+      } catch { return null; }
+    })();
+    applyTheme(saved === 'light' ? 'light' : 'dark');
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const current = document.documentElement.classList.contains('light') ? 'light' : 'dark';
+      applyTheme(current);
+      document.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-theme-toggle]');
+        if (!btn) return;
+        const next = document.documentElement.classList.contains('light') ? 'dark' : 'light';
+        try { localStorage.setItem('larisdata_theme', next); } catch {}
+        applyTheme(next);
+      });
+    });
+  })();
+}
+
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    [hidden] { display: none !important; }
+    * { scrollbar-width: thin; scrollbar-color: #2E2E2E #1A1A1A; }
+    .kw-card:hover .thumb-img { transform: scale(1.04); }
+  </style>
+</head>
+<body class="bg-canvas text-on-canvas font-body min-h-screen antialiased selection:bg-promo-container selection:text-promo">
+  <div class="min-h-screen flex bg-canvas text-on-canvas">
+    <!-- Left Sidebar -->
+    <aside id="app-sidebar" class="w-[236px] bg-sidebar border-r border-border-subtle min-h-screen shrink-0 hidden lg:flex flex-col sticky top-0 h-screen">
+      <div class="h-14 px-lg flex items-center justify-between border-b border-border-subtle shrink-0">
+        <a href="../jelajahi-desktop/JelajahiDesktop.html" class="inline-flex items-center gap-sm text-on-sidebar min-w-0">
+          <svg class="w-7 h-7 shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="8" class="fill-promo-container"></rect><rect x="0.5" y="0.5" width="31" height="31" rx="7.5" class="stroke-promo/40"></rect><path d="M9 21V15M14 21V11M19 21V13M23 9L18 14L14 11L9 16" class="stroke-promo" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="23" cy="9" r="2" class="fill-promo"></circle></svg>
+          <span class="font-headline text-headline-sm tracking-tight truncate">Laris<span class="text-promo">Data</span></span>
+        </a>
+        <span class="w-7 h-7 rounded-control border border-border-subtle bg-surface flex items-center justify-center text-on-surface-muted" title="Sidebar">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M9 3v18"></path></svg>
+        </span>
+      </div>
+
+      <nav aria-label="Navigasi Tools" class="flex-1 overflow-y-auto px-sm py-md flex flex-col gap-md text-label-md">
+        <div class="flex flex-col gap-xs">
+          <span class="px-sm py-xs text-label-xs uppercase tracking-wider text-on-surface-muted">MAIN MENU</span>
+          <a href="../jelajahi-desktop/JelajahiDesktop.html" class="flex items-center gap-sm min-h-9 px-sm rounded-control text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+            <span class="truncate">Beranda</span>
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-xs">
+          <span class="px-sm py-xs text-label-xs uppercase tracking-wider text-on-surface-muted">RESEARCH TOOLS</span>
+          <a href="../jelajahi-desktop/JelajahiDesktop.html" class="flex items-center gap-sm min-h-9 px-sm rounded-control text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg>
+            <span class="truncate">Konten Trending</span>
+          </a>
+          <a href="../produk-trending/ProdukTrending.html" class="flex items-center gap-sm min-h-9 px-sm rounded-control text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path><path d="M3 6h18"></path></svg>
+            <span class="truncate">Produk Trending</span>
+          </a>
+          <a href="../keyword-volume/KeywordVolume.html" aria-current="page" class="flex items-center gap-sm min-h-9 px-sm rounded-control bg-promo-container text-promo border border-promo/30 font-medium">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3v18h18"></path><path d="M18 17V9"></path><path d="M13 17V5"></path><path d="M8 17v-3"></path></svg>
+            <span class="truncate">Keyword Volume</span>
+          </a>
+          <a href="../keyword-per-produk/KeywordPerProduk.html" class="flex items-center gap-sm min-h-9 px-sm rounded-control text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="4"></circle></svg>
+            <span class="truncate">Keyword per Produk</span>
+          </a>
+          <a href="../produk-view/ProdukView.html" class="flex items-center gap-sm min-h-9 px-sm rounded-control text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7V5a2 2 0 0 1 2-2h2"></path><path d="M17 3h2a2 2 0 0 1 2 2v2"></path><path d="M21 17v2a2 2 0 0 1-2 2h-2"></path><path d="M7 21H5a2 2 0 0 1-2-2v-2"></path><circle cx="12" cy="12" r="3"></circle></svg>
+            <span class="truncate">Produk View</span>
+          </a>
+          <a href="../tiktok-tools/TikTokTools.html" class="flex items-center gap-sm min-h-9 px-sm rounded-control text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
+            <span class="truncate">TikTok Tools</span>
+          </a>
+          <a href="../request-produk/RequestProduk.html" class="flex items-center gap-sm min-h-9 px-sm rounded-control text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M12 18v-6"></path><path d="M9 15h6"></path></svg>
+            <span class="truncate">Request Layanan</span>
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-xs">
+          <span class="px-sm py-xs text-label-xs uppercase tracking-wider text-on-surface-muted">WORKSPACE</span>
+          <a href="../produk-view/ProdukView.html#recent" class="flex items-center gap-sm min-h-9 px-sm rounded-control text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"></path></svg>
+            <span class="truncate">Koleksi Tersimpan</span>
+          </a>
+          <a href="../request-produk/RequestProduk.html#history" class="flex items-center gap-sm min-h-9 px-sm rounded-control text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+            <span class="truncate">Riwayat</span>
+          </a>
+        </div>
+      </nav>
+
+      <!-- Bottom Member Card & Footer -->
+      <div class="p-sm border-t border-border-subtle flex flex-col gap-sm shrink-0">
+        <div class="p-sm rounded-control bg-surface border border-border-subtle">
+          <div class="flex items-center justify-between gap-xs">
+            <span class="text-label-sm font-semibold text-on-surface truncate">LarisData User</span>
+            <span class="px-1.5 py-0.5 rounded-badge bg-promo-container text-promo text-[10px] font-semibold">MEMBER</span>
+          </div>
+          <p class="text-label-xs text-on-surface-muted mt-1">Sisa akses: 30 hari</p>
+        </div>
+        <div class="flex items-center justify-between px-xs text-label-xs text-on-surface-muted">
+          <span>ID · IDR</span>
+          <span class="inline-flex items-center gap-1 text-on-surface-muted">Keluar</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div id="app" class="flex-1 min-w-0 flex flex-col min-h-screen">
+      <!-- TopBar -->
+      <header data-component="TopBar" class="sticky top-0 z-30 bg-canvas border-b border-border-subtle px-lg sm:px-2xl h-14 flex items-center justify-between gap-md">
+        <div class="flex items-center gap-sm text-label-md text-on-surface-muted">
+          <span class="lg:hidden inline-flex items-center gap-xs text-on-canvas font-semibold"><svg class="w-6 h-6 shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="8" class="fill-promo-container"></rect><rect x="0.5" y="0.5" width="31" height="31" rx="7.5" class="stroke-promo/40"></rect><path d="M9 21V15M14 21V11M19 21V13M23 9L18 14L14 11L9 16" class="stroke-promo" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="23" cy="9" r="2" class="fill-promo"></circle></svg>Laris<span class="text-promo">Data</span></span>
+          <span class="hidden lg:inline">Research Tools</span>
+          <span class="hidden lg:inline">/</span>
+          <span class="hidden lg:inline text-on-surface font-medium">Keyword Volume</span>
+        </div>
+        <div class="flex items-center gap-sm">
+          <input id="kw-search-input" type="text" placeholder="Cari kata kunci..." class="hidden sm:block h-9 w-56 px-md rounded-control bg-surface border border-border-subtle text-label-md text-on-surface placeholder:text-on-surface-muted focus:border-promo focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <button type="button" data-theme-toggle aria-label="Ganti mode warna" class="inline-flex items-center gap-xs h-9 px-md rounded-control bg-surface-elevated text-on-surface border border-border-subtle hover:bg-surface-hover text-label-xs font-medium shrink-0">
+            <svg data-theme-icon-sun class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>
+            <svg data-theme-icon-moon class="w-3.5 h-3.5" style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
+            <span data-theme-label class="hidden sm:inline">Mode Terang</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Mobile Horizontal Tools Strip -->
+      <div class="lg:hidden border-b border-border-subtle bg-sidebar px-lg py-sm overflow-x-auto">
+        <div class="flex items-center gap-xs w-max text-label-sm">
+          <a href="../jelajahi-desktop/JelajahiDesktop.html" class="px-md py-1.5 rounded-control text-on-surface-muted hover:text-on-surface whitespace-nowrap">Konten Trending</a>
+          <a href="../produk-trending/ProdukTrending.html" class="px-md py-1.5 rounded-control text-on-surface-muted hover:text-on-surface whitespace-nowrap">Produk Trending</a>
+          <a href="../keyword-volume/KeywordVolume.html" aria-current="page" class="px-md py-1.5 rounded-control bg-promo-container text-promo border border-promo/30 font-medium whitespace-nowrap">Keyword Volume</a>
+          <a href="../keyword-per-produk/KeywordPerProduk.html" class="px-md py-1.5 rounded-control text-on-surface-muted hover:text-on-surface whitespace-nowrap">Keyword per Produk</a>
+          <a href="../produk-view/ProdukView.html" class="px-md py-1.5 rounded-control text-on-surface-muted hover:text-on-surface whitespace-nowrap">Produk View</a>
+          <a href="../tiktok-tools/TikTokTools.html" class="px-md py-1.5 rounded-control text-on-surface-muted hover:text-on-surface whitespace-nowrap">TikTok Tools</a>
+          <a href="../request-produk/RequestProduk.html" class="px-md py-1.5 rounded-control text-on-surface-muted hover:text-on-surface whitespace-nowrap">Request Layanan</a>
+        </div>
+      </div>
+
+      <div class="px-lg sm:px-2xl pb-3xl flex-1 flex flex-col">
+        <!-- PageHeading (tengah, sama seperti Konten Trending) -->
+        <section data-component="PageHeading" class="w-full pt-md pb-2xl flex flex-col items-center text-center">
+          <h1 class="font-headline text-headline-lg text-on-canvas inline-flex items-center justify-center gap-md flex-wrap text-balance">
+            <span>Jelajahi volume pencarian keyword yang sedang tren di TikTok</span>
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-control bg-surface border border-border-subtle text-promo" aria-hidden="true">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline><polyline points="16 7 22 7 22 13"></polyline></svg>
+            </span>
+          </h1>
+        </section>
+
+        <!-- Toolbar: Tabs (kiri) + FilterBar (kanan) -->
+        <section aria-label="Filter dan navigasi keyword" class="w-full flex flex-col lg:flex-row lg:items-center lg:justify-between gap-md pb-xl border-b border-border-subtle">
+          <div data-component="ContentTabs" role="tablist" aria-label="Filter cepat keyword" class="flex items-center gap-xl shrink-0">
+            <button role="tab" data-tab="all" aria-selected="true" class="min-h-10 px-xs pb-sm border-b-2 border-primary text-on-surface font-body text-body-sm">Semua</button>
+            <button role="tab" data-tab="low" aria-selected="false" class="min-h-10 px-xs pb-sm border-b-2 border-transparent text-on-surface-muted hover:text-on-surface font-body text-body-sm">Kompetisi Low</button>
+            <button role="tab" data-tab="rising" aria-selected="false" class="min-h-10 px-xs pb-sm border-b-2 border-transparent text-on-surface-muted hover:text-on-surface font-body text-body-sm">Naik Cepat (&gt;100%)</button>
+          </div>
+
+          <!-- FilterBar (Desktop) -->
+          <div data-component="FilterBar" id="desktop-filter-bar" class="hidden md:flex flex-wrap items-center justify-start lg:justify-end gap-sm relative"></div>
+
+          <!-- Mobile Filter Trigger -->
+          <div class="flex md:hidden items-center justify-between gap-sm">
+            <button id="mobile-filter-open-btn" type="button" class="inline-flex items-center gap-sm min-h-10 px-lg rounded-control bg-surface-elevated text-on-surface border border-border-subtle font-label text-label-md">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>
+              <span>Filter</span>
+            </button>
+            <button id="mobile-reset-btn" type="button" class="min-h-10 px-md rounded-control text-on-surface-muted hover:text-on-surface font-label text-label-md">Reset</button>
+          </div>
+        </section>
+
+        <!-- Result count & active summary -->
+        <div class="flex items-center justify-between py-md text-label-md text-on-surface-muted">
+          <span id="result-summary">Memuat keyword...</span>
+          <span id="sort-summary" class="text-label-sm text-on-surface-muted hidden sm:inline">Urutan: Volume tertinggi · 7 hari terakhir</span>
+        </div>
+
+        <!-- 6-column Keyword Grid (sama seperti Konten Trending) -->
+        <main id="main-content" class="w-full flex-1">
+          <div id="keyword-grid" data-component="KeywordGrid" class="grid grid-cols-2 sm:grid-cols-3 min-[900px]:grid-cols-4 min-[1100px]:grid-cols-6 gap-x-4 gap-y-5"></div>
+
+          <!-- EmptyState -->
+          <div id="empty-state" hidden class="py-3xl flex flex-col items-center justify-center text-center gap-md">
+            <div class="w-14 h-14 rounded-card bg-surface border border-border-subtle flex items-center justify-center text-on-surface-muted">
+              <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path><path d="M8 11h6"></path></svg>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <h2 class="font-headline text-headline-sm text-on-surface">Tidak ada keyword yang cocok</h2>
+              <p class="font-body text-body-sm text-on-surface-muted max-w-md">Coba ubah kategori, tingkat kompetisi, atau periode waktu pencarian.</p>
+            </div>
+            <button id="empty-reset-btn" type="button" class="min-h-10 px-lg rounded-control bg-surface-elevated text-on-surface border border-border-subtle hover:bg-surface-hover font-label text-label-md">Reset filter</button>
+          </div>
+        </main>
+      </div>
+    </div>
+  </div>
+
+  <!-- KeywordDetailModal (720px desktop, 2-column layout sama seperti Konten Trending) -->
+  <div id="kw-modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="modal-kw-title" class="fixed inset-0 z-50 bg-scrim/80 flex items-center justify-center p-0 sm:p-lg">
+    <div class="w-full h-full sm:h-[85vh] sm:max-h-[640px] sm:max-w-[720px] bg-canvas border-0 sm:border sm:border-border-subtle rounded-none sm:rounded-[12px] overflow-y-auto sm:overflow-hidden flex flex-col sm:flex-row">
+      <!-- Left: Visual + Trend Chart (305px desktop, full height) -->
+      <div class="w-full aspect-[2/3] sm:aspect-auto sm:w-[305px] sm:h-full shrink-0 bg-surface relative overflow-hidden flex flex-col justify-between p-4">
+        <img id="modal-media-img" src alt class="absolute inset-0 w-full h-full object-cover opacity-35">
+        <div class="relative z-10 flex items-center justify-between">
+          <span id="modal-cat-badge" class="px-2.5 py-1 rounded-badge bg-scrim/70 text-promo text-label-xs font-semibold"></span>
+          <span id="modal-period-badge" class="px-2.5 py-1 rounded-badge bg-scrim/70 text-on-surface text-label-xs"></span>
+        </div>
+
+        <div class="relative z-10 bg-scrim/80 backdrop-blur-sm border border-border-subtle rounded-card p-3 flex flex-col gap-2">
+          <span class="text-label-xs text-on-surface-muted uppercase tracking-wider">Tren Pencarian 6 Bulan</span>
+          <div id="modal-bars" class="h-20 flex items-end gap-1.5"></div>
+          <p id="modal-peak-time" class="text-label-xs text-on-surface-muted"></p>
+        </div>
+      </div>
+
+      <!-- Right: Details (remaining width, padding 16px) -->
+      <div class="flex-1 min-w-0 p-4 flex flex-col gap-3 sm:overflow-y-auto">
+        <div class="flex items-center justify-between gap-2 min-w-0">
+          <h2 id="modal-kw-title" class="text-[15px] font-bold text-on-surface truncate flex-1 min-w-0"></h2>
+          <button id="modal-close-btn" type="button" aria-label="Tutup modal detail" class="w-7 h-7 rounded-control text-on-surface-muted hover:text-on-surface hover:bg-surface flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+          </button>
+        </div>
+
+        <div class="flex items-center justify-between gap-2 text-[11px] text-on-surface-muted">
+          <span id="modal-intent-text"></span>
+          <button id="modal-copy-btn" type="button" class="px-2 py-1 rounded-badge bg-surface border border-border-subtle text-on-surface hover:border-promo/50">Salin Keyword</button>
+        </div>
+
+        <div>
+          <span id="modal-opp-chip" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-badge text-[11px] font-semibold"></span>
+        </div>
+
+        <!-- 2x2 Metrics Grid -->
+        <div class="grid grid-cols-2 gap-2">
+          <div class="bg-surface rounded-card p-3 flex flex-col gap-1">
+            <span class="text-label-sm text-on-surface-muted">Volume Pencarian</span>
+            <p id="modal-m-vol" class="text-headline-sm font-bold text-on-surface tabular-nums"></p>
+          </div>
+          <div class="bg-surface rounded-card p-3 flex flex-col gap-1">
+            <span class="text-label-sm text-on-surface-muted">Pertumbuhan</span>
+            <p id="modal-m-growth" class="text-headline-sm font-bold text-success tabular-nums"></p>
+          </div>
+          <div class="bg-surface rounded-card p-3 flex flex-col gap-1">
+            <span class="text-label-sm text-on-surface-muted">Tingkat Kompetisi</span>
+            <p id="modal-m-comp" class="text-headline-sm font-bold tabular-nums"></p>
+          </div>
+          <div class="bg-surface rounded-card p-3 flex flex-col gap-1">
+            <span class="text-label-sm text-on-surface-muted">Waktu Ramai Dicari</span>
+            <p id="modal-m-window" class="text-body-sm font-semibold text-on-surface"></p>
+          </div>
+        </div>
+
+        <!-- Related keywords -->
+        <div class="bg-surface border border-border-subtle rounded-card p-3 flex flex-col gap-2">
+          <span class="text-label-xs text-on-surface-muted uppercase tracking-wider">Kata Kunci Terkait</span>
+          <div id="modal-related" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <div class="pt-1 grid grid-cols-2 gap-2">
+          <button id="modal-copy-cta" type="button" class="inline-flex items-center justify-center gap-1.5 min-h-9 px-3 rounded-control bg-promo text-on-primary font-label text-label-sm font-semibold hover:opacity-90">Salin Keyword</button>
+          <a href="../keyword-per-produk/KeywordPerProduk.html" class="inline-flex items-center justify-center gap-1.5 min-h-9 px-3 rounded-control bg-surface-elevated border border-border-subtle text-on-surface hover:bg-surface-hover font-label text-label-sm">Cek Keyword per Produk</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Filter Bottom Sheet -->
+  <div id="mobile-sheet-backdrop" hidden role="dialog" aria-modal="true" aria-label="Filter keyword" class="fixed inset-0 z-50 bg-scrim/80 flex items-end md:hidden">
+    <div class="w-full max-h-[85vh] bg-surface border-t border-border-subtle rounded-t-card flex flex-col">
+      <div class="flex items-center justify-between p-lg border-b border-border-subtle">
+        <h2 class="font-headline text-headline-sm text-on-surface">Filter keyword</h2>
+        <button id="mobile-sheet-close" type="button" aria-label="Tutup filter" class="w-10 h-10 rounded-control bg-surface-elevated text-on-surface flex items-center justify-center">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+        </button>
+      </div>
+      <div id="mobile-sheet-body" class="p-lg overflow-y-auto flex flex-col gap-md"></div>
+      <div class="p-lg border-t border-border-subtle flex items-center gap-sm">
+        <button id="mobile-sheet-reset" type="button" class="min-h-10 px-lg rounded-control bg-surface-elevated text-on-surface font-label text-label-md">Reset</button>
+        <button id="mobile-sheet-apply" type="button" class="flex-1 min-h-10 px-lg rounded-control bg-primary text-on-primary font-label text-label-md">Terapkan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" aria-live="polite" class="fixed bottom-xl right-xl z-50 flex flex-col gap-sm pointer-events-none"></div>
+
+  <script data-stitch-original-script="a8d1611c78358ec3===../../images/thumb_serum.jpg|||95b14c4a26a4d4f5===../../images/thumb_pan.jpg|||3cad13c194edc27d===../../images/thumb_vacuum.jpg|||2f3fc41c0e8bf0a1===../../images/thumb_sunscreen.jpg|||c6e039532bfee38c===../../images/thumb_hijab.jpg|||e3993971f1317617===../../images/thumb_earbuds.jpg|||7471bec256f8fca9===../../images/thumb_sambal.jpg|||77513845fd5be8d6===../../images/thumb_liptint.jpg|||5ed062e46e22d405===../../images/thumb_organizer.jpg|||962a13e00a4c94a7===../../images/thumb_tripod.jpg|||6b087d378ffc3a1a===../../images/thumb_honey.jpg|||c5d151f4e99d68e0===../../images/thumb_baby.jpg">
+    const KEYWORDS = [
+      { id: "kw_01", kw: "serum niacinamide penghilang bekas jerawat", cat: "Kecantikan", subcat: "Skincare & Serum", vol: 148200, sales: 18400, growth: 284, comp: "Low", publishedAt: "2026-12-20", peak: "19:00 - 22:00 WIB", windowLabel: "Malam & Akhir Pekan", thumb: "https://lh3.googleusercontent.com/aida/ALJJyrAxu0gZcaQqW02ROxDkYB2T85aHj_BvBwMiDXV-46iIJ9-qBNV95qYGrpREcG5erUnBeiEM8aV5uCukpDLxfZD6eay-rnYJeVehSDQ1jvKt_ctknM_deV3_MQeQGqfwhl2VnhV0qG8MPhWs_RKrKWKZr_648xQJxIzkBdc3jzZv-apHozcdQFkwzDrpSASurweo3fvdI_XHRIU_mmXfq9S3hitu0GChLh31rHI6FkBxWFdOip5D", likes: 4200, bars: [30, 42, 48, 65, 82, 100], related: ["serum niacinamide 10%", "serum bekas jerawat ampuh", "niacinamide lokal"] },
+      { id: "kw_02", kw: "panci granite anti lengket set murah", cat: "Rumah Tangga", subcat: "Peralatan Dapur", vol: 96500, sales: 11200, growth: 215, comp: "Low", publishedAt: "2026-12-19", peak: "09:00 - 12:00 WIB", windowLabel: "Pagi & Payday", thumb: "https://lh3.googleusercontent.com/aida/ALJJyrALvS4QFLT7bT-ENW9IS9vR4qvV0F3Lea-W7em_AfzMBhIcDZQbaZUvVhJVuBjFNFg0PpSiBUeJyXiTruglvpXwSFaZNIIAJGJ2q5SBm2bED8UenpRM8V7CsRVlwIQBuA0Nu9Q3S_v_A3JCjSn71sLOJRIxKuLwNG3eAwu328tohhnbPXSbwY1sshO2uFAgfVMtRhBWrTFAP_3LhMjuIAlRPTFnzI4JDSDHH5EOx9GIQNqxOw", likes: 3100, bars: [25, 38, 44, 58, 79, 95], related: ["wajan granite aesthetic", "panci mpasi", "alat masak estetik"] },
+      { id: "kw_03", kw: "vacuum cleaner mobil portable kuat", cat: "Rumah Tangga", subcat: "Kebersihan Rumah", vol: 82100, sales: 8900, growth: 192, comp: "Low", publishedAt: "2026-12-18", peak: "20:00 - 23:00 WIB", windowLabel: "Akhir Pekan", thumb: "https://lh3.googleusercontent.com/aida/ALJJyrAHhEkwTaJKHjY9pDnzifbSyl70qWaSGUqO0JbYq0GKOrBecVhh3gq1ibi4GM7gD7aZPox42a0TBbYYZ5y5L1Q2wa24wA7gQFw_NLh8jEs_x2cRlEq5ugUeHDcmRR7W5RhHJgUtCVJnMMS8BEy7pC2CLk8i3Ne0erO_reavvT518Tj1p_NUuh0_eJDPojxI9Q_1z8PHwBvNL3HTq-GgvOnsfV-4xS3Vm0gA0C7EQMmrnmk2g62Etg", likes: 2700, bars: [20, 32, 45, 62, 74, 92], related: ["vacuum kasur mini", "penyedot debu portable", "alat bersih mobil"] },
+      { id: "kw_04", kw: "sunscreen tidak whitecast kulit berminyak", cat: "Kecantikan", subcat: "Skincare & Serum", vol: 134900, sales: 15600, growth: 164, comp: "Sedang", publishedAt: "2026-12-17", peak: "11:00 - 14:00 WIB", windowLabel: "Siang Hari", thumb: "https://lh3.googleusercontent.com/aida/ALJJyrBshmlLgodMf20t65YppKq7lWsrl5RdsxczJh1FCQ1b12WGflj8e13zGKkKLcrAzI43Xk4oCZshYIW3-t_lSwRPIOXp8gjYU4Lz1KbWw2h5K5bBxWfiKZ9yJKdonl5NTbjHGzC0_UXPOXva_FbEZGHgM11CBcAmINZHef8KcsONdNx4z26sYe3sqhuzl1-XWPsBaZ3e93-g8o0BYycVcxcOtPrFg4Xq0slkGwdPEi6CR_9g9Jcwi4nb6lc", likes: 3900, bars: [40, 48, 55, 70, 84, 96], related: ["sunscreen gel spf 50", "sunscreen acne prone", "sunscreen ringan"] },
+      { id: "kw_05", kw: "pashmina silk premium anti kusut", cat: "Fashion", subcat: "Hijab & Muslim", vol: 112400, sales: 14100, growth: 176, comp: "Tinggi", publishedAt: "2026-12-16", peak: "18:00 - 21:00 WIB", windowLabel: "Menjelang Weekend", thumb: "https://lh3.googleusercontent.com/aida/ALJJyrDCtBd3JJmirQ_3YosP1WtNnOux7GAN-UCm64PXVPeU1ehTCp1rvUVAmDnxBd8HepixkPeDEmxZprWUcuGHkvJwp2PTmQOEiK681QuuM_yv0TzZwAOWP72MwDPeW9WgK1dNljc7jUchho0aLy4Hoxu3faAc3Jq8e4zkdxvbPuJX4xyPallYVsIkXZHd_0mzeP3tZdQA2PTFUkVKeA4nbnRfL2PV3qO2_UTENOhbIgf8FcJSAzo", likes: 5100, bars: [35, 50, 62, 75, 88, 98], related: ["hijab pashmina kondangan", "tutorial pashmina", "pashmina crinkle"] },
+      { id: "kw_06", kw: "earbuds bluetooth gaming low latency", cat: "Elektronik", subcat: "Audio & TWS", vol: 74300, sales: 7400, growth: 148, comp: "Low", publishedAt: "2026-12-15", peak: "21:00 - 00:00 WIB", windowLabel: "Malam Hari", thumb: "https://lh3.googleusercontent.com/aida/ALJJyrBZ0C7XWilnuP5XxeUGBprJQyEtC4qitOLB6N72Pi2gDBcN0QzBaLwWcJ7Dsc3j0YvkV4Oxi5OvudScBlXTEgJcuwa0FQaVGIt7_NWH6RlRadlSupRW8Jknntnoy4zXfh3udlnIlm3_2d0n7FCvnWrpeLVFVLmX7s1m012Hg9W3yA2ZQmaU6xdPw1vpERfZ2bEc2sIgtgbgEitTM8yNAb_UqUvEE2AftGmDZmXRb0mMy4YZjlyI8PI", likes: 2400, bars: [28, 36, 52, 60, 78, 90], related: ["tws gaming murah", "tws enc mic jernih", "headset bluetooth"] },
+      { id: "kw_07", kw: "sambal cumi kemasan botol pedas", cat: "Makanan & Minuman", subcat: "Lauk & Sambal", vol: 63800, sales: 10800, growth: 139, comp: "Low", publishedAt: "2026-12-14", peak: "11:30 - 13:30 WIB", windowLabel: "Jam Makan Siang", thumb: "https://lh3.googleusercontent.com/aida/ALJJyrCBU-zskAbppSxLHq_OIdT3tO3F4t_FgjwvMCIuPgQvuqN6A8A_4vGZEpuoVKE_nXji_MKXotmTDH8kejwnYP7O-5hPWbSNfMgN9zBHWqkn2I0uu6xDLJlGsFLgXRcEfmGeMSvoEBdEMxrMA080XJkT_sC46aTff5slvkX6Cd9Gx2nluGlzTChWxVsIj-BPa0dIcwa1FsJci0TrtprEcrXyFjB7EoI-HUjmtLXaJB57dsYXNeHtsQ", likes: 2900, bars: [22, 35, 49, 66, 80, 94], related: ["sambal anak kos", "lauk praktis tahan lama", "sambal cumi asin"] },
+      { id: "kw_08", kw: "lip tint transferproof harga pelajar", cat: "Kecantikan", subcat: "Makeup & Lip", vol: 121000, sales: 19300, growth: 132, comp: "Sedang", publishedAt: "2026-12-10", peak: "16:00 - 20:00 WIB", windowLabel: "Sore & Malam", thumb: "https://lh3.googleusercontent.com/aida/ALJJyrCK-C4KTrZGRJAIKaHDjApYlC1keQRu82UqbBczj_TUaXGLKkBRReAIcfx4go0vk5AsVz_LjdWvNcVLVKOcj8-AaE4pQvzm7t2GvAf1JAFVdlepsspMxSGqQZkQRkg0YLTXHYdRzKm2vRUWNOOUQk1pLFJcnthceXHXJXCxflz_N5IE0iYl9QLs5chNcRcRyT2nuCW2NghcP1PDLuba9Cf-EqBVGa6CweiTkYaJ-50BWUhyqb7nHN6X", likes: 4600, bars: [45, 52, 60, 72, 85, 93], related: ["lip tint anti kering", "lip tint bibir gelap", "swatch lip tint"] },
+      { id: "kw_09", kw: "rak akrilik organizer skincare estetik", cat: "Rumah Tangga", subcat: "Organizer & Storage", vol: 54600, sales: 6800, growth: 118, comp: "Low", publishedAt: "2026-12-08", peak: "19:00 - 22:00 WIB", windowLabel: "Awal Bulan", thumb: "https://lh3.googleusercontent.com/aida/ALJJyrCq9H-7Y9Fjgs0DWySC3Z5CO6SQWCVtt0ALQGM4yC9zujSCsCLZHwifQZ0OiWzrndsDYpUgMQ0DgTT_5Xy3FC6aaspuyWZHHgCwtf5jMEzSdwH0WZ2ierEk55Et9QeuQ_EfIgep7aFI-jk-rsyREQLRKAH6EpoAeHC1B2_JM88v7zf7bwSJpNqNvMZTrBEYVNJjkcWv8YbNnpxYyZoXtdHjUhMcAmmOV0TSTQDZy5WZFu2dusi1yXwocA", likes: 1950, bars: [30, 38, 46, 59, 72, 88], related: ["tempat skincare bening", "makeover meja rias", "kotak kosmetik"] },
+      { id: "kw_10", kw: "tripod tongsis bluetooth 170cm kokoh", cat: "Elektronik", subcat: "Aksesoris Konten", vol: 49200, sales: 5200, growth: 95, comp: "Low", publishedAt: "2026-12-04", peak: "15:00 - 19:00 WIB", windowLabel: "Akhir Pekan", thumb: "https://lh3.googleusercontent.com/aida/ALJJyrAd2s3rpUpNG0hVGCsShhXDIjTRlyMz0gx3VXKyxFo2bZpQHVN_v9SAFo-pW9RgUDi-QFzU_86vECEO4Y1xFzuJflD1nKtEhaersxYy4hRHvgu_j3_TXdzd1HiK67JqbGEGifLkiS-8RAgjeNKJnnZNbR_P8UiZkuTv2P44RZWnBA05t17m3E250NyhjlyIznx35klNxG8vmb4cwy_HqIhjQWWOcvy8ldQsPutFGx7Ehldioymr", likes: 1680, bars: [38, 44, 52, 61, 70, 82], related: ["setup ngonten pemula", "tripod ring light", "tongsis stabil"] },
+      { id: "kw_11", kw: "madu hutan murni tanpa campuran", cat: "Kesehatan", subcat: "Herbal & Madu", vol: 58900, sales: 6400, growth: 88, comp: "Low", publishedAt: "2026-11-28", peak: "06:00 - 09:00 WIB", windowLabel: "Pagi Hari", thumb: "https://lh3.googleusercontent.com/aida/ALJJyrBq3Maox0HBcn41KFNGoYYzUBsjuBMV5l3pDht0P0mgPh0OFo2D6J5r69pS0U0IeA5SlnPKAkvNhyUUcm50KTvRCcXdces50THIPYXEhwzU2Hc8gCzSjMGRfwlPx6_L_SINahTDYJefk_q1oB13CpwervzoJaXXJGxf7Bmk3pQzovWWw4W1OYP_aR8YDfOq_F8ktTzeq7kKmeCwz2PzrxFqpCGYG28Ot6Vf0gGyHIdhIUUhCrBK", likes: 2100, bars: [42, 48, 55, 64, 75, 84], related: ["madu kalimantan asli", "ciri madu murni", "madu kesehatan"] },
+      { id: "kw_12", kw: "gendongan bayi m-shape anti pegal", cat: "Ibu & Bayi", subcat: "Perlengkapan Bayi", vol: 44700, sales: 4900, growth: 112, comp: "Low", publishedAt: "2026-11-22", peak: "10:00 - 14:00 WIB", windowLabel: "Siang Hari", thumb: "https://lh3.googleusercontent.com/aida/ALJJyrC1obYppQH5777_md7v65yd3t2zNuScCYXA2_nL3ezgIrMVsdSHxv0xVm6vSJgT2vqiPppq4pbEaN331BVbxvb8eIpvQvgIef_ru0OON2LD0DZBtoqjB9vMv3YgOkcuaLAmY-WDSMSi9EW2eWv_c_b-JpGJDz9tWsFLwk-I5oBeJiVBJNS9cNRHQ91BLeXUDlEE1QKRAhfXoVh4dmcxZ8ZJO81587Sz-37LZLhSNhfYxF9NFME", likes: 1840, bars: [28, 40, 51, 62, 76, 89], related: ["gendongan ergonomis", "gendongan newborn", "perlengkapan bayi"] },
+    ];
+
+    const CATEGORIES = ["Semua", "Kecantikan", "Rumah Tangga", "Fashion", "Elektronik", "Makanan & Minuman", "Kesehatan", "Ibu & Bayi"];
+    const SUBCATEGORIES_MAP = {
+      "Kecantikan": ["Skincare & Serum", "Makeup & Lip"],
+      "Rumah Tangga": ["Peralatan Dapur", "Kebersihan Rumah", "Organizer & Storage"],
+      "Fashion": ["Hijab & Muslim"],
+      "Elektronik": ["Audio & TWS", "Aksesoris Konten"],
+      "Makanan & Minuman": ["Lauk & Sambal"],
+      "Kesehatan": ["Herbal & Madu"],
+      "Ibu & Bayi": ["Perlengkapan Bayi"],
+    };
+
+    const MONTHS_ID = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
+    const FULL_MONTHS_ID = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+    function formatIndoDate(iso) {
+      if (!iso) return "-";
+      const [y, m, d] = iso.split("-").map(Number);
+      return `${d} ${MONTHS_ID[m - 1]} ${y}`;
+    }
+
+    const state = {
+      tab: "all",
+      mainCategory: "Semua",
+      subCategory: "Semua",
+      comp: "Semua",
+      minVol: "all",
+      sort: "sales",
+      fromDate: "2026-12-14",
+      toDate: "2026-12-20",
+      calYear: 2026,
+      calMonth: 11,
+      draftFromDate: "2026-12-14",
+      draftToDate: "2026-12-20",
+      calPickingEnd: false,
+      query: "",
+      openMenu: null,
+      likedIds: new Set(),
+      bookmarkedIds: new Set(),
+      activeId: null,
+    };
+
+    function getAvailableSubcategories() {
+      if (state.mainCategory !== "Semua" && SUBCATEGORIES_MAP[state.mainCategory]) {
+        return SUBCATEGORIES_MAP[state.mainCategory];
+      }
+      return Object.values(SUBCATEGORIES_MAP).flat();
+    }
+
+    function formatCompact(n) {
+      if (n >= 1000000) return (n / 1000000).toFixed(1).replace(".", ",") + " jt";
+      if (n >= 1000) return (n / 1000).toFixed(1).replace(".", ",") + " rb";
+      return String(n);
+    }
+
+    function showToast(msg) {
+      const el = document.createElement("div");
+      el.className = "px-lg py-md rounded-control bg-surface-elevated border border-border-subtle text-body-sm text-on-surface shadow-lg";
+      el.textContent = msg;
+      document.getElementById("toast-container").appendChild(el);
+      setTimeout(() => el.remove(), 2000);
+    }
+
+    function renderDesktopFilters() {
+      const bar = document.getElementById("desktop-filter-bar");
+      const sortLabels = { sales: "Top Sales", vol: "Volume Tertinggi", growth: "Pertumbuhan Tercepat", low: "Kompetisi Terendah" };
+      const pills = [
+        { id: "mainCategory", label: state.mainCategory === "Semua" ? "Main Kategori" : state.mainCategory, active: state.mainCategory !== "Semua" },
+        { id: "subCategory", label: state.subCategory === "Semua" ? "Sub Kategori" : state.subCategory, active: state.subCategory !== "Semua" },
+        { id: "sort", label: sortLabels[state.sort] || "Top Sales", active: state.sort !== "sales" },
+        { id: "comp", label: state.comp === "Semua" ? "Kompetisi" : `Kompetisi: ${state.comp}`, active: state.comp !== "Semua" },
+        { id: "minVol", label: state.minVol === "all" ? "Volume" : `> ${Number(state.minVol) / 1000} rb`, active: state.minVol !== "all" },
+        { id: "date", label: `Periode: ${formatIndoDate(state.fromDate)} - ${formatIndoDate(state.toDate)}`, active: state.fromDate !== "2026-12-14" || state.toDate !== "2026-12-20" },
+      ];
+
+      bar.innerHTML = pills.map((p) => `
+        <div class="relative">
+          <button
+            type="button"
+            data-menu-btn="${p.id}"
+            class="inline-flex items-center gap-xs min-h-9 px-md rounded-control border text-label-md whitespace-nowrap transition-colors ${p.active ? "bg-promo-container text-promo border-promo/30" : "bg-surface text-on-surface-muted border-border-subtle hover:text-on-surface hover:bg-surface-elevated"}"
+          >
+            <span>${p.label}</span>
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          ${state.openMenu === p.id ? buildDropdown(p.id) : ""}
+        </div>
+      `).join("");
+
+      bar.querySelectorAll("[data-menu-btn]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          state.openMenu = state.openMenu === btn.dataset.menuBtn ? null : btn.dataset.menuBtn;
+          renderDesktopFilters();
+        });
+      });
+
+      bar.querySelectorAll("[data-set]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const [key, val] = btn.dataset.set.split(":");
+          state[key] = val;
+          if (key === "mainCategory") {
+            const validSubs = getAvailableSubcategories();
+            if (state.subCategory !== "Semua" && !validSubs.includes(state.subCategory)) {
+              state.subCategory = "Semua";
+            }
+          }
+          state.openMenu = null;
+          renderDesktopFilters();
+          renderGrid();
+        });
+      });
+
+      bar.querySelectorAll("[data-cal-nav]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const d = new Date(Date.UTC(state.calYear, state.calMonth + Number(btn.dataset.calNav), 1));
+          state.calYear = d.getUTCFullYear();
+          state.calMonth = d.getUTCMonth();
+          renderDesktopFilters();
+        });
+      });
+
+      bar.querySelectorAll("[data-cal-day]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const iso = btn.dataset.calDay;
+          if (!state.calPickingEnd || !state.draftFromDate) {
+            state.draftFromDate = iso;
+            state.draftToDate = iso;
+            state.calPickingEnd = true;
+          } else {
+            if (iso < state.draftFromDate) {
+              state.draftToDate = state.draftFromDate;
+              state.draftFromDate = iso;
+            } else {
+              state.draftToDate = iso;
+            }
+            state.calPickingEnd = false;
+          }
+          renderDesktopFilters();
+        });
+      });
+
+      bar.querySelectorAll("[data-date-preset]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const p = btn.dataset.datePreset;
+          const end = "2026-12-20";
+          const days = p === "7d" ? 6 : p === "15d" ? 14 : 29;
+          const start = new Date(Date.UTC(2026, 11, 20 - days)).toISOString().slice(0, 10);
+          state.draftFromDate = start;
+          state.draftToDate = end;
+          state.calPickingEnd = false;
+          state.fromDate = start;
+          state.toDate = end;
+          state.openMenu = null;
+          renderDesktopFilters();
+          renderGrid();
+        });
+      });
+
+      const clearBtn = bar.querySelector("#cal-clear-btn");
+      if (clearBtn) {
+        clearBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          state.draftFromDate = "";
+          state.draftToDate = "";
+          state.calPickingEnd = false;
+          renderDesktopFilters();
+        });
+      }
+
+      const applyBtn = bar.querySelector("#apply-date-range-btn");
+      if (applyBtn) {
+        applyBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          if (state.draftFromDate && state.draftToDate) {
+            state.fromDate = state.draftFromDate;
+            state.toDate = state.draftToDate;
+          } else {
+            state.fromDate = "2026-12-14";
+            state.toDate = "2026-12-20";
+          }
+          state.openMenu = null;
+          renderDesktopFilters();
+          renderGrid();
+        });
+      }
+    }
+
+    function buildDateCalendarHtml() {
+      const buildMonth = (yr, mo) => {
+        const firstDow = (new Date(Date.UTC(yr, mo, 1)).getUTCDay() + 6) % 7;
+        const daysInMonth = new Date(Date.UTC(yr, mo + 1, 0)).getUTCDate();
+        const prevDays = new Date(Date.UTC(yr, mo, 0)).getUTCDate();
+        const cells = [];
+        for (let i = firstDow - 1; i >= 0; i--) cells.push({ day: prevDays - i, iso: null, outside: true });
+        for (let d = 1; d <= daysInMonth; d++) cells.push({ day: d, iso: `${yr}-${String(mo + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`, outside: false });
+        while (cells.length < 42) cells.push({ day: cells.length - (firstDow + daysInMonth) + 1, iso: null, outside: true });
+        const dFrom = state.draftFromDate;
+        const dTo = state.draftToDate;
+        return `
+          <div class="flex flex-col gap-xs">
+            <div class="grid grid-cols-7 gap-y-1 text-center text-[11px] font-medium text-on-surface-muted pb-1">
+              <span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span><span>Min</span>
+            </div>
+            <div class="grid grid-cols-7 gap-y-1 text-center text-label-sm tabular-nums">
+              ${cells.map((c) => {
+                if (c.outside) return `<span class="h-8 flex items-center justify-center text-on-surface-muted/35 select-none">${c.day}</span>`;
+                const isStart = dFrom && c.iso === dFrom;
+                const isEnd = dTo && c.iso === dTo;
+                const inRange = dFrom && dTo && c.iso > dFrom && c.iso < dTo;
+                let cls = "h-8 w-full flex items-center justify-center rounded-control transition-colors ";
+                if (isStart || isEnd) cls += "bg-on-surface text-canvas font-semibold";
+                else if (inRange) cls += "bg-surface-elevated text-on-surface font-medium rounded-none";
+                else cls += "text-on-surface-muted hover:bg-surface-elevated hover:text-on-surface";
+                return `<button type="button" data-cal-day="${c.iso}" class="${cls}">${c.day}</button>`;
+              }).join("")}
+            </div>
+          </div>
+        `;
+      };
+      const m1Year = state.calYear;
+      const m1Month = state.calMonth;
+      const m2Date = new Date(Date.UTC(m1Year, m1Month + 1, 1));
+      const m2Year = m2Date.getUTCFullYear();
+      const m2Month = m2Date.getUTCMonth();
+      return `
+        <div class="absolute right-0 top-full mt-sm z-40 w-[560px] max-w-[92vw] bg-surface border border-border-subtle rounded-card p-lg flex flex-col gap-md shadow-2xl">
+          <div class="flex items-center justify-between gap-md">
+            <button type="button" data-cal-nav="-1" aria-label="Bulan sebelumnya" class="w-8 h-8 rounded-control bg-surface-elevated border border-border-subtle text-on-surface hover:bg-surface-hover flex items-center justify-center">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <div class="flex-1 grid grid-cols-2 text-center font-headline text-label-md font-semibold text-on-surface">
+              <span>${FULL_MONTHS_ID[m1Month]} ${m1Year}</span>
+              <span>${FULL_MONTHS_ID[m2Month]} ${m2Year}</span>
+            </div>
+            <button type="button" data-cal-nav="1" aria-label="Bulan berikutnya" class="w-8 h-8 rounded-control bg-surface-elevated border border-border-subtle text-on-surface hover:bg-surface-hover flex items-center justify-center">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-lg">
+            ${buildMonth(m1Year, m1Month)}
+            ${buildMonth(m2Year, m2Month)}
+          </div>
+          <div class="pt-md border-t border-border-subtle flex flex-wrap items-center justify-between gap-sm">
+            <div class="flex items-center gap-xs">
+              <button type="button" data-date-preset="7d" class="px-sm py-1.5 rounded-control text-label-xs font-medium text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated">7 hari</button>
+              <button type="button" data-date-preset="15d" class="px-sm py-1.5 rounded-control text-label-xs font-medium text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated">15 hari</button>
+              <button type="button" data-date-preset="30d" class="px-sm py-1.5 rounded-control text-label-xs font-medium text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated">30 hari</button>
+            </div>
+            <div class="flex items-center gap-xs">
+              <button type="button" id="cal-clear-btn" class="h-8 px-md rounded-control bg-canvas border border-border-subtle text-label-xs font-medium text-on-surface hover:bg-surface-elevated">Kosongkan</button>
+              <button type="button" id="apply-date-range-btn" class="h-8 px-md rounded-control bg-on-surface text-canvas text-label-xs font-semibold hover:opacity-90">Kirim</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function buildDropdown(id) {
+      const cls = "absolute right-0 top-full mt-sm z-40 w-56 bg-surface border border-border-subtle rounded-card p-xs flex flex-col gap-xs shadow-xl";
+      if (id === "mainCategory") return `<div class="${cls}">${CATEGORIES.map((c) => opt("mainCategory", c, c)).join("")}</div>`;
+      if (id === "subCategory") {
+        const subs = ["Semua", ...getAvailableSubcategories()];
+        return `<div class="${cls} max-h-72 overflow-y-auto">${subs.map((s) => opt("subCategory", s, s)).join("")}</div>`;
+      }
+      if (id === "sort") return `<div class="${cls}">${[["sales", "Top Sales"], ["vol", "Volume Tertinggi"], ["growth", "Pertumbuhan Tercepat"], ["low", "Kompetisi Terendah"]].map(([v, l]) => opt("sort", v, l)).join("")}</div>`;
+      if (id === "comp") return `<div class="${cls}">${["Semua", "Low", "Sedang", "Tinggi"].map((c) => opt("comp", c, c === "Low" ? "Low (Peluang Tinggi)" : c)).join("")}</div>`;
+      if (id === "minVol") return `<div class="${cls}">${[["all", "Semua volume"], ["50000", "> 50 rb / bln"], ["100000", "> 100 rb / bln"]].map(([v, l]) => opt("minVol", v, l)).join("")}</div>`;
+      if (id === "date") return buildDateCalendarHtml();
+      return "";
+    }
+
+    function opt(key, val, label) {
+      const selected = state[key] === val;
+      return `
+        <button type="button" data-set="${key}:${val}" class="w-full min-h-9 px-md rounded-control flex items-center justify-between text-left font-label text-label-md ${selected ? "bg-surface-elevated text-on-surface font-semibold" : "text-on-surface-muted hover:bg-surface-elevated hover:text-on-surface"}">
+          <span>${label}</span>
+          ${selected ? `<span class="text-primary">✓</span>` : ""}
+        </button>
+      `;
+    }
+
+    function getFiltered() {
+      let list = KEYWORDS.filter((k) => {
+        if (state.tab === "low" && k.comp !== "Low") return false;
+        if (state.tab === "rising" && k.growth < 100) return false;
+        if (state.mainCategory !== "Semua" && k.cat !== state.mainCategory) return false;
+        if (state.subCategory !== "Semua" && k.subcat !== state.subCategory) return false;
+        if (state.comp !== "Semua" && k.comp !== state.comp) return false;
+        if (state.minVol !== "all" && k.vol < Number(state.minVol)) return false;
+        if (state.fromDate && k.publishedAt < state.fromDate) return false;
+        if (state.toDate && k.publishedAt > state.toDate) return false;
+        if (state.query && !k.kw.toLowerCase().includes(state.query) && !k.cat.toLowerCase().includes(state.query) && !k.subcat.toLowerCase().includes(state.query)) return false;
+        return true;
+      });
+      list = [...list].sort((a, b) => {
+        if (state.sort === "sales") return b.sales - a.sales;
+        if (state.sort === "growth") return b.growth - a.growth;
+        if (state.sort === "low") {
+          const rank = { Low: 0, Sedang: 1, Tinggi: 2 };
+          return rank[a.comp] - rank[b.comp] || b.vol - a.vol;
+        }
+        return b.vol - a.vol;
+      });
+      return list;
+    }
+
+    function renderGrid() {
+      const grid = document.getElementById("keyword-grid");
+      const empty = document.getElementById("empty-state");
+      const summary = document.getElementById("result-summary");
+      const items = getFiltered();
+
+      if (items.length === 0) {
+        grid.hidden = true;
+        empty.hidden = false;
+        summary.textContent = "0 keyword ditemukan";
+        return;
+      }
+
+      grid.hidden = false;
+      empty.hidden = true;
+      summary.textContent = `Menampilkan ${items.length} dari ${KEYWORDS.length} keyword`;
+
+      grid.innerHTML = items.map((k) => {
+        const isLiked = state.likedIds.has(k.id);
+        const isBookmarked = state.bookmarkedIds.has(k.id);
+        const compBadge = k.comp === "Low" ? "bg-scrim/90 text-success border border-success/40" : k.comp === "Sedang" ? "bg-scrim/90 text-warning border border-warning/40" : "bg-scrim/90 text-error border border-error/40";
+        const compText = k.comp === "Low" ? "text-success" : k.comp === "Sedang" ? "text-warning" : "text-error";
+        return `
+          <article class="kw-card bg-surface border border-border-subtle rounded-card p-sm flex flex-col gap-sm relative">
+            <!-- Thumbnail 2:3 -->
+            <div class="relative aspect-[2/3] w-full rounded-card overflow-hidden bg-canvas cursor-pointer" data-open-kw="${k.id}">
+              <img src="${k.thumb}" alt="${k.kw}" loading="lazy" class="thumb-img w-full h-full object-cover opacity-55 transition-transform duration-interactive" />
+              <div class="absolute inset-0 bg-gradient-to-t from-scrim/95 via-scrim/45 to-scrim/50"></div>
+
+              <!-- Top-left badges -->
+              <div class="absolute top-sm left-sm right-12 flex items-center gap-xs flex-wrap">
+                <span class="px-1.5 py-0.5 rounded-badge font-label text-label-xs font-semibold ${compBadge}">${k.comp}</span>
+                <span class="px-1.5 py-0.5 rounded-badge bg-scrim/85 text-on-surface font-label text-label-xs tabular-nums">${formatIndoDate(k.publishedAt).replace(" 2026", "")}</span>
+              </div>
+
+              <!-- Top-right heart + count -->
+              <div class="absolute top-sm right-sm flex flex-col items-center gap-1 z-10">
+                <button type="button" data-like-btn="${k.id}" aria-label="Favoritkan keyword" class="w-9 h-9 rounded-full bg-scrim/60 text-on-surface flex items-center justify-center hover:bg-scrim/80">
+                  <svg class="w-4 h-4 ${isLiked ? "fill-error text-error" : ""}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+                </button>
+                <span class="px-1.5 py-0.5 rounded-badge bg-scrim/60 font-label text-label-xs text-on-surface tabular-nums">${formatCompact(k.likes + (isLiked ? 1 : 0))}</span>
+              </div>
+
+              <!-- Mini trend bars in middle -->
+              <div class="absolute inset-x-sm bottom-20 h-10 flex items-end gap-1 px-xs pointer-events-none">
+                ${k.bars.map((b, idx) => `<div class="flex-1 rounded-t ${idx >= 4 ? "bg-promo" : "bg-on-surface/30"}" style="height:${b}%"></div>`).join("")}
+              </div>
+
+              <!-- Bottom category pill + 2-line keyword title -->
+              <div class="absolute inset-x-0 bottom-0 p-sm flex flex-col gap-1 pointer-events-none">
+                <span class="self-start px-1.5 py-0.5 rounded-badge bg-promo-container/90 text-promo text-label-xs font-semibold">${k.cat}</span>
+                <h3 class="font-body text-label-md font-medium text-on-surface line-clamp-2 leading-snug">${k.kw}</h3>
+              </div>
+            </div>
+
+            <!-- MetricRow (3 columns, sama seperti Konten Trending) -->
+            <div class="grid grid-cols-3 gap-xs text-center py-xs border-b border-border-subtle">
+              <div class="flex flex-col">
+                <span class="font-metric text-label-md font-semibold text-on-surface tabular-nums whitespace-nowrap">${formatCompact(k.vol)}</span>
+                <span class="font-label text-label-xs text-on-surface-muted">Volume</span>
+              </div>
+              <div class="flex flex-col">
+                <span class="font-metric text-label-md font-semibold text-success tabular-nums whitespace-nowrap">+${k.growth}%</span>
+                <span class="font-label text-label-xs text-on-surface-muted">Tren</span>
+              </div>
+              <div class="flex flex-col">
+                <span class="font-metric text-label-md font-semibold ${compText} whitespace-nowrap">${k.comp}</span>
+                <span class="font-label text-label-xs text-on-surface-muted">Kompetisi</span>
+              </div>
+            </div>
+
+            <!-- Action Row -->
+            <div class="flex items-center gap-xs">
+              <button type="button" data-open-kw="${k.id}" class="flex-1 min-h-10 rounded-control bg-surface-elevated text-on-surface-elevated font-label text-label-md hover:bg-surface-hover">Lihat</button>
+              <button type="button" data-bookmark-btn="${k.id}" aria-label="Simpan keyword" class="w-10 h-10 rounded-control bg-surface-elevated text-on-surface hover:bg-surface-hover flex items-center justify-center">
+                <svg class="w-4 h-4 ${isBookmarked ? "fill-promo text-promo" : ""}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+              </button>
+              <button type="button" data-copy-kw="${k.kw}" aria-label="Salin keyword" title="Salin keyword" class="w-10 h-10 rounded-control bg-surface-elevated text-on-surface hover:bg-surface-hover flex items-center justify-center">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function openModal(id) {
+      const k = KEYWORDS.find((x) => x.id === id);
+      if (!k) return;
+      state.activeId = id;
+      document.getElementById("modal-media-img").src = k.thumb;
+      document.getElementById("modal-cat-badge").textContent = k.cat;
+      document.getElementById("modal-period-badge").textContent = k.period + " terakhir";
+      document.getElementById("modal-peak-time").textContent = `Jam ramai dicari: ${k.peak}`;
+      document.getElementById("modal-bars").innerHTML = k.bars.map((b, idx) => `<div class="flex-1 rounded-t ${idx >= 4 ? "bg-promo" : "bg-on-surface/40"}" style="height:${b}%"></div>`).join("");
+
+      document.getElementById("modal-kw-title").textContent = k.kw;
+      document.getElementById("modal-intent-text").textContent = `Kategori: ${k.cat} · Periode ${k.period}`;
+      const chip = document.getElementById("modal-opp-chip");
+      if (k.comp === "Low") {
+        chip.className = "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-badge bg-success/15 text-success text-[11px] font-semibold";
+        chip.textContent = "Peluang Tinggi · Kompetisi Low";
+      } else {
+        chip.className = "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-badge bg-promo-container text-promo text-[11px] font-semibold";
+        chip.textContent = `Volume Tinggi · Kompetisi ${k.comp}`;
+      }
+
+      document.getElementById("modal-m-vol").textContent = k.vol.toLocaleString("id-ID") + " / bln";
+      document.getElementById("modal-m-growth").textContent = `+${k.growth}%`;
+      const mComp = document.getElementById("modal-m-comp");
+      mComp.textContent = k.comp;
+      mComp.className = `text-headline-sm font-bold tabular-nums ${k.comp === "Low" ? "text-success" : k.comp === "Sedang" ? "text-warning" : "text-error"}`;
+      document.getElementById("modal-m-window").textContent = k.windowLabel;
+
+      document.getElementById("modal-related").innerHTML = k.related.map((r) => `
+        <button type="button" data-copy-kw="${r}" class="px-2 py-1 rounded-badge bg-canvas border border-border-subtle text-label-xs text-on-surface hover:border-promo/50">${r}</button>
+      `).join("");
+
+      document.getElementById("kw-modal-backdrop").hidden = false;
+    }
+
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest("#desktop-filter-bar") && state.openMenu) {
+        state.openMenu = null;
+        renderDesktopFilters();
+      }
+      const openBtn = e.target.closest("[data-open-kw]");
+      if (openBtn) { openModal(openBtn.dataset.openKw); return; }
+      const likeBtn = e.target.closest("[data-like-btn]");
+      if (likeBtn) {
+        e.stopPropagation();
+        const id = likeBtn.dataset.likeBtn;
+        state.likedIds.has(id) ? state.likedIds.delete(id) : state.likedIds.add(id);
+        renderGrid();
+        return;
+      }
+      const bmBtn = e.target.closest("[data-bookmark-btn]");
+      if (bmBtn) {
+        const id = bmBtn.dataset.bookmarkBtn;
+        const added = !state.bookmarkedIds.has(id);
+        added ? state.bookmarkedIds.add(id) : state.bookmarkedIds.delete(id);
+        showToast(added ? "Keyword disimpan" : "Dihapus dari simpanan");
+        renderGrid();
+        return;
+      }
+      const copyBtn = e.target.closest("[data-copy-kw]");
+      if (copyBtn) {
+        navigator.clipboard?.writeText(copyBtn.dataset.copyKw);
+        showToast(`"${copyBtn.dataset.copyKw}" disalin`);
+      }
+    });
+
+    document.querySelectorAll("[data-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.tab = btn.dataset.tab;
+        document.querySelectorAll("[data-tab]").forEach((b) => {
+          const active = b === btn;
+          b.setAttribute("aria-selected", String(active));
+          b.className = active
+            ? "min-h-10 px-xs pb-sm border-b-2 border-primary text-on-surface font-body text-body-sm"
+            : "min-h-10 px-xs pb-sm border-b-2 border-transparent text-on-surface-muted hover:text-on-surface font-body text-body-sm";
+        });
+        renderGrid();
+      });
+    });
+
+    document.getElementById("kw-search-input").addEventListener("input", (e) => {
+      state.query = e.target.value.toLowerCase().trim();
+      renderGrid();
+    });
+
+    document.getElementById("modal-close-btn").addEventListener("click", () => { document.getElementById("kw-modal-backdrop").hidden = true; });
+    document.getElementById("kw-modal-backdrop").addEventListener("click", (e) => { if (e.target.id === "kw-modal-backdrop") e.currentTarget.hidden = true; });
+    const copyActive = () => {
+      const k = KEYWORDS.find((x) => x.id === state.activeId);
+      if (k) { navigator.clipboard?.writeText(k.kw); showToast(`"${k.kw}" disalin`); }
+    };
+    document.getElementById("modal-copy-btn").addEventListener("click", copyActive);
+    document.getElementById("modal-copy-cta").addEventListener("click", copyActive);
+
+    function resetFilters() {
+      state.tab = "all";
+      state.mainCategory = "Semua";
+      state.subCategory = "Semua";
+      state.comp = "Semua";
+      state.minVol = "all";
+      state.sort = "sales";
+      state.fromDate = "2026-12-14";
+      state.toDate = "2026-12-20";
+      state.draftFromDate = "2026-12-14";
+      state.draftToDate = "2026-12-20";
+      state.calPickingEnd = false;
+      state.query = "";
+      document.getElementById("kw-search-input").value = "";
+      renderDesktopFilters();
+      renderGrid();
+    }
+    document.getElementById("empty-reset-btn").addEventListener("click", resetFilters);
+    document.getElementById("mobile-reset-btn").addEventListener("click", resetFilters);
+
+    const sheet = document.getElementById("mobile-sheet-backdrop");
+    document.getElementById("mobile-filter-open-btn").addEventListener("click", () => {
+      const subs = ["Semua", ...getAvailableSubcategories()];
+      document.getElementById("mobile-sheet-body").innerHTML = `
+        <label class="flex flex-col gap-xs">
+          <span class="text-label-md text-on-surface">Main Kategori</span>
+          <select id="m-main-cat" class="h-10 px-md rounded-control bg-canvas border border-border-subtle text-body-sm text-on-surface">
+            ${CATEGORIES.map((c) => `<option value="${c}" ${state.mainCategory === c ? "selected" : ""}>${c}</option>`).join("")}
+          </select>
+        </label>
+        <label class="flex flex-col gap-xs">
+          <span class="text-label-md text-on-surface">Sub Kategori</span>
+          <select id="m-sub-cat" class="h-10 px-md rounded-control bg-canvas border border-border-subtle text-body-sm text-on-surface">
+            ${subs.map((s) => `<option value="${s}" ${state.subCategory === s ? "selected" : ""}>${s}</option>`).join("")}
+          </select>
+        </label>
+        <label class="flex flex-col gap-xs">
+          <span class="text-label-md text-on-surface">Urutan</span>
+          <select id="m-sort" class="h-10 px-md rounded-control bg-canvas border border-border-subtle text-body-sm text-on-surface">
+            <option value="sales" ${state.sort === "sales" ? "selected" : ""}>Top Sales</option>
+            <option value="vol" ${state.sort === "vol" ? "selected" : ""}>Volume Tertinggi</option>
+            <option value="growth" ${state.sort === "growth" ? "selected" : ""}>Pertumbuhan Tercepat</option>
+            <option value="low" ${state.sort === "low" ? "selected" : ""}>Kompetisi Terendah</option>
+          </select>
+        </label>
+        <label class="flex flex-col gap-xs">
+          <span class="text-label-md text-on-surface">Tingkat Kompetisi</span>
+          <select id="m-comp" class="h-10 px-md rounded-control bg-canvas border border-border-subtle text-body-sm text-on-surface">
+            ${["Semua", "Low", "Sedang", "Tinggi"].map((c) => `<option value="${c}" ${state.comp === c ? "selected" : ""}>${c}</option>`).join("")}
+          </select>
+        </label>
+        <div class="flex flex-col gap-xs">
+          <span class="text-label-md text-on-surface">Periode Tanggal</span>
+          <div class="grid grid-cols-3 gap-xs">
+            <button type="button" data-m-preset="7d" class="h-9 rounded-control bg-canvas border border-border-subtle text-label-xs text-on-surface hover:bg-surface-elevated">7 hari</button>
+            <button type="button" data-m-preset="15d" class="h-9 rounded-control bg-canvas border border-border-subtle text-label-xs text-on-surface hover:bg-surface-elevated">15 hari</button>
+            <button type="button" data-m-preset="30d" class="h-9 rounded-control bg-canvas border border-border-subtle text-label-xs text-on-surface hover:bg-surface-elevated">30 hari</button>
+          </div>
+          <div class="grid grid-cols-2 gap-xs mt-xs">
+            <input id="m-from-date" type="date" value="${state.fromDate}" class="h-10 px-sm rounded-control bg-canvas border border-border-subtle text-body-sm text-on-surface" />
+            <input id="m-to-date" type="date" value="${state.toDate}" class="h-10 px-sm rounded-control bg-canvas border border-border-subtle text-body-sm text-on-surface" />
+          </div>
+        </div>
+      `;
+      document.getElementById("m-main-cat").addEventListener("change", (e) => {
+        const val = e.target.value;
+        const nextSubs = val !== "Semua" && SUBCATEGORIES_MAP[val] ? SUBCATEGORIES_MAP[val] : Object.values(SUBCATEGORIES_MAP).flat();
+        document.getElementById("m-sub-cat").innerHTML = ["Semua", ...nextSubs].map((s) => `<option value="${s}">${s}</option>`).join("");
+      });
+      document.querySelectorAll("[data-m-preset]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const days = btn.dataset.mPreset === "7d" ? 6 : btn.dataset.mPreset === "15d" ? 14 : 29;
+          document.getElementById("m-from-date").value = new Date(Date.UTC(2026, 11, 20 - days)).toISOString().slice(0, 10);
+          document.getElementById("m-to-date").value = "2026-12-20";
+        });
+      });
+      sheet.hidden = false;
+    });
+    document.getElementById("mobile-sheet-close").addEventListener("click", () => { sheet.hidden = true; });
+    document.getElementById("mobile-sheet-reset").addEventListener("click", () => { resetFilters(); sheet.hidden = true; });
+    document.getElementById("mobile-sheet-apply").addEventListener("click", () => {
+      state.mainCategory = document.getElementById("m-main-cat").value;
+      state.subCategory = document.getElementById("m-sub-cat").value;
+      state.sort = document.getElementById("m-sort").value;
+      state.comp = document.getElementById("m-comp").value;
+      state.fromDate = document.getElementById("m-from-date").value || "2026-12-14";
+      state.toDate = document.getElementById("m-to-date").value || "2026-12-20";
+      state.draftFromDate = state.fromDate;
+      state.draftToDate = state.toDate;
+      sheet.hidden = true;
+      renderDesktopFilters();
+      renderGrid();
+    });
+
+    renderDesktopFilters();
+    renderGrid();
+  </script>
+
+
+</body></html>

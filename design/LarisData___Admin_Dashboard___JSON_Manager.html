@@ -1,0 +1,2390 @@
+<!DOCTYPE html><html lang="id" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LarisData Admin Studio — Pusat Kendali Modular &amp; JSON Manager</title>
+  <meta name="description" content="Admin Studio modular LarisData: kelola data Visual &amp; JSON untuk semua fitur, pantau client Secret Key, kelola request layanan, dan tes live seluruh workspace user.">
+  <meta name="robots" content="noindex, nofollow">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="7abf474d916b0189===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'canvas': '#18181A',
+        'on-canvas': '#EAE7E1',
+        'sidebar': '#141416',
+        'on-sidebar': '#EAE7E1',
+        'surface': '#202023',
+        'on-surface': '#EAE7E1',
+        'on-surface-muted': '#A3A09A',
+        'surface-elevated': '#28282C',
+        'on-surface-elevated': '#EAE7E1',
+        'surface-hover': '#313136',
+        'border-subtle': '#2E2E33',
+        'primary': '#EAE7E1',
+        'on-primary': '#18181A',
+        'promo': '#F4A261',
+        'promo-container': '#362518',
+        'on-promo-container': '#F4A261',
+        'scrim': '#000000',
+        'success': '#4ADE80',
+        'on-success': '#052E16',
+        'error': '#F87171',
+        'on-error': '#450A0A',
+        'warning': '#FBBF24',
+        'on-warning': '#451A03',
+        'info': '#60A5FA',
+        'on-info': '#082F49',
+      },
+      borderRadius: {
+        'badge': '6px',
+        'control': '8px',
+        'card': '10px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'metric': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+        'metric-val': ['13px', { lineHeight: '18px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', fontWeight: '400' }],
+        'label-xs': ['10px', { lineHeight: '14px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'interactive': '150ms',
+        'preview-delay': '150ms',
+      },
+      transitionDelay: {
+        'interactive': '0ms',
+        'preview-delay': '300ms',
+      },
+      transitionTimingFunction: {
+        'interactive': 'ease-out',
+        'preview-delay': 'ease-out',
+      },
+    },
+  },
+};
+
+if (typeof document !== 'undefined') {
+  (function initLarisDataTheme() {
+    const STYLE_ID = 'larisdata-dual-mode-css';
+    if (!document.getElementById(STYLE_ID)) {
+      const style = document.createElement('style');
+      style.id = STYLE_ID;
+      style.textContent = `
+        html.dark body { background-color: #18181A; color: #EAE7E1; }
+        html.light body, html.light .bg-canvas { background-color: #F6F5F1 !important; color: #1F242A !important; }
+        html.light .bg-sidebar, html.light .bg-sidebar\\/90 { background-color: #FFFFFF !important; }
+        html.light .bg-surface, html.light .bg-surface\\/80, html.light .bg-surface\\/95 { background-color: #FFFFFF !important; }
+        html.light .bg-canvas\\/80, html.light .bg-canvas\\/85 { background-color: rgba(246, 245, 241, 0.92) !important; }
+        html.light .bg-surface-elevated, html.light .bg-surface-elevated\\/95 { background-color: #ECEAE4 !important; }
+        html.light .hover\\:bg-surface-elevated:hover, html.light .hover\\:bg-surface-hover:hover { background-color: #E2DFD7 !important; }
+        html.light .border-border-subtle { border-color: #DFDCD4 !important; }
+        html.light .text-on-canvas, html.light .text-on-surface, html.light .text-on-sidebar, html.light .text-on-surface-elevated { color: #1F242A !important; }
+        html.light .text-on-surface-muted, html.light .placeholder\\:text-on-surface-muted::placeholder { color: #555D68 !important; }
+        html.light .hover\\:text-on-surface:hover { color: #1F242A !important; }
+        html.light .bg-primary { background-color: #1F242A !important; }
+        html.light .text-on-primary { color: #F6F5F1 !important; }
+        html.light .bg-promo-container { background-color: #FEF3C7 !important; }
+        html.light .text-promo { color: #B45309 !important; }
+        html.light .bg-promo { background-color: #C2410C !important; color: #FFFFFF !important; }
+        html.light .border-promo\\/30, html.light .border-promo\\/40, html.light .border-promo\\/50 { border-color: rgba(180, 83, 9, 0.35) !important; }
+        html.light .text-success { color: #15803D !important; }
+        html.light .bg-on-success\\/25, html.light .bg-on-success\\/40 { background-color: #DCFCE7 !important; }
+        html.light .text-error { color: #B91C1C !important; }
+        html.light .bg-on-error\\/20, html.light .bg-on-error\\/30, html.light .bg-on-error\\/40 { background-color: #FEE2E2 !important; }
+        html.light .text-warning { color: #B45309 !important; }
+        html.light .bg-gradient-to-t .text-on-surface,
+        html.light .bg-scrim\\/60.text-on-surface,
+        html.light .bg-scrim\\/75.text-on-surface,
+        html.light .bg-scrim\\/85.text-on-surface { color: #F8FAFC !important; }
+        html.light .bg-scrim\\/70.text-promo,
+        html.light .bg-scrim\\/75.text-promo,
+        html.light .bg-scrim\\/80.text-promo,
+        html.light .bg-scrim\\/85.text-promo { color: #F4A261 !important; }
+        html.light .bg-scrim\\/85.text-success { color: #4ADE80 !important; }
+        html.light .bg-scrim\\/85.text-warning { color: #FBBF24 !important; }
+        html.light .bg-scrim\\/85.text-error { color: #F87171 !important; }
+        html.light .bg-surface\\/90.text-on-surface { background-color: rgba(255, 255, 255, 0.94) !important; color: #1F242A !important; }
+        html.light input, html.light select, html.light textarea { color: #1F242A !important; }
+      `;
+      document.head.appendChild(style);
+    }
+
+    const applyTheme = (mode) => {
+      const root = document.documentElement;
+      if (mode === 'light') {
+        root.classList.remove('dark');
+        root.classList.add('light');
+      } else {
+        root.classList.remove('light');
+        root.classList.add('dark');
+      }
+      document.querySelectorAll('[data-theme-label]').forEach((el) => {
+        el.textContent = mode === 'light' ? 'Mode Gelap' : 'Mode Terang';
+      });
+      document.querySelectorAll('[data-theme-icon-sun]').forEach((el) => {
+        el.style.display = mode === 'light' ? 'none' : 'block';
+      });
+      document.querySelectorAll('[data-theme-icon-moon]').forEach((el) => {
+        el.style.display = mode === 'light' ? 'block' : 'none';
+      });
+    };
+
+    const saved = (() => {
+      try {
+        return localStorage.getItem('larisdata_theme') || localStorage.getItem('larisin_theme');
+      } catch { return null; }
+    })();
+    applyTheme(saved === 'light' ? 'light' : 'dark');
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const current = document.documentElement.classList.contains('light') ? 'light' : 'dark';
+      applyTheme(current);
+      document.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-theme-toggle]');
+        if (!btn) return;
+        const next = document.documentElement.classList.contains('light') ? 'dark' : 'light';
+        try { localStorage.setItem('larisdata_theme', next); } catch {}
+        applyTheme(next);
+      });
+    });
+  })();
+}
+
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    [hidden] { display: none !important; }
+    * { scrollbar-width: thin; scrollbar-color: #2E2E33 transparent; }
+    .fade-in { animation: fadeIn 180ms ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Mode Terang Ramah Mata (Warm Paper) */
+    html:not(.dark) body,
+    html:not(.dark) .bg-canvas { background-color: #F6F5F1 !important; color: #1F242A !important; }
+    html:not(.dark) .bg-sidebar { background-color: #FFFFFF !important; }
+    html:not(.dark) .bg-surface { background-color: #FFFFFF !important; }
+    html:not(.dark) .bg-surface-elevated { background-color: #ECEAE4 !important; }
+    html:not(.dark) .hover\:bg-surface-hover:hover,
+    html:not(.dark) .bg-surface-hover { background-color: #E3E0D8 !important; }
+    html:not(.dark) .border-border-subtle { border-color: #DFDCD4 !important; }
+    html:not(.dark) .text-on-canvas,
+    html:not(.dark) .text-on-surface,
+    html:not(.dark) .text-on-sidebar,
+    html:not(.dark) .text-on-surface-elevated { color: #1F242A !important; }
+    html:not(.dark) .text-on-surface-muted { color: #555D68 !important; }
+    html:not(.dark) .bg-promo { background-color: #B45309 !important; color: #FFFFFF !important; }
+    html:not(.dark) .text-promo { color: #B45309 !important; }
+    html:not(.dark) .bg-promo-container { background-color: #FEF3C7 !important; }
+    html:not(.dark) .bg-primary { background-color: #1F242A !important; color: #FFFFFF !important; }
+    html:not(.dark) .text-on-primary { color: #FFFFFF !important; }
+    html:not(.dark) .text-success { color: #15803D !important; }
+    html:not(.dark) .text-warning { color: #B45309 !important; }
+    html:not(.dark) .text-error { color: #B91C1C !important; }
+  </style>
+</head>
+<body class="bg-canvas text-on-canvas font-body min-h-screen antialiased transition-colors duration-150 selection:bg-promo-container selection:text-promo">
+  <div class="min-h-screen flex">
+
+    <!-- Sidebar Modular (Digenerate otomatis dari MODULES_SCHEMA) -->
+    <aside class="w-[248px] bg-sidebar border-r border-border-subtle shrink-0 hidden lg:flex flex-col sticky top-0 h-screen">
+      <div class="h-14 px-lg flex items-center justify-between border-b border-border-subtle shrink-0">
+        <button type="button" onclick="switchView(&#39;overview&#39;)" class="inline-flex items-center gap-sm text-left min-w-0">
+          <svg class="w-7 h-7 shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect width="32" height="32" rx="8" class="fill-promo-container"></rect>
+            <rect x="0.5" y="0.5" width="31" height="31" rx="7.5" class="stroke-promo/40"></rect>
+            <path d="M9 21V15M14 21V11M19 21V13M23 9L18 14L14 11L9 16" class="stroke-promo" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+            <circle cx="23" cy="9" r="2" class="fill-promo"></circle>
+          </svg>
+          <div class="min-w-0">
+            <span class="font-headline text-body-sm font-bold tracking-tight block leading-none">Laris<span class="text-promo">Data</span></span>
+            <span class="text-label-xs text-on-surface-muted">Admin Studio</span>
+          </div>
+        </button>
+        <span class="px-2 py-0.5 rounded-full bg-promo-container text-promo text-label-xs font-semibold">v2.0</span>
+      </div>
+
+      <nav aria-label="Navigasi Admin Studio" class="flex-1 overflow-y-auto px-sm py-md flex flex-col gap-lg text-label-md">
+        <div class="flex flex-col gap-1">
+          <span class="px-sm py-xs text-label-xs uppercase tracking-wider text-on-surface-muted font-medium">Pusat Kendali</span>
+          <button type="button" data-nav="overview" onclick="switchView(&#39;overview&#39;)" class="nav-item flex items-center justify-between gap-sm min-h-9 px-sm rounded-control text-left transition-colors duration-150">
+            <span class="flex items-center gap-sm truncate">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect width="7" height="9" x="3" y="3" rx="1"></rect><rect width="7" height="5" x="14" y="3" rx="1"></rect><rect width="7" height="9" x="14" y="12" rx="1"></rect><rect width="7" height="5" x="3" y="16" rx="1"></rect></svg>
+              <span>Overview &amp; Monitoring</span>
+            </span>
+          </button>
+          <button type="button" data-nav="impor" onclick="switchView(&#39;impor&#39;)" class="nav-item flex items-center justify-between gap-sm min-h-9 px-sm rounded-control text-left transition-colors duration-150">
+            <span class="flex items-center gap-sm truncate">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" x2="12" y1="3" y2="15"></line></svg>
+              <span>Impor Massal</span>
+            </span>
+            <span class="px-1.5 py-0.5 rounded-badge text-label-xs bg-promo-container text-promo font-semibold">Multi</span>
+          </button>
+          <button type="button" data-nav="kategori" onclick="switchView(&#39;kategori&#39;)" class="nav-item flex items-center justify-between gap-sm min-h-9 px-sm rounded-control text-left transition-colors duration-150">
+            <span class="flex items-center gap-sm truncate">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h18M7 12h10M10 18h4"></path></svg>
+              <span>Kelola Kategori</span>
+            </span>
+            <span class="px-1.5 py-0.5 rounded-badge text-label-xs bg-surface-elevated text-on-surface-muted">3 Lv</span>
+          </button>
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <span class="px-sm py-xs text-label-xs uppercase tracking-wider text-on-surface-muted font-medium">Kelola Data Modul</span>
+          <div id="sidebar-modules" class="flex flex-col gap-1"></div>
+        </div>
+      </nav>
+
+      <div class="p-sm border-t border-border-subtle flex flex-col gap-xs">
+        <a href="../jelajahi-desktop/JelajahiDesktop.html" class="h-9 px-sm rounded-control border border-border-subtle bg-surface text-label-xs font-medium text-on-surface hover:border-promo/50 inline-flex items-center gap-sm transition-colors">
+          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" x2="21" y1="14" y2="3"></line></svg>
+          <span>Buka User Workspace</span>
+        </a>
+        <a href="../login/SecretKeyLogin.html" class="h-9 px-sm rounded-control border border-border-subtle bg-canvas text-label-xs font-medium text-on-surface-muted hover:text-error inline-flex items-center gap-sm transition-colors">
+          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" x2="9" y1="12" y2="12"></line></svg>
+          <span>Keluar Admin</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 min-w-0 flex flex-col min-h-screen">
+      <!-- Top Bar -->
+      <header class="sticky top-0 z-30 bg-canvas/95 backdrop-blur border-b border-border-subtle px-lg sm:px-2xl h-14 flex items-center justify-between gap-md">
+        <div class="flex items-center gap-sm min-w-0">
+          <select id="mobile-nav-select" aria-label="Pilih modul" onchange="switchView(this.value)" class="lg:hidden h-9 rounded-control bg-surface border border-border-subtle text-label-sm text-on-surface px-sm">
+            <option value="overview">Overview &amp; Tes Live</option>
+          </select>
+          <div class="hidden lg:flex items-center gap-sm text-label-md text-on-surface-muted">
+            <span class="hover:text-on-surface cursor-pointer" onclick="switchView(&#39;overview&#39;)">Admin Studio</span>
+            <span>/</span>
+            <span id="breadcrumb-title" class="text-on-surface font-medium">Overview &amp; Tes Live</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-sm">
+          <div class="relative hidden md:block">
+            <svg class="w-3.5 h-3.5 text-on-surface-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+            <input id="global-search" type="search" placeholder="Cari modul atau data..." class="h-9 w-56 pl-8 pr-3 rounded-control bg-surface border border-border-subtle text-label-sm text-on-surface placeholder:text-on-surface-muted focus:border-promo focus:ring-0">
+          </div>
+
+          <label class="hidden sm:inline-flex items-center gap-xs h-9 px-md rounded-control bg-surface border border-border-subtle text-label-xs text-on-surface hover:bg-surface-elevated cursor-pointer transition-colors">
+            <span>Restore</span>
+            <input id="restore-all-input" type="file" accept=".json,application/json" class="hidden">
+          </label>
+          <button type="button" id="btn-backup-all" class="hidden sm:inline-flex items-center gap-xs h-9 px-md rounded-control bg-surface-elevated border border-border-subtle text-label-xs font-medium text-on-surface hover:bg-surface-hover transition-colors">
+            <span>Backup JSON</span>
+          </button>
+          <button type="button" id="theme-toggle" aria-label="Ganti mode warna" class="inline-flex items-center gap-xs h-9 px-md rounded-control bg-surface-elevated text-on-surface border border-border-subtle hover:bg-surface-hover text-label-xs font-medium transition-colors">
+            <svg id="icon-sun" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+            <svg id="icon-moon" class="w-3.5 h-3.5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
+            <span id="theme-label" class="hidden sm:inline">Mode Terang</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Dynamic Content Mount -->
+      <main id="app-main" class="flex-1 px-lg sm:px-2xl py-xl pb-24 max-w-[1360px] w-full mx-auto">
+        <!-- Rendered dynamically by JS -->
+      </main>
+    </div>
+  </div>
+
+  <!-- Slide-Over Drawer for Visual Add / Edit (Zero Raw JSON Friction) -->
+  <div id="drawer-backdrop" hidden class="fixed inset-0 z-50 bg-scrim/60 backdrop-blur-[1px] flex justify-end">
+    <div class="w-full max-w-lg bg-surface border-l border-border-subtle h-full flex flex-col">
+      <div class="h-14 px-xl border-b border-border-subtle flex items-center justify-between shrink-0">
+        <div>
+          <h2 id="drawer-title" class="font-headline text-body-md font-semibold text-on-surface">Tambah Data</h2>
+          <p id="drawer-subtitle" class="text-label-xs text-on-surface-muted">Otomatis tersimpan ke workspace &amp; JSON</p>
+        </div>
+        <button type="button" onclick="closeDrawer()" aria-label="Tutup panel" class="w-8 h-8 rounded-control bg-surface-elevated text-on-surface-muted hover:text-on-surface flex items-center justify-center">✕</button>
+      </div>
+      <form id="drawer-form" class="flex-1 overflow-y-auto p-xl flex flex-col gap-md">
+        <!-- Auto-generated fields from MODULES_SCHEMA -->
+      </form>
+      <div class="px-xl py-md border-t border-border-subtle flex items-center justify-end gap-sm shrink-0 bg-surface">
+        <button type="button" onclick="closeDrawer()" class="h-9 px-md rounded-control bg-surface-elevated border border-border-subtle text-label-sm text-on-surface hover:bg-surface-hover">Batal</button>
+        <button type="submit" form="drawer-form" class="h-9 px-lg rounded-control bg-promo text-on-primary text-label-sm font-semibold hover:opacity-90">Simpan Data</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Feedback -->
+  <div id="toast" hidden class="fixed bottom-6 right-6 z-50 px-lg py-md rounded-card bg-surface-elevated border border-promo/40 text-body-sm text-on-surface flex items-center gap-sm">
+    <span class="w-2 h-2 rounded-full bg-success"></span>
+    <span id="toast-msg">Tersimpan</span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // KONFIGURASI MODUL ADMIN (1 TEMPAT UNTUK SEMUA FITUR — MUDAH DI-MAINTAIN)
+    // Tambah/ubah fitur cukup edit array MODULES_SCHEMA di bawah ini.
+    // =========================================================================
+    // =========================================================================
+    // POHON KATEGORI 3 LEVEL (MAIN -> SUB -> SUB-SUB KATEGORI) + LOCALSTORAGE
+    // =========================================================================
+    const CATEGORY_STORAGE_KEY = 'larisdata_categories_tree';
+    const DEFAULT_CATEGORY_TREE = {
+      'Kecantikan': {
+        'Serum & Skincare': ['Serum Niacinamide', 'Serum Vitamin C', 'Moisturizer Barrier'],
+        'Lip Tint & Makeup': ['Lip Tint Matte', 'Cushion Flawless', 'Blush On Liquid'],
+        'Sunscreen': ['Sunscreen SPF 50', 'Tone Up Sunscreen'],
+        'Bodycare & Parfum': ['Body Lotion Brightening', 'Eau de Parfum']
+      },
+      'Rumah Tangga': {
+        'Alat Masak & Dapur': ['Panci Granite', 'Wajan Anti Lengket', 'Blender Portable'],
+        'Organizer & Storage': ['Rak Kosmetik', 'Kotak Penyimpanan'],
+        'Alat Kebersihan': ['Pel Lantai Otomatis', 'Vacuum Mini']
+      },
+      'Elektronik': {
+        'Audio & TWS': ['TWS Gaming', 'Headset Bluetooth'],
+        'Aksesoris HP & Kabel': ['Kabel Fast Charging', 'Powerbank MagSafe'],
+        'Tripod & Lighting': ['Tripod Konten', 'Ring Light LED']
+      },
+      'Fashion': {
+        'Hijab & Busana Muslim': ['Pashmina Silk', 'Hijab Instan Jersey'],
+        'Tas & Aksesoris': ['Slingbag Mini', 'Totebag Kanvas'],
+        'Sepatu & Sandal': ['Sneakers Wanita', 'Sandal Selop']
+      },
+      'Makanan & Minuman': {
+        'Minuman & Matcha': ['Matcha Latte', 'Kopi Gula Aren'],
+        'Sambal & Snack': ['Sambal Cumi', 'Basreng Pedas'],
+        'Madu & Herbal': ['Madu Hutan', 'Teh Detox']
+      }
+    };
+
+    function getCategoryTree() {
+      try {
+        const raw = localStorage.getItem(CATEGORY_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) return parsed;
+        }
+      } catch (e) {}
+      localStorage.setItem(CATEGORY_STORAGE_KEY, JSON.stringify(DEFAULT_CATEGORY_TREE, null, 2));
+      return JSON.parse(JSON.stringify(DEFAULT_CATEGORY_TREE));
+    }
+
+    function saveCategoryTree(tree) {
+      localStorage.setItem(CATEGORY_STORAGE_KEY, JSON.stringify(tree, null, 2));
+    }
+
+    function getMainCategories() { return Object.keys(getCategoryTree()); }
+    function getSubCategories(main) {
+      const tree = getCategoryTree();
+      return tree[main] ? Object.keys(tree[main]) : ['Umum'];
+    }
+    function getSubSubCategories(main, sub) {
+      const tree = getCategoryTree();
+      return (tree[main] && Array.isArray(tree[main][sub]) && tree[main][sub].length) ? tree[main][sub] : ['Umum'];
+    }
+
+    const MODULES_SCHEMA = [
+      {
+        id: 'konten',
+        title: 'Konten Trending',
+        subtitle: 'Input data video viral per Main / Sub / Sub-Sub Kategori atau Auto-Detek (sinkron dengan Impor Massal).',
+        storageKey: 'larisdata_json_konten',
+        userUrl: '../jelajahi-desktop/JelajahiDesktop.html',
+        filterField: 'category',
+        columns: ['title', 'category', 'subCategory', 'subSubCategory', 'views', 'gmv', 'status'],
+        fields: [
+          { key: 'id', label: 'ID Video', type: 'text', placeholder: 'vid-104', required: true },
+          { key: 'title', label: 'Judul / Hook Video', type: 'text', placeholder: '3 Detik Pertama Serum...', required: true },
+          { key: 'category', label: 'Main Kategori', type: 'text', placeholder: 'Kecantikan' },
+          { key: 'subCategory', label: 'Sub-Kategori', type: 'text', placeholder: 'Serum & Skincare' },
+          { key: 'subSubCategory', label: 'Sub-Sub-Kategori', type: 'text', placeholder: 'Serum Niacinamide' },
+          { key: 'views', label: 'Total Views', type: 'number', placeholder: '412000' },
+          { key: 'gmv', label: 'Estimasi GMV (Rp)', type: 'number', placeholder: '145000000' },
+          { key: 'publishedAt', label: 'Tanggal Publish', type: 'text', placeholder: '2026-12-20' },
+          { key: 'status', label: 'Status', type: 'select', options: ['Live', 'Draft'] }
+        ],
+        sampleData: [
+          { id: 'vid-101', title: '3 Detik Pertama Serum Niacinamide Hilangkan Bekas Jerawat', category: 'Kecantikan', subCategory: 'Serum & Skincare', subSubCategory: 'Serum Niacinamide', views: 412000, gmv: 145000000, publishedAt: '2026-12-20', status: 'Live' },
+          { id: 'vid-102', title: 'Panci Granite Anti Lengket Uji Goreng Tanpa Minyak', category: 'Rumah Tangga', subCategory: 'Alat Masak & Dapur', subSubCategory: 'Panci Granite', views: 289000, gmv: 92000000, publishedAt: '2026-12-19', status: 'Live' },
+          { id: 'vid-103', title: 'Unboxing TWS Gaming Low Latency Harga 90 Ribuan', category: 'Elektronik', subCategory: 'Audio & TWS', subSubCategory: 'TWS Gaming', views: 198000, gmv: 64500000, publishedAt: '2026-12-18', status: 'Live' }
+        ]
+      },
+      {
+        id: 'produk',
+        title: 'Produk Trending',
+        subtitle: 'Kelola produk terlaris beserta rentang komisi (<5% hingga >15%) dan kategori 3 level.',
+        storageKey: 'larisdata_json_produk',
+        userUrl: '../produk-trending/ProdukTrending.html',
+        filterField: 'komisiRange',
+        columns: ['name', 'category', 'subCategory', 'price', 'komisi', 'komisiRange', 'status'],
+        fields: [
+          { key: 'id', label: 'ID Produk', type: 'text', placeholder: 'prd-203', required: true },
+          { key: 'name', label: 'Nama Produk', type: 'text', placeholder: 'Serum Glowing Niacinamide 10%', required: true },
+          { key: 'category', label: 'Main Kategori', type: 'text', placeholder: 'Kecantikan' },
+          { key: 'subCategory', label: 'Sub-Kategori', type: 'text', placeholder: 'Serum & Skincare' },
+          { key: 'subSubCategory', label: 'Sub-Sub-Kategori', type: 'text', placeholder: 'Serum Niacinamide' },
+          { key: 'price', label: 'Harga (Rp)', type: 'number', placeholder: '89000' },
+          { key: 'komisi', label: 'Komisi (%)', type: 'number', placeholder: '18' },
+          { key: 'komisiRange', label: 'Rentang Filter Komisi', type: 'select', options: ['< 5%', '5% - 10%', '10% - 15%', '> 15%'] },
+          { key: 'status', label: 'Status', type: 'select', options: ['Live', 'Draft'] }
+        ],
+        sampleData: [
+          { id: 'prd-201', name: 'Serum Glowing Niacinamide 10% + Zinc', category: 'Kecantikan', subCategory: 'Serum & Skincare', subSubCategory: 'Serum Niacinamide', price: 89000, komisi: 18, komisiRange: '> 15%', status: 'Live' },
+          { id: 'prd-202', name: 'Panci Granite Set 3in1 Anti Lengket', category: 'Rumah Tangga', subCategory: 'Alat Masak & Dapur', subSubCategory: 'Panci Granite', price: 249000, komisi: 12, komisiRange: '10% - 15%', status: 'Live' },
+          { id: 'prd-203', name: 'Kabel Data Fast Charging 100W Braided', category: 'Elektronik', subCategory: 'Aksesoris HP & Kabel', subSubCategory: 'Kabel Fast Charging', price: 35000, komisi: 4, komisiRange: '< 5%', status: 'Live' }
+        ]
+      },
+      {
+        id: 'kw_volume',
+        title: 'Keyword Volume',
+        subtitle: 'Data volume pencarian kata kunci, tingkat kompetisi, dan kategori 3 level.',
+        storageKey: 'larisdata_json_kw_volume',
+        userUrl: '../keyword-volume/KeywordVolume.html',
+        filterField: 'competition',
+        columns: ['keyword', 'category', 'volume', 'competition', 'trend', 'status'],
+        fields: [
+          { key: 'id', label: 'ID Keyword', type: 'text', placeholder: 'kw-303', required: true },
+          { key: 'keyword', label: 'Kata Kunci', type: 'text', placeholder: 'serum penghilang flek hitam', required: true },
+          { key: 'category', label: 'Main Kategori', type: 'text', placeholder: 'Kecantikan' },
+          { key: 'subCategory', label: 'Sub-Kategori', type: 'text', placeholder: 'Serum & Skincare' },
+          { key: 'volume', label: 'Volume Pencarian', type: 'number', placeholder: '124000' },
+          { key: 'competition', label: 'Kompetisi', type: 'select', options: ['Low', 'Medium', 'High'] },
+          { key: 'trend', label: 'Tren Pertumbuhan', type: 'text', placeholder: '+42%' },
+          { key: 'status', label: 'Status', type: 'select', options: ['Live', 'Draft'] }
+        ],
+        sampleData: [
+          { id: 'kw-301', keyword: 'serum penghilang flek hitam', category: 'Kecantikan', subCategory: 'Serum & Skincare', volume: 124000, competition: 'Medium', trend: '+42%', status: 'Live' },
+          { id: 'kw-302', keyword: 'panci anti lengket granite', category: 'Rumah Tangga', subCategory: 'Alat Masak & Dapur', volume: 89500, competition: 'Low', trend: '+68%', status: 'Live' },
+          { id: 'kw-303', keyword: 'hijab instan jersey adem', category: 'Fashion', subCategory: 'Hijab & Busana Muslim', volume: 152000, competition: 'Medium', trend: '+29%', status: 'Live' }
+        ]
+      },
+      {
+        id: 'kw_produk',
+        title: 'Keyword per Produk',
+        subtitle: 'Pemetaan kata kunci spesifik per SKU produk untuk optimasi SEO & AI GEO.',
+        storageKey: 'larisdata_json_kw_produk',
+        userUrl: '../keyword-per-produk/KeywordPerProduk.html',
+        filterField: 'status',
+        columns: ['productName', 'primaryKeyword', 'category', 'score', 'status'],
+        fields: [
+          { key: 'id', label: 'ID Mapping', type: 'text', placeholder: 'kp-402', required: true },
+          { key: 'productName', label: 'Nama Produk', type: 'text', placeholder: 'Serum Glowing Niacinamide', required: true },
+          { key: 'category', label: 'Main Kategori', type: 'text', placeholder: 'Kecantikan' },
+          { key: 'subCategory', label: 'Sub-Kategori', type: 'text', placeholder: 'Serum & Skincare' },
+          { key: 'primaryKeyword', label: 'Keyword Utama', type: 'text', placeholder: 'serum niacinamide viral', required: true },
+          { key: 'secondaryKeywords', label: 'Keyword Turunan', type: 'text', placeholder: 'serum pencerah wajah, skincare lokal' },
+          { key: 'score', label: 'Skor Relevansi (1-100)', type: 'number', placeholder: '94' },
+          { key: 'status', label: 'Status', type: 'select', options: ['Live', 'Draft'] }
+        ],
+        sampleData: [
+          { id: 'kp-401', productName: 'Serum Glowing Niacinamide 10%', category: 'Kecantikan', subCategory: 'Serum & Skincare', primaryKeyword: 'serum niacinamide viral', secondaryKeywords: 'serum pencerah, skincare lokal', score: 94, status: 'Live' },
+          { id: 'kp-402', productName: 'Panci Granite Set 3in1', category: 'Rumah Tangga', subCategory: 'Alat Masak & Dapur', primaryKeyword: 'panci granite anti lengket', secondaryKeywords: 'alat masak estetik, wajan induksi', score: 91, status: 'Live' }
+        ]
+      },
+      {
+        id: 'request',
+        title: 'Request Layanan',
+        subtitle: 'Antrean permintaan data riset, export khusus, dan request fitur dari client.',
+        storageKey: 'larisdata_json_request',
+        userUrl: '../request-produk/RequestProduk.html',
+        filterField: 'status',
+        columns: ['title', 'client', 'category', 'priority', 'status'],
+        fields: [
+          { key: 'id', label: 'ID Request', type: 'text', placeholder: 'req-604', required: true },
+          { key: 'title', label: 'Permintaan Layanan', type: 'text', placeholder: 'Tambahkan keyword skincare bayi', required: true },
+          { key: 'client', label: 'Client / Secret Key', type: 'text', placeholder: 'Tim Riset Utama' },
+          { key: 'category', label: 'Modul Target', type: 'select', options: ['Konten Trending', 'Produk Trending', 'Keyword & Volume'] },
+          { key: 'priority', label: 'Prioritas', type: 'select', options: ['Urgent', 'Prioritas', 'Normal'] },
+          { key: 'status', label: 'Status', type: 'select', options: ['Pending', 'Diproses', 'Selesai'] }
+        ],
+        sampleData: [
+          { id: 'req-601', title: 'Tambahkan data keyword kategori Skincare Bayi', client: 'Tim Riset Utama', category: 'Keyword & Volume', priority: 'Prioritas', status: 'Pending' },
+          { id: 'req-602', title: 'Update produk komisi >15% kategori Rumah Tangga', client: 'Seller Kecantikan ID', category: 'Produk Trending', priority: 'Urgent', status: 'Pending' },
+          { id: 'req-603', title: 'Batch video hook hijab lebaran 2026', client: 'Kreator Batch 12', category: 'Konten Trending', priority: 'Normal', status: 'Selesai' }
+        ]
+      },
+      {
+        id: 'clients',
+        title: 'Secret Key & Client',
+        subtitle: 'Input Nama, Gmail, No. WhatsApp, generate Secret Key SHA-256 otomatis, dan kontrol akses client dalam 1 klik.',
+        storageKey: 'larisdata_json_secret_key',
+        userUrl: '../login/SecretKeyLogin.html',
+        filterField: 'status',
+        columns: ['label', 'email', 'whatsapp', 'key', 'plan', 'status'],
+        fields: [
+          { key: 'id', label: 'ID Client', type: 'text', placeholder: 'cli-705', required: true },
+          { key: 'label', label: 'Nama Client', type: 'text', placeholder: 'Andi Pratama — GlowLab', required: true },
+          { key: 'email', label: 'Gmail Client (Opsional)', type: 'email', placeholder: 'andi.glowlab@gmail.com' },
+          { key: 'whatsapp', label: 'No. WhatsApp (Opsional)', type: 'text', placeholder: '081234567890' },
+          { key: 'plan', label: 'Paket Akses', type: 'select', options: ['VIP', 'Pro', 'Trial 7 Hari'] },
+          { key: 'key', label: 'Secret Key (SHA-256)', type: 'sha256', placeholder: 'Klik Generate SHA-256', required: true },
+          { key: 'expiresAt', label: 'Berlaku Sampai', type: 'text', placeholder: '2026-12-31' },
+          { key: 'lastPage', label: 'Halaman Terakhir', type: 'text', placeholder: 'Produk Trending' },
+          { key: 'lastActive', label: 'Aktivitas Terakhir', type: 'text', placeholder: 'Baru saja' },
+          { key: 'status', label: 'Status Akses', type: 'select', options: ['Online', 'Aktif', 'Nonaktif'] }
+        ],
+        sampleData: [
+          { id: 'cli-701', label: 'Andi Pratama — GlowLab', email: 'andi.glowlab@gmail.com', whatsapp: '081234567890', plan: 'VIP', key: '8f3a9c2d1e4b7a0f6c5d8e9a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c', expiresAt: '2027-06-30', lastPage: 'Produk Trending', lastActive: '2 mnt lalu', status: 'Online' },
+          { id: 'cli-702', label: 'Siti Rahma — Kreator Batch 12', email: 'sitirahma.creator@gmail.com', whatsapp: '082198765432', plan: 'Pro', key: '4b7e2a9c5d1f8e3a6b0c4d7e9f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a', expiresAt: '2027-03-15', lastPage: 'Konten Trending', lastActive: '8 mnt lalu', status: 'Online' },
+          { id: 'cli-703', label: 'Budi Santoso — Seller ID', email: 'budisantoso.shop@gmail.com', whatsapp: '085611223344', plan: 'Pro', key: '2c9d4e6f8a1b3c5d7e9f0a2b4c6d8e0f1a3b5c7d9e0f2a4b6c8d0e1f3a5b7c9d', expiresAt: '2027-01-20', lastPage: 'Keyword Volume', lastActive: '19 mnt lalu', status: 'Aktif' },
+          { id: 'cli-704', label: 'Rina Wijaya — Trial', email: 'rinawijaya.test@gmail.com', whatsapp: '087855667788', plan: 'Trial 7 Hari', key: '9a1b3c5d7e9f0a2b4c6d8e0f1a3b5c7d9e0f2a4b6c8d0e1f3a5b7c9d1e3f5a7b', expiresAt: '2026-12-27', lastPage: 'Login Secret Key', lastActive: '2 hr lalu', status: 'Nonaktif' }
+        ]
+      }
+    ];
+
+    // Daftar halaman User untuk panel Tes Live (tanpa Produk View & Tools)
+    const USER_WORKSPACES = [
+      { title: 'Konten Trending', desc: 'Video viral + filter 7/15/30 hari', url: '../jelajahi-desktop/JelajahiDesktop.html', moduleId: 'konten' },
+      { title: 'Produk Trending', desc: 'Produk + filter komisi <5% s/d >15%', url: '../produk-trending/ProdukTrending.html', moduleId: 'produk' },
+      { title: 'Keyword Volume', desc: 'Volume pencarian & kompetisi', url: '../keyword-volume/KeywordVolume.html', moduleId: 'kw_volume' },
+      { title: 'Keyword per Produk', desc: 'Pemetaan keyword per SKU', url: '../keyword-per-produk/KeywordPerProduk.html', moduleId: 'kw_produk' },
+      { title: 'Request Layanan', desc: 'Form permintaan data user', url: '../request-produk/RequestProduk.html', moduleId: 'request' },
+      { title: 'Koleksi & Riwayat', desc: 'Item tersimpan & log riset', url: '../koleksi-tersimpan/KoleksiTersimpan.html', moduleId: null }
+    ];
+
+    // =========================================================================
+    // STATE & DATA HELPERS
+    // =========================================================================
+    let activeView = 'overview';
+    let editorMode = 'visual'; // 'visual' | 'json'
+    let searchQuery = '';
+    let filterValue = 'ALL';
+    let drawerContext = { moduleId: null, index: -1 };
+
+    function getModuleData(mod) {
+      try {
+        const raw = localStorage.getItem(mod.storageKey);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) return parsed;
+        }
+      } catch (e) {}
+      localStorage.setItem(mod.storageKey, JSON.stringify(mod.sampleData, null, 2));
+      return JSON.parse(JSON.stringify(mod.sampleData));
+    }
+
+    function saveModuleData(mod, data) {
+      localStorage.setItem(mod.storageKey, JSON.stringify(data, null, 2));
+      renderSidebar();
+    }
+
+    function formatValue(val, key) {
+      if (val === undefined || val === null || val === '') return '-';
+      if (key === 'price' || key === 'gmv') return 'Rp ' + Number(val).toLocaleString('id-ID');
+      if (key === 'views' || key === 'volume' || key === 'sold30d') return Number(val).toLocaleString('id-ID');
+      if (key === 'komisi') return val + '%';
+      return String(val);
+    }
+
+    function statusBadge(val) {
+      const v = String(val || '');
+      let cls = 'bg-surface-elevated text-on-surface-muted';
+      if (['Live', 'Online', 'Selesai', 'Aktif', 'Low'].includes(v)) cls = 'bg-success/15 text-success';
+      else if (['Pending', 'Diproses', 'Prioritas', 'Medium', 'Urgent'].includes(v)) cls = 'bg-warning/15 text-warning';
+      else if (['Nonaktif', 'Draft', 'High'].includes(v)) cls = 'bg-error/15 text-error';
+      return `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-label-xs font-medium ${cls}">${v}</span>`;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      el.hidden = false;
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => { el.hidden = true; }, 2600);
+    }
+
+    // =========================================================================
+    // NAVIGATION & SIDEBAR
+    // =========================================================================
+    function renderSidebar() {
+      const container = document.getElementById('sidebar-modules');
+      const mobileSelect = document.getElementById('mobile-nav-select');
+
+      container.innerHTML = MODULES_SCHEMA.map(mod => {
+        const count = getModuleData(mod).length;
+        const isActive = activeView === mod.id;
+        return `
+          <button type="button" data-nav="${mod.id}" onclick="switchView('${mod.id}')"
+            class="nav-item flex items-center justify-between gap-sm min-h-9 px-sm rounded-control text-left transition-colors duration-150 ${isActive ? 'bg-promo-container text-promo font-medium' : 'text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated'}">
+            <span class="truncate">${mod.title}</span>
+            <span class="px-1.5 py-0.5 rounded-badge text-label-xs tabular-nums ${isActive ? 'bg-promo/20 text-promo' : 'bg-surface-elevated text-on-surface-muted'}">${count}</span>
+          </button>
+        `;
+      }).join('');
+
+      ['overview', 'impor', 'kategori'].forEach(navId => {
+        document.querySelectorAll(`[data-nav="${navId}"]`).forEach(btn => {
+          const isAct = activeView === navId;
+          btn.className = `nav-item flex items-center justify-between gap-sm min-h-9 px-sm rounded-control text-left transition-colors duration-150 ${isAct ? 'bg-promo-container text-promo font-medium' : 'text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated'}`;
+        });
+      });
+
+      mobileSelect.innerHTML = `<option value="overview" ${activeView === 'overview' ? 'selected' : ''}>Overview &amp; Monitoring</option><option value="impor" ${activeView === 'impor' ? 'selected' : ''}>Impor Massal (Multi-Format)</option><option value="kategori" ${activeView === 'kategori' ? 'selected' : ''}>Kelola Kategori (3 Level)</option>` +
+        MODULES_SCHEMA.map(m => `<option value="${m.id}" ${activeView === m.id ? 'selected' : ''}>${m.title}</option>`).join('');
+    }
+
+    function switchView(viewId) {
+      activeView = viewId;
+      filterValue = 'ALL';
+      searchQuery = '';
+      const globalSearch = document.getElementById('global-search');
+      if (globalSearch) globalSearch.value = '';
+      const mod = MODULES_SCHEMA.find(m => m.id === viewId);
+      const titleMap = { overview: 'Overview & Monitoring', impor: 'Impor Massal', kategori: 'Kelola Kategori (3 Level)' };
+      document.getElementById('breadcrumb-title').textContent = mod ? mod.title : (titleMap[viewId] || 'Overview');
+      renderSidebar();
+      renderMain();
+    }
+
+    // =========================================================================
+    // MAIN VIEW RENDERER
+    // =========================================================================
+    function renderMain() {
+      const main = document.getElementById('app-main');
+      if (activeView === 'overview') {
+        main.innerHTML = buildOverviewHTML();
+      } else if (activeView === 'impor') {
+        main.innerHTML = buildImporMassalHTML();
+      } else if (activeView === 'kategori') {
+        main.innerHTML = buildKategoriManagerHTML();
+      } else {
+        const mod = MODULES_SCHEMA.find(m => m.id === activeView);
+        if (mod) {
+          main.innerHTML = buildModuleHTML(mod);
+          if (mod.id === 'clients' && editorMode === 'visual') refreshLiveSha256();
+        }
+      }
+    }
+
+    function buildOverviewHTML() {
+      const clients = getModuleData(MODULES_SCHEMA.find(m => m.id === 'clients'));
+      const requests = getModuleData(MODULES_SCHEMA.find(m => m.id === 'request'));
+      const onlineCount = clients.filter(c => c.status === 'Online').length;
+      const pendingReq = requests.filter(r => r.status === 'Pending').length;
+      const totalItems = MODULES_SCHEMA.reduce((acc, m) => acc + getModuleData(m).length, 0);
+
+      const q = searchQuery.trim().toLowerCase();
+      const filteredWorkspaces = USER_WORKSPACES.filter(w => !q || w.title.toLowerCase().includes(q) || w.desc.toLowerCase().includes(q));
+
+      return `
+        <div class="flex flex-col gap-2xl fade-in">
+          <!-- Hero Header -->
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-md">
+            <div>
+              <h1 class="font-headline text-headline-lg text-on-canvas">Pusat Kendali LarisData</h1>
+              <p class="text-body-sm text-on-surface-muted mt-xs">Kelola seluruh data riset secara visual atau JSON dari satu tempat, pantau client, dan tes live halaman user.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-sm">
+              <button type="button" onclick="switchView('impor')" class="h-9 px-md rounded-control bg-promo text-on-primary text-label-sm font-semibold hover:opacity-90 inline-flex items-center transition-opacity">Impor Massal Multi-Format</button>
+              <button type="button" onclick="switchView('clients')" class="h-9 px-md rounded-control bg-surface border border-border-subtle text-label-sm text-on-surface hover:border-promo/50 inline-flex items-center transition-colors">+ Tambah Client</button>
+              <a href="../beranda/Beranda.html" class="h-9 px-md rounded-control bg-surface border border-border-subtle text-label-sm text-on-surface hover:border-promo/50 inline-flex items-center transition-colors">Tes Halaman Depan</a>
+              <a href="../login/SecretKeyLogin.html" class="h-9 px-md rounded-control bg-surface border border-border-subtle text-label-sm text-on-surface hover:border-promo/50 inline-flex items-center transition-colors">Tes Login Secret Key</a>
+            </div>
+          </div>
+
+          <!-- KPI Strip -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-md">
+            <div class="bg-surface border border-border-subtle rounded-card p-lg flex flex-col gap-xs">
+              <span class="text-label-xs text-on-surface-muted">Client Aktif (Secret Key)</span>
+              <div class="flex items-baseline justify-between">
+                <span class="font-metric text-headline-sm text-success tabular-nums">${onlineCount} Online</span>
+                <span class="text-label-xs text-on-surface-muted">dari ${clients.length} key</span>
+              </div>
+            </div>
+            <div class="bg-surface border border-border-subtle rounded-card p-lg flex flex-col gap-xs">
+              <span class="text-label-xs text-on-surface-muted">Total Data Tersinkron</span>
+              <div class="flex items-baseline justify-between">
+                <span class="font-metric text-headline-sm text-on-surface tabular-nums">${totalItems} Item</span>
+                <span class="text-label-xs text-promo">6 Modul Aktif</span>
+              </div>
+            </div>
+            <div class="bg-surface border border-border-subtle rounded-card p-lg flex flex-col gap-xs">
+              <span class="text-label-xs text-on-surface-muted">Request Layanan</span>
+              <div class="flex items-baseline justify-between">
+                <span class="font-metric text-headline-sm text-warning tabular-nums">${pendingReq} Pending</span>
+                <button type="button" onclick="switchView('request')" class="text-label-xs text-promo hover:underline">Kelola →</button>
+              </div>
+            </div>
+            <div class="bg-surface border border-border-subtle rounded-card p-lg flex flex-col gap-xs">
+              <span class="text-label-xs text-on-surface-muted">Mode Editor</span>
+              <div class="flex items-baseline justify-between">
+                <span class="font-metric text-headline-sm text-on-surface">Visual &amp; JSON</span>
+                <span class="text-label-xs text-success">Sinkron 2-Arah</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Workspace User — Tes Live -->
+          <section class="flex flex-col gap-md">
+            <div class="flex items-center justify-between gap-md">
+              <div>
+                <h2 class="font-headline text-headline-sm text-on-surface">Workspace User — Tes Live &amp; Kelola Cepat</h2>
+                <p class="text-label-md text-on-surface-muted">Buka tampilan user secara langsung atau klik Kelola untuk edit data visual &amp; JSON.</p>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-md">
+              ${filteredWorkspaces.map(w => {
+                const mod = w.moduleId ? MODULES_SCHEMA.find(m => m.id === w.moduleId) : null;
+                const count = mod ? getModuleData(mod).length : null;
+                return `
+                  <div class="bg-surface border border-border-subtle rounded-card p-lg flex flex-col justify-between gap-md hover:border-promo/40 transition-colors">
+                    <div class="flex items-start justify-between gap-sm">
+                      <div>
+                        <h3 class="text-body-sm font-semibold text-on-surface">${w.title}</h3>
+                        <p class="text-label-xs text-on-surface-muted mt-1">${w.desc}</p>
+                      </div>
+                      ${count !== null ? `<span class="px-2 py-0.5 rounded-full bg-surface-elevated text-on-surface-muted text-label-xs tabular-nums shrink-0">${count}</span>` : ''}
+                    </div>
+                    <div class="flex items-center gap-sm pt-xs border-t border-border-subtle">
+                      <a href="${w.url}" class="flex-1 h-8 rounded-control bg-primary text-on-primary text-label-xs font-semibold inline-flex items-center justify-center hover:opacity-90">Tes Live</a>
+                      ${mod ? `<button type="button" onclick="switchView('${mod.id}')" class="h-8 px-md rounded-control bg-surface-elevated border border-border-subtle text-label-xs text-on-surface hover:bg-surface-hover">Kelola</button>` : ''}
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </section>
+
+          <!-- Monitoring Client & Antrean Request -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-lg">
+            <section class="bg-surface border border-border-subtle rounded-card p-lg flex flex-col gap-md">
+              <div class="flex items-center justify-between">
+                <div>
+                  <h2 class="font-headline text-body-md font-semibold text-on-surface">Monitoring Client (Secret Key)</h2>
+                  <p class="text-label-xs text-on-surface-muted">Status akses &amp; aktivitas terakhir</p>
+                </div>
+                <button type="button" onclick="switchView('clients')" class="h-8 px-sm rounded-control bg-surface-elevated text-label-xs text-on-surface hover:bg-surface-hover">Kelola Key →</button>
+              </div>
+              <div class="flex flex-col divide-y divide-border-subtle">
+                ${clients.slice(0, 4).map((c, idx) => {
+                  const shortKey = String(c.key || '').length > 16 ? String(c.key).slice(0, 8) + '…' + String(c.key).slice(-6) : c.key;
+                  return `
+                  <div class="py-sm flex items-center justify-between gap-md">
+                    <div class="min-w-0">
+                      <p class="text-label-md font-medium text-on-surface truncate">${c.label}</p>
+                      <p class="text-label-xs text-on-surface-muted truncate">${c.email || '-'} · ${c.whatsapp || '-'} · <span class="font-mono">${shortKey}</span></p>
+                    </div>
+                    <div class="flex items-center gap-sm shrink-0">
+                      <button type="button" onclick="toggleClientStatus(${idx})" title="Klik untuk aktif/nonaktifkan" class="hover:opacity-80">${statusBadge(c.status)}</button>
+                    </div>
+                  </div>
+                `;
+                }).join('')}
+              </div>
+            </section>
+
+            <section class="bg-surface border border-border-subtle rounded-card p-lg flex flex-col gap-md">
+              <div class="flex items-center justify-between">
+                <div>
+                  <h2 class="font-headline text-body-md font-semibold text-on-surface">Antrean Request Layanan</h2>
+                  <p class="text-label-xs text-on-surface-muted">Klik status untuk tandai Selesai / Pending</p>
+                </div>
+                <button type="button" onclick="switchView('request')" class="h-8 px-sm rounded-control bg-surface-elevated text-label-xs text-on-surface hover:bg-surface-hover">Semua →</button>
+              </div>
+              <div class="flex flex-col divide-y divide-border-subtle">
+                ${requests.slice(0, 4).map((r, idx) => `
+                  <div class="py-sm flex items-center justify-between gap-md">
+                    <div class="min-w-0">
+                      <p class="text-label-md font-medium text-on-surface truncate">${r.title}</p>
+                      <p class="text-label-xs text-on-surface-muted">${r.client} · ${r.category}</p>
+                    </div>
+                    <button type="button" onclick="toggleRequestStatus(${idx})" class="shrink-0 hover:opacity-80" title="Ubah status">
+                      ${statusBadge(r.status)}
+                    </button>
+                  </div>
+                `).join('')}
+              </div>
+            </section>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // IMPOR MASSAL MULTI-FORMAT (4-STEP WIZARD SESUAI REFERENSI)
+    // =========================================================================
+    let imporState = {
+      step: 1, // 1: Tempel/Unggah, 2: Periksa, 3: Tinjau, 4: Simpan
+      sourceName: '',
+      detectMode: 'auto',
+      batchCat: 'Kecantikan',
+      batchSubcat: 'Serum & Skincare',
+      batchSubSubcat: 'Serum Niacinamide',
+      customCat: '',
+      rawText: '',
+      parsedRows: [],
+      history: JSON.parse(localStorage.getItem('larisdata_impor_history') || 'null') || [
+        { source: 'Kalodata Export', admin: 'Admin_Secret_Key', saved: '28 / 28', diff: '+28 / 0', version: 'v7', time: '2026-12-20 10:55' }
+      ]
+    };
+
+    function buildImporMassalHTML() {
+      const steps = [
+        { n: 1, title: '1. Tempel / Unggah', desc: 'TSV, CSV, XLSX, Markdown, JSON' },
+        { n: 2, title: '2. Periksa', desc: 'Deteksi skema, section & kategori' },
+        { n: 3, title: '3. Tinjau', desc: 'Koreksi anomali & pilih update' },
+        { n: 4, title: '4. Simpan', desc: 'Publikasi atomik ke katalog aktif' }
+      ];
+      const mainCats = getMainCategories();
+      if (!mainCats.includes(imporState.batchCat)) imporState.batchCat = mainCats[0] || 'Umum';
+      const subcats = getSubCategories(imporState.batchCat);
+      if (!subcats.includes(imporState.batchSubcat)) imporState.batchSubcat = subcats[0] || 'Umum';
+      const subsubcats = getSubSubCategories(imporState.batchCat, imporState.batchSubcat);
+      if (!subsubcats.includes(imporState.batchSubSubcat)) imporState.batchSubSubcat = subsubcats[0] || 'Umum';
+
+      return `
+        <div class="flex flex-col gap-xl fade-in">
+          <!-- Header -->
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-md">
+            <div>
+              <h1 class="font-headline text-headline-lg text-on-canvas">Impor Massal</h1>
+              <p class="text-body-sm text-on-surface-muted mt-xs">Kelola data riset multi-format, deteksi otomatis section &amp; kategori 3 level, dan publikasi ke workspace user.</p>
+            </div>
+            <div class="flex items-center gap-sm">
+              <span class="h-9 px-md rounded-control bg-surface border border-border-subtle text-label-xs text-success font-medium inline-flex items-center gap-xs">
+                <span class="w-1.5 h-1.5 rounded-full bg-success"></span>
+                <span>Auto-Sync · v7</span>
+              </span>
+              <button type="button" onclick="resetImporWizard()" class="h-9 px-md rounded-control bg-surface-elevated border border-border-subtle text-label-xs font-medium text-on-surface hover:bg-surface-hover">Reset</button>
+            </div>
+          </div>
+
+          <!-- 4-Step Stepper -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-md">
+            ${steps.map(s => {
+              const isActive = imporState.step === s.n;
+              const isDone = imporState.step > s.n;
+              return `
+                <button type="button" onclick="if(${s.n} <= imporState.step || ${s.n} === 1) { imporState.step = ${s.n}; renderMain(); }"
+                  class="text-left rounded-card p-md border transition-colors ${isActive ? 'bg-promo-container/50 border-promo' : (isDone ? 'bg-surface border-success/40' : 'bg-surface border-border-subtle')}">
+                  <div class="flex items-center gap-xs">
+                    <span class="w-5 h-5 rounded-full text-label-xs font-bold inline-flex items-center justify-center ${isActive ? 'bg-promo text-on-primary' : (isDone ? 'bg-success text-on-success' : 'bg-surface-elevated text-on-surface-muted')}">${isDone ? '✓' : s.n}</span>
+                    <span class="text-label-sm font-semibold ${isActive ? 'text-promo' : 'text-on-surface'}">${s.title}</span>
+                  </div>
+                  <p class="text-label-xs text-on-surface-muted mt-1 truncate">${s.desc}</p>
+                </button>
+              `;
+            }).join('')}
+          </div>
+
+          ${imporState.step <= 2 ? `
+            <!-- STEP 1 & 2: SATU PINTU IMPOR MASSAL MULTI-FORMAT -->
+            <section class="bg-surface border border-border-subtle rounded-card p-xl flex flex-col gap-lg">
+              <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-md">
+                <div>
+                  <h2 class="font-headline text-headline-sm text-on-surface">Satu Pintu Impor Massal Multi-Format</h2>
+                  <p class="text-label-md text-on-surface-muted mt-0.5">Tempel JSON datar/terkelompok, tabel Markdown, CSV/TSV, atau unggah file sekali. Sistem memahami kolom, ID 19-digit, dan tujuan setiap baris otomatis.</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-xs shrink-0">
+                  <button type="button" onclick="loadImporSample('video')" class="h-9 px-md rounded-control bg-promo-container border border-promo/40 text-promo text-label-xs font-semibold hover:opacity-90">Contoh JSON Video</button>
+                  <button type="button" onclick="loadImporSample('mixed')" class="h-9 px-md rounded-control bg-surface-elevated border border-border-subtle text-label-xs font-medium text-on-surface hover:bg-surface-hover">Muat Contoh Campuran</button>
+                </div>
+              </div>
+
+              <!-- Row 1: Sumber, Mode Deteksi, Upload -->
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-md">
+                <label class="flex flex-col gap-xs">
+                  <span class="text-label-xs font-medium text-on-surface-muted">Nama Sumber Data</span>
+                  <input id="imp-source" type="text" value="${imporState.sourceName.replace(/"/g, '&quot;')}" oninput="imporState.sourceName=this.value" placeholder="contoh: Kalodata / FastMoss / Export JSON"
+                    class="h-10 rounded-control bg-canvas border border-border-subtle px-md text-body-sm text-on-surface placeholder:text-on-surface-muted focus:border-promo focus:ring-0" />
+                </label>
+
+                <label class="flex flex-col gap-xs">
+                  <span class="text-label-xs font-medium text-on-surface-muted">Mode Deteksi Section</span>
+                  <select id="imp-mode" onchange="imporState.detectMode=this.value" class="h-10 rounded-control bg-canvas border border-border-subtle px-md text-body-sm text-on-surface focus:border-promo focus:ring-0">
+                    <option value="auto" ${imporState.detectMode==='auto'?'selected':''}>Auto-Detek Semua Section</option>
+                    <option value="konten" ${imporState.detectMode==='konten'?'selected':''}>Paksa semua ke Konten Trending</option>
+                    <option value="produk" ${imporState.detectMode==='produk'?'selected':''}>Paksa semua ke Produk Trending</option>
+                    <option value="kw_volume" ${imporState.detectMode==='kw_volume'?'selected':''}>Paksa semua ke Keyword Volume</option>
+                    <option value="kw_produk" ${imporState.detectMode==='kw_produk'?'selected':''}>Paksa semua ke Keyword per Produk</option>
+                  </select>
+                </label>
+
+                <div class="flex flex-col gap-xs">
+                  <span class="text-label-xs font-medium text-on-surface-muted">Unggah File (.csv, .tsv, .json, .md · maks. 2MB)</span>
+                  <label class="h-10 px-md rounded-control bg-canvas border border-dashed border-border-subtle hover:border-promo/60 text-label-sm text-on-surface-muted hover:text-on-surface inline-flex items-center justify-center cursor-pointer transition-colors">
+                    <span>Pilih File Tabel / JSON...</span>
+                    <input type="file" accept=".csv,.tsv,.json,.jsonl,.md,.txt" onchange="handleImporFile(event)" class="hidden" />
+                  </label>
+                </div>
+              </div>
+
+              <!-- Row 2: Kategori batch 3 Level (Main -> Sub -> Sub-Sub) -->
+              <div class="rounded-card bg-canvas/60 border border-border-subtle p-md flex flex-col gap-sm">
+                <div class="flex items-center justify-between gap-sm">
+                  <span class="text-label-xs font-semibold text-on-surface">Kategori batch 3 Level (default untuk seluruh baris)</span>
+                  <button type="button" onclick="switchView('kategori')" class="text-label-xs text-promo hover:underline">+ Kelola Pohon Kategori</button>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-md">
+                  <label class="flex flex-col gap-xs">
+                    <span class="text-label-xs text-on-surface-muted">Main Kategori</span>
+                    <select id="imp-cat" onchange="imporState.batchCat=this.value; imporState.batchSubcat=getSubCategories(this.value)[0]; imporState.batchSubSubcat=getSubSubCategories(this.value, imporState.batchSubcat)[0]; renderMain();" class="h-10 rounded-control bg-surface border border-border-subtle px-md text-body-sm text-on-surface focus:border-promo focus:ring-0">
+                      ${mainCats.map(c => `<option value="${c}" ${imporState.batchCat===c?'selected':''}>${c}</option>`).join('')}
+                    </select>
+                  </label>
+
+                  <label class="flex flex-col gap-xs">
+                    <span class="text-label-xs text-on-surface-muted">Sub-Kategori</span>
+                    <select id="imp-subcat" onchange="imporState.batchSubcat=this.value; imporState.batchSubSubcat=getSubSubCategories(imporState.batchCat, this.value)[0]; renderMain();" class="h-10 rounded-control bg-surface border border-border-subtle px-md text-body-sm text-on-surface focus:border-promo focus:ring-0">
+                      ${subcats.map(s => `<option value="${s}" ${imporState.batchSubcat===s?'selected':''}>${s}</option>`).join('')}
+                    </select>
+                  </label>
+
+                  <label class="flex flex-col gap-xs">
+                    <span class="text-label-xs text-on-surface-muted">Sub-Sub-Kategori</span>
+                    <select id="imp-subsubcat" onchange="imporState.batchSubSubcat=this.value" class="h-10 rounded-control bg-surface border border-border-subtle px-md text-body-sm text-on-surface focus:border-promo focus:ring-0">
+                      ${subsubcats.map(ss => `<option value="${ss}" ${imporState.batchSubSubcat===ss?'selected':''}>${ss}</option>`).join('')}
+                    </select>
+                  </label>
+
+                  <label class="flex flex-col gap-xs">
+                    <span class="text-label-xs text-on-surface-muted">Atau kategori baru</span>
+                    <input id="imp-custom-cat" type="text" value="${imporState.customCat.replace(/"/g, '&quot;')}" oninput="imporState.customCat=this.value" placeholder="cth: Kriya Nusantara"
+                      class="h-10 rounded-control bg-surface border border-border-subtle px-md text-body-sm text-on-surface placeholder:text-on-surface-muted focus:border-promo focus:ring-0" />
+                  </label>
+                </div>
+                <p class="text-label-xs text-on-surface-muted">Prioritas kategori per baris: kolom di data &gt; amplop JSON &gt; pilihan batch 3-level ini &gt; aturan keyword otomatis.</p>
+              </div>
+
+              <!-- Row 3: Multi-format Paste Area -->
+              <textarea id="imp-raw" rows="7" oninput="imporState.rawText=this.value" spellcheck="false"
+                placeholder="Tempel JSON datar/terkelompok (ID 19-digit tanpa kutip aman), tabel Markdown, salinan Excel/Sheets (TSV), CSV koma/titik koma, atau JSONL di sini..."
+                class="w-full rounded-control bg-canvas border border-border-subtle p-md font-mono text-label-md text-on-surface placeholder:text-on-surface-muted focus:border-promo focus:ring-0">${imporState.rawText}</textarea>
+
+              <!-- Footer CTA -->
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-md">
+                <p class="text-label-xs text-on-surface-muted">Tahap Periksa TIDAK mengubah katalog aktif sampai Anda meninjau hasil deteksi dan menekan Simpan.</p>
+                <button type="button" onclick="analyzeImporData()" class="h-10 px-xl rounded-control bg-promo text-on-primary text-label-sm font-semibold hover:opacity-90 shrink-0">Periksa &amp; Analisis Data</button>
+              </div>
+            </section>
+          ` : `
+            <!-- STEP 3 & 4: TINJAU & PUBLIKASI -->
+            <section class="bg-surface border border-border-subtle rounded-card p-xl flex flex-col gap-lg">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-md">
+                <div>
+                  <h2 class="font-headline text-headline-sm text-on-surface">Tinjau Hasil Deteksi (${imporState.parsedRows.length} Baris)</h2>
+                  <p class="text-label-md text-on-surface-muted">Sumber: <strong>${imporState.sourceName || 'Tempel Manual'}</strong> · Semua baris siap dipublikasikan ke katalog aktif.</p>
+                </div>
+                <div class="flex items-center gap-sm">
+                  <button type="button" onclick="imporState.step=1; renderMain();" class="h-9 px-md rounded-control bg-surface-elevated border border-border-subtle text-label-xs text-on-surface hover:bg-surface-hover">← Kembali Edit</button>
+                  <button type="button" onclick="commitImporData()" class="h-9 px-lg rounded-control bg-promo text-on-primary text-label-sm font-semibold hover:opacity-90">Publikasi ke Katalog Aktif</button>
+                </div>
+              </div>
+
+              <div class="border border-border-subtle rounded-card overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="border-b border-border-subtle bg-canvas/50 text-label-xs uppercase tracking-wider text-on-surface-muted">
+                      <th class="py-sm px-md">Section Tujuan</th>
+                      <th class="py-sm px-md">Judul / Nama / Keyword</th>
+                      <th class="py-sm px-md">Main Kategori</th>
+                      <th class="py-sm px-md">Sub-Kategori</th>
+                      <th class="py-sm px-md">Sub-Sub-Kategori</th>
+                      <th class="py-sm px-md">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-border-subtle text-body-sm">
+                    ${imporState.parsedRows.map(r => `
+                      <tr>
+                        <td class="py-sm px-md whitespace-nowrap">${statusBadge(r.sectionTitle)}</td>
+                        <td class="py-sm px-md font-medium text-on-surface max-w-[260px] truncate">${r.label}</td>
+                        <td class="py-sm px-md text-on-surface-muted whitespace-nowrap">${r.category}</td>
+                        <td class="py-sm px-md text-on-surface-muted whitespace-nowrap">${r.subCategory}</td>
+                        <td class="py-sm px-md text-on-surface-muted whitespace-nowrap">${r.subSubCategory}</td>
+                        <td class="py-sm px-md whitespace-nowrap">${statusBadge('Siap Simpan')}</td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          `}
+
+          <!-- RIWAYAT IMPOR MASSAL -->
+          <section class="bg-surface border border-border-subtle rounded-card overflow-hidden">
+            <div class="px-lg py-md border-b border-border-subtle flex items-center justify-between">
+              <h2 class="font-headline text-body-md font-semibold text-on-surface">Riwayat Impor Massal (${imporState.history.length})</h2>
+              <span class="text-label-xs text-on-surface-muted">Log publikasi atomik</span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-border-subtle bg-canvas/50 text-label-xs uppercase tracking-wider text-on-surface-muted">
+                    <th class="py-sm px-lg">Sumber</th>
+                    <th class="py-sm px-lg">Admin</th>
+                    <th class="py-sm px-lg">Disimpan / Total</th>
+                    <th class="py-sm px-lg">Baru / Update</th>
+                    <th class="py-sm px-lg">Versi</th>
+                    <th class="py-sm px-lg text-right">Waktu</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-border-subtle text-body-sm">
+                  ${imporState.history.map(h => `
+                    <tr>
+                      <td class="py-sm px-lg font-medium text-on-surface">${h.source}</td>
+                      <td class="py-sm px-lg text-on-surface-muted">${h.admin}</td>
+                      <td class="py-sm px-lg text-on-surface tabular-nums">${h.saved}</td>
+                      <td class="py-sm px-lg text-success tabular-nums">${h.diff}</td>
+                      <td class="py-sm px-lg text-on-surface-muted">${h.version}</td>
+                      <td class="py-sm px-lg text-right text-on-surface-muted tabular-nums">${h.time}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function resetImporWizard() {
+      imporState.step = 1;
+      imporState.rawText = '';
+      imporState.parsedRows = [];
+      renderMain();
+    }
+
+    function loadImporSample(kind) {
+      if (kind === 'video') {
+        imporState.sourceName = 'Kalodata Export Video';
+        imporState.detectMode = 'konten';
+        imporState.rawText = JSON.stringify([
+          { id: '7412983412983412001', title: '3 Detik Hook Serum Vitamin C Bikin Wajah Cerah', views: 540000, gmv: 185000000 },
+          { id: '7412983412983412002', title: 'Uji Anti Lengket Panci Granite Masak Telur Tanpa Minyak', views: 320000, gmv: 98000000 }
+        ], null, 2);
+      } else {
+        imporState.sourceName = 'Tabel Campuran Excel/TSV';
+        imporState.detectMode = 'auto';
+        imporState.rawText = "title\tviews\tgmv\tkomisi\nReview Sunscreen SPF 50 No Whitecast\t290000\t88000000\t15\nTWS Earbuds Gaming Low Latency\t195000\t62000000\t12\nHijab Pashmina Silk Adem Premium\t410000\t112000000\t18";
+      }
+      renderMain();
+      showToast('Contoh data dimuat ke editor');
+    }
+
+    function handleImporFile(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      imporState.sourceName = file.name.replace(/\.[^.]+$/, '');
+      const reader = new FileReader();
+      reader.onload = () => {
+        imporState.rawText = reader.result;
+        renderMain();
+        showToast(`File "${file.name}" siap dianalisis`);
+      };
+      reader.readAsText(file);
+    }
+
+    function parseMultiFormatText(raw) {
+      const text = (raw || '').trim();
+      if (!text) return [];
+      // 1. JSON / JSONL
+      if (text.startsWith('[') || text.startsWith('{')) {
+        try {
+          const safeText = text.replace(/:\s*(\d{16,})/g, ': "$1"'); // ID 19-digit aman
+          const parsed = JSON.parse(safeText);
+          return Array.isArray(parsed) ? parsed : (parsed.data || parsed.items || [parsed]);
+        } catch {
+          return text.split('\n').map(l => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean);
+        }
+      }
+      // 2. Markdown table / TSV / CSV
+      const lines = text.split(/\r?\n/).map(l => l.trim()).filter(l => l && !/^\|?[-:\s|]+\|?$/.test(l));
+      if (lines.length === 0) return [];
+      const sep = lines[0].includes('\t') ? '\t' : (lines[0].includes('|') ? '|' : (lines[0].includes(';') ? ';' : ','));
+      const splitLine = (l) => l.replace(/^\||\|$/g, '').split(sep).map(c => c.trim().replace(/^"|"$/g, ''));
+      const headers = splitLine(lines[0]);
+      if (lines.length === 1) return [{ title: lines[0] }];
+      return lines.slice(1).map(line => {
+        const vals = splitLine(line);
+        const obj = {};
+        headers.forEach((h, i) => { obj[h || `col${i}`] = vals[i] ?? ''; });
+        return obj;
+      });
+    }
+
+    function analyzeImporData() {
+      const rows = parseMultiFormatText(imporState.rawText);
+      if (!rows.length) {
+        showToast('Tempel data JSON, CSV, TSV, atau unggah file terlebih dahulu');
+        return;
+      }
+      const fallbackCat = imporState.customCat.trim() || imporState.batchCat;
+      const fallbackSub = imporState.customCat.trim() ? 'Umum' : imporState.batchSubcat;
+      const fallbackSubSub = imporState.customCat.trim() ? 'Umum' : imporState.batchSubSubcat;
+
+      imporState.parsedRows = rows.map((row, idx) => {
+        const title = row.title || row.name || row.keyword || row.productName || Object.values(row)[0] || `Item ${idx + 1}`;
+        let targetMod = imporState.detectMode;
+        if (targetMod === 'auto') {
+          if (row.keyword && row.volume) targetMod = 'kw_volume';
+          else if (row.primaryKeyword) targetMod = 'kw_produk';
+          else if (row.komisi !== undefined && !row.views) targetMod = 'produk';
+          else targetMod = 'konten';
+        }
+        const modMeta = MODULES_SCHEMA.find(m => m.id === targetMod) || MODULES_SCHEMA[0];
+        const autoDet = detectKontenSubcat(String(title));
+        const category = row.category || (autoDet ? autoDet.cat : fallbackCat);
+        const subCategory = row.subCategory || (autoDet ? autoDet.sub : fallbackSub);
+        const subSubCategory = row.subSubCategory || (autoDet && autoDet.subSub ? autoDet.subSub : fallbackSubSub);
+        return {
+          sectionId: modMeta.id,
+          sectionTitle: modMeta.title,
+          label: String(title),
+          category,
+          subCategory,
+          subSubCategory,
+          raw: row
+        };
+      });
+      imporState.step = 3;
+      renderMain();
+      showToast(`Analisis selesai: ${imporState.parsedRows.length} baris siap ditinjau`);
+    }
+
+    function commitImporData() {
+      let savedCount = 0;
+      imporState.parsedRows.forEach(r => {
+        const mod = MODULES_SCHEMA.find(m => m.id === r.sectionId);
+        if (!mod) return;
+        const list = getModuleData(mod);
+        const entry = Object.assign({
+          id: `${mod.id.slice(0,3)}-${Math.floor(100 + Math.random() * 900)}`,
+          title: r.label,
+          name: r.label,
+          keyword: r.label,
+          category: r.category,
+          subCategory: r.subCategory,
+          subSubCategory: r.subSubCategory,
+          views: Number(r.raw.views || 0),
+          gmv: Number(r.raw.gmv || 0),
+          price: Number(r.raw.price || 89000),
+          komisi: Number(r.raw.komisi || 12),
+          komisiRange: Number(r.raw.komisi || 12) > 15 ? '> 15%' : (Number(r.raw.komisi || 12) < 5 ? '< 5%' : '10% - 15%'),
+          volume: Number(r.raw.volume || 50000),
+          competition: r.raw.competition || 'Medium',
+          trend: r.raw.trend || '+25%',
+          publishedAt: new Date().toISOString().slice(0, 10),
+          status: 'Live'
+        }, r.raw, { category: r.category, subCategory: r.subCategory, subSubCategory: r.subSubCategory });
+        list.unshift(entry);
+        saveModuleData(mod, list);
+        savedCount++;
+      });
+
+      const now = new Date();
+      const timeStr = `${now.toISOString().slice(0, 10)} ${now.toTimeString().slice(0, 5)}`;
+      imporState.history.unshift({
+        source: imporState.sourceName || 'Tempel Multi-Format',
+        admin: 'Admin_Secret_Key',
+        saved: `${savedCount} / ${imporState.parsedRows.length}`,
+        diff: `+${savedCount} / 0`,
+        version: 'v7',
+        time: timeStr
+      });
+      localStorage.setItem('larisdata_impor_history', JSON.stringify(imporState.history));
+      imporState.step = 1;
+      imporState.rawText = '';
+      imporState.parsedRows = [];
+      renderSidebar();
+      renderMain();
+      showToast(`Berhasil publikasi ${savedCount} item ke katalog aktif!`);
+    }
+
+    // =========================================================================
+    // KELOLA KATEGORI 3 LEVEL (MAIN -> SUB -> SUB-SUB + EDITOR JSON)
+    // =========================================================================
+    let kategoriTab = 'visual'; // 'visual' | 'json'
+    let catEditState = null; // { type: 'main'|'sub'|'subsub', main, sub?, idx? }
+    let catAddState = null;  // { type: 'sub'|'subsub', main, sub? }
+
+    function escAttr(str) {
+      return String(str ?? '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function escJs(str) {
+      return String(str ?? '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    }
+
+    function buildKategoriManagerHTML() {
+      const tree = getCategoryTree();
+      const mainKeys = Object.keys(tree);
+      const totalSub = mainKeys.reduce((acc, m) => acc + Object.keys(tree[m] || {}).length, 0);
+      const totalSubSub = mainKeys.reduce((acc, m) => acc + Object.values(tree[m] || {}).reduce((s, arr) => s + (Array.isArray(arr) ? arr.length : 0), 0), 0);
+
+      return `
+        <div class="flex flex-col gap-xl fade-in">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-md">
+            <div>
+              <div class="flex items-center gap-sm">
+                <h1 class="font-headline text-headline-lg text-on-canvas">Kelola Kategori (3 Level)</h1>
+                <span class="px-2.5 py-0.5 rounded-full bg-promo-container text-promo text-label-xs font-semibold tabular-nums">${mainKeys.length} Main · ${totalSub} Sub · ${totalSubSub} Sub-Sub</span>
+              </div>
+              <p class="text-body-sm text-on-surface-muted mt-xs">Tambah, edit nama, atau hapus Main Kategori, Sub-Kategori, dan Sub-Sub-Kategori secara visual atau via JSON — otomatis sinkron ke Impor Massal &amp; Konten Trending.</p>
+            </div>
+            <div class="inline-flex p-1 rounded-control bg-surface border border-border-subtle self-start">
+              <button type="button" onclick="kategoriTab='visual'; renderMain();" class="h-8 px-md rounded-badge text-label-sm font-medium transition-colors ${kategoriTab === 'visual' ? 'bg-promo-container text-promo' : 'text-on-surface-muted hover:text-on-surface'}">Pohon Visual</button>
+              <button type="button" onclick="kategoriTab='json'; renderMain();" class="h-8 px-md rounded-badge text-label-sm font-medium transition-colors ${kategoriTab === 'json' ? 'bg-promo-container text-promo' : 'text-on-surface-muted hover:text-on-surface'}">Editor JSON Kategori</button>
+            </div>
+          </div>
+
+          ${kategoriTab === 'visual' ? `
+            <!-- FORM TAMBAH 3 LEVEL -->
+            <form onsubmit="addCategory3Level(event)" class="bg-surface border border-border-subtle rounded-card p-xl flex flex-col gap-md">
+              <div>
+                <h2 class="font-headline text-body-md font-semibold text-on-surface">Tambah Main / Sub / Sub-Sub Kategori</h2>
+                <p class="text-label-xs text-on-surface-muted">Ketik nama baru atau pilih yang sudah ada. Sub-Sub-Kategori bisa dipisah koma untuk tambah banyak sekaligus.</p>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-4 gap-md">
+                <label class="flex flex-col gap-xs">
+                  <span class="text-label-xs font-medium text-on-surface">1. Main Kategori</span>
+                  <input id="cat-in-main" list="dl-main-cats" type="text" required oninput="syncCatFormSubDatalist()" placeholder="cth: Kecantikan" class="h-10 rounded-control bg-canvas border border-border-subtle px-md text-body-sm text-on-surface focus:border-promo focus:ring-0" />
+                  <datalist id="dl-main-cats">${mainKeys.map(m => `<option value="${escAttr(m)}">`).join('')}</datalist>
+                </label>
+                <label class="flex flex-col gap-xs">
+                  <span class="text-label-xs font-medium text-on-surface">2. Sub-Kategori</span>
+                  <input id="cat-in-sub" list="dl-sub-cats" type="text" required placeholder="cth: Skincare" class="h-10 rounded-control bg-canvas border border-border-subtle px-md text-body-sm text-on-surface focus:border-promo focus:ring-0" />
+                  <datalist id="dl-sub-cats"></datalist>
+                </label>
+                <label class="flex flex-col gap-xs">
+                  <span class="text-label-xs font-medium text-on-surface">3. Sub-Sub-Kategori (pisah koma)</span>
+                  <input id="cat-in-subsub" type="text" required placeholder="Serum Retinol, Serum AHA BHA" class="h-10 rounded-control bg-canvas border border-border-subtle px-md text-body-sm text-on-surface focus:border-promo focus:ring-0" />
+                </label>
+                <div class="flex items-end">
+                  <button type="submit" class="w-full h-10 px-md rounded-control bg-promo text-on-primary text-label-sm font-semibold hover:opacity-90">+ Simpan Kategori</button>
+                </div>
+              </div>
+            </form>
+
+            <!-- POHON KATEGORI 3 LEVEL -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+              ${mainKeys.map(main => {
+                const subs = tree[main] || {};
+                const isEditingMain = catEditState && catEditState.type === 'main' && catEditState.main === main;
+                const isAddingSub = catAddState && catAddState.type === 'sub' && catAddState.main === main;
+                return `
+                  <div class="bg-surface border border-border-subtle rounded-card p-lg flex flex-col gap-md">
+                    <div class="flex items-center justify-between gap-sm pb-sm border-b border-border-subtle">
+                      ${isEditingMain ? `
+                        <div class="flex items-center gap-xs flex-1">
+                          <input id="edit-main-input" type="text" value="${escAttr(main)}" class="flex-1 h-8 rounded-control bg-canvas border border-promo px-sm text-body-sm text-on-surface focus:ring-0" />
+                          <button type="button" onclick="saveRenameMain('${escJs(main)}')" class="h-8 px-sm rounded-control bg-promo text-on-primary text-label-xs font-semibold">Simpan</button>
+                          <button type="button" onclick="cancelCatAction()" class="h-8 px-sm rounded-control bg-canvas border border-border-subtle text-label-xs text-on-surface-muted hover:text-on-surface">Batal</button>
+                        </div>
+                      ` : `
+                        <h3 class="font-headline text-body-md font-semibold text-on-surface">${escAttr(main)}</h3>
+                        <div class="flex items-center gap-sm shrink-0">
+                          <button type="button" onclick="startAddSub('${escJs(main)}')" class="text-label-xs font-medium text-promo hover:underline">+ Sub</button>
+                          <button type="button" onclick="startEditMain('${escJs(main)}')" class="text-label-xs text-on-surface-muted hover:text-on-surface">Edit</button>
+                          <button type="button" onclick="deleteMainCategory('${escJs(main)}')" class="text-label-xs text-error hover:underline">Hapus</button>
+                        </div>
+                      `}
+                    </div>
+
+                    ${isAddingSub ? `
+                      <div class="bg-promo-container/30 border border-promo/30 rounded-control p-sm flex flex-col gap-xs">
+                        <span class="text-label-xs font-medium text-promo">Tambah Sub-Kategori di ${escAttr(main)}</span>
+                        <div class="flex flex-col sm:flex-row gap-xs">
+                          <input id="quick-sub-name" type="text" placeholder="Nama Sub-Kategori" class="flex-1 h-8 rounded-control bg-canvas border border-border-subtle px-sm text-label-sm text-on-surface focus:border-promo focus:ring-0" />
+                          <input id="quick-sub-subsubs" type="text" placeholder="Sub-Sub (opsional, pisah koma)" class="flex-1 h-8 rounded-control bg-canvas border border-border-subtle px-sm text-label-sm text-on-surface focus:border-promo focus:ring-0" />
+                        </div>
+                        <div class="flex items-center justify-end gap-xs">
+                          <button type="button" onclick="cancelCatAction()" class="h-7 px-sm rounded-control bg-canvas border border-border-subtle text-label-xs text-on-surface-muted">Batal</button>
+                          <button type="button" onclick="saveQuickSub('${escJs(main)}')" class="h-7 px-sm rounded-control bg-promo text-on-primary text-label-xs font-semibold">Simpan Sub</button>
+                        </div>
+                      </div>
+                    ` : ''}
+
+                    <div class="flex flex-col gap-md">
+                      ${Object.keys(subs).map(sub => {
+                        const isEditingSub = catEditState && catEditState.type === 'sub' && catEditState.main === main && catEditState.sub === sub;
+                        const isAddingSubSub = catAddState && catAddState.type === 'subsub' && catAddState.main === main && catAddState.sub === sub;
+                        return `
+                        <div class="bg-canvas/60 border border-border-subtle rounded-control p-md flex flex-col gap-xs">
+                          <div class="flex items-center justify-between gap-sm">
+                            ${isEditingSub ? `
+                              <div class="flex items-center gap-xs flex-1">
+                                <input id="edit-sub-input" type="text" value="${escAttr(sub)}" class="flex-1 h-8 rounded-control bg-canvas border border-promo px-sm text-label-sm text-on-surface focus:ring-0" />
+                                <button type="button" onclick="saveRenameSub('${escJs(main)}', '${escJs(sub)}')" class="h-8 px-sm rounded-control bg-promo text-on-primary text-label-xs font-semibold">Simpan</button>
+                                <button type="button" onclick="cancelCatAction()" class="h-8 px-sm rounded-control bg-surface border border-border-subtle text-label-xs text-on-surface-muted">Batal</button>
+                              </div>
+                            ` : `
+                              <span class="text-label-sm font-medium text-promo">${escAttr(sub)}</span>
+                              <div class="flex items-center gap-sm shrink-0">
+                                <button type="button" onclick="startAddSubSub('${escJs(main)}', '${escJs(sub)}')" class="text-label-xs font-medium text-promo hover:underline">+ Sub-Sub</button>
+                                <button type="button" onclick="startEditSub('${escJs(main)}', '${escJs(sub)}')" class="text-label-xs text-on-surface-muted hover:text-on-surface">Edit</button>
+                                <button type="button" onclick="deleteSubCategory('${escJs(main)}', '${escJs(sub)}')" class="text-label-xs text-on-surface-muted hover:text-error">Hapus</button>
+                              </div>
+                            `}
+                          </div>
+
+                          ${isAddingSubSub ? `
+                            <div class="flex items-center gap-xs pt-xs">
+                              <input id="quick-subsub-input" type="text" placeholder="Tambah Sub-Sub (pisah koma)" class="flex-1 h-8 rounded-control bg-canvas border border-promo px-sm text-label-xs text-on-surface focus:ring-0" />
+                              <button type="button" onclick="saveQuickSubSub('${escJs(main)}', '${escJs(sub)}')" class="h-8 px-sm rounded-control bg-promo text-on-primary text-label-xs font-semibold">Tambah</button>
+                              <button type="button" onclick="cancelCatAction()" class="h-8 px-sm rounded-control bg-surface border border-border-subtle text-label-xs text-on-surface-muted">Batal</button>
+                            </div>
+                          ` : ''}
+
+                          <div class="flex flex-wrap gap-xs pt-xs">
+                            ${(subs[sub] || []).map((ss, ssIdx) => {
+                              const isEditingSS = catEditState && catEditState.type === 'subsub' && catEditState.main === main && catEditState.sub === sub && catEditState.idx === ssIdx;
+                              if (isEditingSS) {
+                                return `
+                                  <div class="inline-flex items-center gap-xs bg-surface border border-promo rounded-control p-1">
+                                    <input id="edit-subsub-input" type="text" value="${escAttr(ss)}" class="h-6 w-36 rounded bg-canvas border border-border-subtle px-xs text-label-xs text-on-surface focus:ring-0" />
+                                    <button type="button" onclick="saveRenameSubSub('${escJs(main)}', '${escJs(sub)}', ${ssIdx})" class="h-6 px-xs rounded bg-promo text-on-primary text-label-xs font-semibold">OK</button>
+                                    <button type="button" onclick="cancelCatAction()" class="h-6 px-xs rounded text-label-xs text-on-surface-muted hover:text-on-surface">Batal</button>
+                                  </div>
+                                `;
+                              }
+                              return `
+                              <span class="inline-flex items-center gap-xs px-2 py-1 rounded-badge bg-surface border border-border-subtle text-label-xs text-on-surface">
+                                <button type="button" onclick="startEditSubSub('${escJs(main)}', '${escJs(sub)}', ${ssIdx})" title="Klik untuk edit" class="hover:text-promo text-left">${escAttr(ss)}</button>
+                                <button type="button" onclick="startEditSubSub('${escJs(main)}', '${escJs(sub)}', ${ssIdx})" title="Edit" class="text-on-surface-muted hover:text-promo"><span class="material-symbols-outlined text-[12px]">edit</span></button>
+                                <button type="button" onclick="deleteSubSubCategory('${escJs(main)}', '${escJs(sub)}', ${ssIdx})" title="Hapus" class="text-on-surface-muted hover:text-error">×</button>
+                              </span>
+                            `;
+                            }).join('')}
+                          </div>
+                        </div>
+                      `;
+                      }).join('')}
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          ` : `
+            <!-- EDITOR JSON KATEGORI -->
+            <div class="bg-surface border border-border-subtle rounded-card p-xl flex flex-col gap-md">
+              <div class="flex flex-wrap items-center justify-between gap-sm">
+                <div>
+                  <h2 class="font-headline text-body-md font-semibold text-on-surface">Editor JSON Pohon Kategori (3 Level)</h2>
+                  <p class="text-label-xs text-on-surface-muted">Mendukung format JSON Tree <code class="font-mono">{ "Main": { "Sub": ["SubSub"] } }</code> atau Array <code class="font-mono">[{ "main", "sub", "subSub" }]</code>.</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-xs">
+                  <button type="button" onclick="resetCategoryJsonSample()" class="h-8 px-sm rounded-control bg-surface-elevated border border-border-subtle text-label-xs text-on-surface hover:bg-surface-hover">Muat Default</button>
+                  <label class="h-8 px-sm rounded-control bg-surface-elevated border border-border-subtle text-label-xs text-on-surface hover:bg-surface-hover inline-flex items-center cursor-pointer">
+                    <span>Upload .json</span>
+                    <input type="file" accept=".json,application/json" onchange="uploadCategoryJson(event)" class="hidden" />
+                  </label>
+                  <button type="button" onclick="downloadCategoryJson()" class="h-8 px-sm rounded-control bg-surface-elevated border border-border-subtle text-label-xs text-on-surface hover:bg-surface-hover">Download</button>
+                </div>
+              </div>
+              <textarea id="cat-json-ta" rows="16" spellcheck="false" class="w-full rounded-control bg-canvas border border-border-subtle p-md font-mono text-label-md text-on-surface focus:border-promo focus:ring-0">${JSON.stringify(tree, null, 2)}</textarea>
+              <div class="flex items-center justify-between gap-md">
+                <span class="text-label-xs text-on-surface-muted">Key: <code class="font-mono">${CATEGORY_STORAGE_KEY}</code></span>
+                <button type="button" onclick="publishCategoryJson()" class="h-9 px-lg rounded-control bg-promo text-on-primary text-label-sm font-semibold hover:opacity-90">Publish JSON Kategori</button>
+              </div>
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function syncCatFormSubDatalist() {
+      const main = document.getElementById('cat-in-main')?.value.trim();
+      const dl = document.getElementById('dl-sub-cats');
+      if (!dl) return;
+      const subs = main ? getSubCategories(main) : [];
+      dl.innerHTML = subs.map(s => `<option value="${escAttr(s)}">`).join('');
+    }
+
+    function cancelCatAction() {
+      catEditState = null;
+      catAddState = null;
+      renderMain();
+    }
+
+    function startEditMain(main) {
+      catAddState = null;
+      catEditState = { type: 'main', main };
+      renderMain();
+      setTimeout(() => document.getElementById('edit-main-input')?.focus(), 20);
+    }
+
+    function saveRenameMain(oldMain) {
+      const newMain = document.getElementById('edit-main-input')?.value.trim();
+      if (!newMain) return;
+      const tree = getCategoryTree();
+      if (newMain !== oldMain) {
+        if (tree[newMain]) {
+          // Merge sub-categories if target main already exists
+          Object.keys(tree[oldMain] || {}).forEach(sub => {
+            if (!tree[newMain][sub]) tree[newMain][sub] = [];
+            (tree[oldMain][sub] || []).forEach(ss => {
+              if (!tree[newMain][sub].includes(ss)) tree[newMain][sub].push(ss);
+            });
+          });
+        } else {
+          tree[newMain] = tree[oldMain] || {};
+        }
+        delete tree[oldMain];
+        saveCategoryTree(tree);
+      }
+      catEditState = null;
+      renderMain();
+      showToast(`Main kategori diubah menjadi "${newMain}"`);
+    }
+
+    function startEditSub(main, sub) {
+      catAddState = null;
+      catEditState = { type: 'sub', main, sub };
+      renderMain();
+      setTimeout(() => document.getElementById('edit-sub-input')?.focus(), 20);
+    }
+
+    function saveRenameSub(main, oldSub) {
+      const newSub = document.getElementById('edit-sub-input')?.value.trim();
+      if (!newSub) return;
+      const tree = getCategoryTree();
+      if (tree[main] && newSub !== oldSub) {
+        if (Array.isArray(tree[main][newSub])) {
+          (tree[main][oldSub] || []).forEach(ss => {
+            if (!tree[main][newSub].includes(ss)) tree[main][newSub].push(ss);
+          });
+        } else {
+          tree[main][newSub] = tree[main][oldSub] || [];
+        }
+        delete tree[main][oldSub];
+        saveCategoryTree(tree);
+      }
+      catEditState = null;
+      renderMain();
+      showToast(`Sub-kategori diubah menjadi "${newSub}"`);
+    }
+
+    function startEditSubSub(main, sub, idx) {
+      catAddState = null;
+      catEditState = { type: 'subsub', main, sub, idx };
+      renderMain();
+      setTimeout(() => document.getElementById('edit-subsub-input')?.focus(), 20);
+    }
+
+    function saveRenameSubSub(main, sub, idx) {
+      const newVal = document.getElementById('edit-subsub-input')?.value.trim();
+      if (!newVal) return;
+      const tree = getCategoryTree();
+      if (tree[main] && Array.isArray(tree[main][sub])) {
+        tree[main][sub][idx] = newVal;
+        saveCategoryTree(tree);
+      }
+      catEditState = null;
+      renderMain();
+      showToast(`Sub-Sub-Kategori diubah menjadi "${newVal}"`);
+    }
+
+    function startAddSub(main) {
+      catEditState = null;
+      catAddState = { type: 'sub', main };
+      renderMain();
+      setTimeout(() => document.getElementById('quick-sub-name')?.focus(), 20);
+    }
+
+    function saveQuickSub(main) {
+      const subName = document.getElementById('quick-sub-name')?.value.trim();
+      const subSubsRaw = document.getElementById('quick-sub-subsubs')?.value || '';
+      if (!subName) { showToast('Isi nama Sub-Kategori terlebih dahulu'); return; }
+      const subSubs = subSubsRaw.split(',').map(s => s.trim()).filter(Boolean);
+      const tree = getCategoryTree();
+      if (!tree[main]) tree[main] = {};
+      if (!Array.isArray(tree[main][subName])) tree[main][subName] = [];
+      subSubs.forEach(ss => { if (!tree[main][subName].includes(ss)) tree[main][subName].push(ss); });
+      saveCategoryTree(tree);
+      catAddState = null;
+      renderMain();
+      showToast(`Sub-Kategori "${subName}" ditambahkan ke ${main}`);
+    }
+
+    function startAddSubSub(main, sub) {
+      catEditState = null;
+      catAddState = { type: 'subsub', main, sub };
+      renderMain();
+      setTimeout(() => document.getElementById('quick-subsub-input')?.focus(), 20);
+    }
+
+    function saveQuickSubSub(main, sub) {
+      const raw = document.getElementById('quick-subsub-input')?.value || '';
+      const items = raw.split(',').map(s => s.trim()).filter(Boolean);
+      if (!items.length) { showToast('Isi minimal satu Sub-Sub-Kategori'); return; }
+      const tree = getCategoryTree();
+      if (!tree[main]) tree[main] = {};
+      if (!Array.isArray(tree[main][sub])) tree[main][sub] = [];
+      items.forEach(ss => { if (!tree[main][sub].includes(ss)) tree[main][sub].push(ss); });
+      saveCategoryTree(tree);
+      catAddState = null;
+      renderMain();
+      showToast(`${items.length} Sub-Sub-Kategori ditambahkan ke ${sub}`);
+    }
+
+    function addCategory3Level(e) {
+      e.preventDefault();
+      const main = document.getElementById('cat-in-main').value.trim();
+      const sub = document.getElementById('cat-in-sub').value.trim();
+      const subSubs = document.getElementById('cat-in-subsub').value.split(',').map(s => s.trim()).filter(Boolean);
+      if (!main || !sub || !subSubs.length) return;
+      const tree = getCategoryTree();
+      if (!tree[main]) tree[main] = {};
+      if (!Array.isArray(tree[main][sub])) tree[main][sub] = [];
+      subSubs.forEach(ss => { if (!tree[main][sub].includes(ss)) tree[main][sub].push(ss); });
+      saveCategoryTree(tree);
+      renderMain();
+      showToast(`Kategori "${main} → ${sub}" diperbarui`);
+    }
+
+    function deleteMainCategory(main) {
+      const tree = getCategoryTree();
+      delete tree[main];
+      saveCategoryTree(tree);
+      renderMain();
+      showToast(`Main kategori "${main}" dihapus`);
+    }
+
+    function deleteSubCategory(main, sub) {
+      const tree = getCategoryTree();
+      if (tree[main]) delete tree[main][sub];
+      saveCategoryTree(tree);
+      renderMain();
+      showToast(`Sub-kategori "${sub}" dihapus`);
+    }
+
+    function deleteSubSubCategory(main, sub, idx) {
+      const tree = getCategoryTree();
+      if (tree[main] && Array.isArray(tree[main][sub])) tree[main][sub].splice(idx, 1);
+      saveCategoryTree(tree);
+      renderMain();
+    }
+
+    function resetCategoryJsonSample() {
+      document.getElementById('cat-json-ta').value = JSON.stringify(DEFAULT_CATEGORY_TREE, null, 2);
+      showToast('Contoh JSON kategori dimuat');
+    }
+
+    function uploadCategoryJson(e) {
+      const f = e.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = () => { document.getElementById('cat-json-ta').value = r.result; showToast('File JSON kategori dimuat'); };
+      r.readAsText(f);
+    }
+
+    function downloadCategoryJson() {
+      const blob = new Blob([JSON.stringify(getCategoryTree(), null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'larisdata-kategori-3-level.json'; a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function publishCategoryJson() {
+      try {
+        const parsed = JSON.parse(document.getElementById('cat-json-ta').value);
+        let tree = {};
+        if (Array.isArray(parsed)) {
+          parsed.forEach(item => {
+            const m = item.main || item.category || 'Umum';
+            const s = item.sub || item.subCategory || 'Umum';
+            const ss = item.subSub || item.subSubCategory;
+            if (!tree[m]) tree[m] = {};
+            if (!tree[m][s]) tree[m][s] = [];
+            if (ss && !tree[m][s].includes(ss)) tree[m][s].push(ss);
+          });
+        } else if (parsed && typeof parsed === 'object') {
+          tree = parsed;
+        } else {
+          throw new Error('Format harus Object Tree atau Array');
+        }
+        saveCategoryTree(tree);
+        renderMain();
+        showToast('JSON Pohon Kategori 3-Level berhasil dipublish!');
+      } catch (err) {
+        showToast('JSON Kategori tidak valid: ' + err.message);
+      }
+    }
+
+    function buildModuleHTML(mod) {
+      const items = getModuleData(mod);
+      const q = searchQuery.trim().toLowerCase();
+      const filterOptions = ['ALL', ...new Set(items.map(i => i[mod.filterField]).filter(Boolean))];
+
+      const filtered = items.map((item, idx) => ({ item, idx })).filter(({ item }) => {
+        const matchFilter = filterValue === 'ALL' || item[mod.filterField] === filterValue;
+        const matchSearch = !q || JSON.stringify(item).toLowerCase().includes(q);
+        return matchFilter && matchSearch;
+      });
+
+      const fieldLabels = Object.fromEntries(mod.fields.map(f => [f.key, f.label]));
+
+      return `
+        <div class="flex flex-col gap-xl fade-in">
+          <!-- Module Header -->
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-md">
+            <div>
+              <div class="flex items-center gap-sm">
+                <h1 class="font-headline text-headline-lg text-on-canvas">${mod.title}</h1>
+                <span class="px-2.5 py-0.5 rounded-full bg-promo-container text-promo text-label-xs font-semibold tabular-nums">${items.length} Data</span>
+              </div>
+              <p class="text-body-sm text-on-surface-muted mt-xs">${mod.subtitle}</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-sm">
+              <a href="${mod.userUrl}" class="h-9 px-md rounded-control bg-surface border border-border-subtle text-label-sm text-on-surface hover:border-promo/50 inline-flex items-center">Tes Live User →</a>
+              <button type="button" onclick="openDrawer('${mod.id}', -1)" class="h-9 px-lg rounded-control bg-promo text-on-primary text-label-sm font-semibold hover:opacity-90">+ Tambah Data</button>
+            </div>
+          </div>
+
+          <!-- Segmented Control & Filter Bar -->
+          <div class="bg-surface border border-border-subtle rounded-card p-md flex flex-col sm:flex-row sm:items-center justify-between gap-md">
+            <div class="inline-flex p-1 rounded-control bg-canvas border border-border-subtle self-start">
+              <button type="button" onclick="setEditorMode('visual')" class="h-8 px-md rounded-badge text-label-sm font-medium transition-colors ${editorMode === 'visual' ? 'bg-surface-elevated text-on-surface' : 'text-on-surface-muted hover:text-on-surface'}">Tabel Visual</button>
+              <button type="button" onclick="setEditorMode('json')" class="h-8 px-md rounded-badge text-label-sm font-medium transition-colors ${editorMode === 'json' ? 'bg-surface-elevated text-on-surface' : 'text-on-surface-muted hover:text-on-surface'}">Editor JSON</button>
+            </div>
+
+            ${editorMode === 'visual' ? `
+              <div class="flex flex-wrap items-center gap-sm">
+                <div class="flex flex-wrap items-center gap-xs">
+                  ${filterOptions.map(opt => `
+                    <button type="button" onclick="setFilter('${opt}')" class="h-8 px-sm rounded-control text-label-xs font-medium border transition-colors ${filterValue === opt ? 'bg-promo-container border-promo/40 text-promo' : 'bg-canvas border-border-subtle text-on-surface-muted hover:text-on-surface'}">
+                      ${opt === 'ALL' ? 'Semua' : opt}
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+            ` : `
+              <div class="flex flex-wrap items-center gap-xs">
+                <button type="button" onclick="loadSampleJson('${mod.id}')" class="h-8 px-sm rounded-control bg-surface-elevated border border-border-subtle text-label-xs text-on-surface hover:bg-surface-hover">Muat Contoh</button>
+                <button type="button" onclick="formatJsonEditor()" class="h-8 px-sm rounded-control bg-surface-elevated border border-border-subtle text-label-xs text-on-surface hover:bg-surface-hover">Rapikan</button>
+                <label class="h-8 px-sm rounded-control bg-surface-elevated border border-border-subtle text-label-xs text-on-surface hover:bg-surface-hover inline-flex items-center cursor-pointer">
+                  <span>Upload .json</span>
+                  <input type="file" accept=".json,application/json" onchange="uploadModuleJson(event, '${mod.id}')" class="hidden" />
+                </label>
+                <button type="button" onclick="downloadModuleJson('${mod.id}')" class="h-8 px-sm rounded-control bg-surface-elevated border border-border-subtle text-label-xs text-on-surface hover:bg-surface-hover">Download</button>
+              </div>
+            `}
+          </div>
+
+          ${mod.id === 'konten' && editorMode === 'visual' ? `
+            <!-- KONTEN TRENDING QUICK INPUT (AUTO-DETEK / PER SUB-KATEGORI) -->
+            <form id="quick-konten-form" onsubmit="quickAddKonten(event)" class="bg-surface border border-border-subtle rounded-card p-xl flex flex-col gap-md">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-sm">
+                <div>
+                  <h2 class="font-headline text-headline-sm text-on-surface">Input Cepat Konten Trending</h2>
+                  <p class="text-label-md text-on-surface-muted">Tempel judul/hook video untuk <strong>Auto-Detek</strong> kategori otomatis, atau pilih langsung <strong>per Sub-Kategori</strong>.</p>
+                </div>
+                <div class="inline-flex p-1 rounded-control bg-canvas border border-border-subtle self-start">
+                  <button type="button" id="kt-mode-auto" onclick="setKontenInputMode('auto')" class="h-8 px-md rounded-badge text-label-xs font-semibold bg-promo-container text-promo transition-colors">Auto-Detek</button>
+                  <button type="button" id="kt-mode-manual" onclick="setKontenInputMode('manual')" class="h-8 px-md rounded-badge text-label-xs font-medium text-on-surface-muted hover:text-on-surface transition-colors">Per Sub-Kategori</button>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-12 gap-md">
+                <label class="flex flex-col gap-xs md:col-span-12">
+                  <span class="text-label-sm font-medium text-on-surface">Judul / Hook Video</span>
+                  <input id="kt-title" type="text" required oninput="onKontenTitleInput()" placeholder="Contoh: Review Serum Niacinamide untuk bekas jerawat" class="h-11 rounded-control bg-canvas border border-border-subtle px-md text-body-sm text-on-surface placeholder:text-on-surface-muted focus:border-promo focus:ring-0" />
+                </label>
+
+                <label class="flex flex-col gap-xs md:col-span-4">
+                  <span class="text-label-sm font-medium text-on-surface">Main Kategori</span>
+                  <select id="kt-cat" onchange="syncKontenSubcats()" class="h-11 rounded-control bg-canvas border border-border-subtle px-md text-body-sm text-on-surface focus:border-promo focus:ring-0">
+                    ${getMainCategories().map(c => `<option value="${c}">${c}</option>`).join('')}
+                  </select>
+                </label>
+
+                <label class="flex flex-col gap-xs md:col-span-4">
+                  <span class="text-label-sm font-medium text-on-surface">Sub-Kategori</span>
+                  <select id="kt-subcat" onchange="syncKontenSubSubcats()" class="h-11 rounded-control bg-canvas border border-border-subtle px-md text-body-sm text-on-surface focus:border-promo focus:ring-0">
+                    ${(getSubCategories(getMainCategories()[0])).map(s => `<option value="${s}">${s}</option>`).join('')}
+                  </select>
+                </label>
+
+                <label class="flex flex-col gap-xs md:col-span-4">
+                  <span class="text-label-sm font-medium text-on-surface">Sub-Sub-Kategori</span>
+                  <select id="kt-subsubcat" class="h-11 rounded-control bg-canvas border border-border-subtle px-md text-body-sm text-on-surface focus:border-promo focus:ring-0">
+                    ${(getSubSubCategories(getMainCategories()[0], getSubCategories(getMainCategories()[0])[0])).map(ss => `<option value="${ss}">${ss}</option>`).join('')}
+                  </select>
+                </label>
+
+                <label class="flex flex-col gap-xs md:col-span-3">
+                  <span class="text-label-sm font-medium text-on-surface">Total Views</span>
+                  <input id="kt-views" type="number" placeholder="250000" value="250000" class="h-10 rounded-control bg-canvas border border-border-subtle px-md text-body-sm text-on-surface focus:border-promo focus:ring-0 tabular-nums" />
+                </label>
+
+                <label class="flex flex-col gap-xs md:col-span-3">
+                  <span class="text-label-sm font-medium text-on-surface">Estimasi GMV (Rp)</span>
+                  <input id="kt-gmv" type="number" placeholder="75000000" value="75000000" class="h-10 rounded-control bg-canvas border border-border-subtle px-md text-body-sm text-on-surface focus:border-promo focus:ring-0 tabular-nums" />
+                </label>
+
+                <label class="flex flex-col gap-xs md:col-span-3">
+                  <span class="text-label-sm font-medium text-on-surface">Status</span>
+                  <select id="kt-status" class="h-10 rounded-control bg-canvas border border-border-subtle px-md text-body-sm text-on-surface focus:border-promo focus:ring-0">
+                    <option value="Live">Live</option>
+                    <option value="Draft">Draft</option>
+                  </select>
+                </label>
+
+                <div class="md:col-span-3 flex items-end">
+                  <button type="submit" class="w-full h-10 px-md rounded-control bg-promo text-on-primary text-label-sm font-semibold hover:opacity-90">+ Simpan Konten</button>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between gap-sm pt-xs border-t border-border-subtle text-label-xs">
+                <span id="kt-detect-badge" class="text-promo font-medium">Mode Auto-Detek aktif — ketik judul untuk deteksi sub-kategori otomatis</span>
+                <span class="text-on-surface-muted">Tersimpan langsung ke workspace user</span>
+              </div>
+            </form>
+          ` : ''}
+
+          ${mod.id === 'clients' && editorMode === 'visual' ? `
+            <!-- OVERHAULED CLIENT FORM & LIVE SHA-256 STUDIO -->
+            <form id="quick-client-form" onsubmit="quickAddClient(event)" class="grid grid-cols-1 lg:grid-cols-12 gap-lg bg-surface border border-border-subtle rounded-card p-xl">
+              <!-- Kiri: Input Data Client (Super Simpel) -->
+              <div class="lg:col-span-7 flex flex-col gap-md">
+                <div class="flex items-center justify-between gap-sm">
+                  <div>
+                    <h2 class="font-headline text-headline-sm text-on-surface">Buat Akses Client Baru</h2>
+                    <p class="text-label-md text-on-surface-muted">Isi Nama Client di bawah (Gmail &amp; WA opsional) — Secret Key SHA-256 &amp; masa aktif otomatis terbuat.</p>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+                  <label class="flex flex-col gap-xs sm:col-span-2">
+                    <span class="text-label-sm font-medium text-on-surface">1. Nama Client / Toko</span>
+                    <input id="qc-nama" type="text" required oninput="refreshLiveSha256()" placeholder="Contoh: Andi Pratama — GlowLab" class="h-11 rounded-control bg-canvas border border-border-subtle px-md text-body-sm text-on-surface placeholder:text-on-surface-muted focus:border-promo focus:ring-0" />
+                  </label>
+
+                  <label class="flex flex-col gap-xs">
+                    <span class="text-label-sm font-medium text-on-surface">2. Email Gmail <span class="text-on-surface-muted font-normal">(Opsional)</span></span>
+                    <div class="flex items-center gap-xs">
+                      <input id="qc-email" type="email" oninput="refreshLiveSha256()" placeholder="nama@gmail.com" class="flex-1 min-w-0 h-11 rounded-control bg-canvas border border-border-subtle px-md text-body-sm text-on-surface placeholder:text-on-surface-muted focus:border-promo focus:ring-0" />
+                      <button type="button" onclick="appendGmail()" class="h-11 px-sm rounded-control bg-surface-elevated border border-border-subtle text-label-xs text-on-surface-muted hover:text-on-surface shrink-0">@gmail</button>
+                    </div>
+                  </label>
+
+                  <label class="flex flex-col gap-xs">
+                    <span class="text-label-sm font-medium text-on-surface">3. No. WhatsApp <span class="text-on-surface-muted font-normal">(Opsional)</span></span>
+                    <input id="qc-wa" type="text" oninput="refreshLiveSha256()" placeholder="081234567890" class="h-11 rounded-control bg-canvas border border-border-subtle px-md text-body-sm text-on-surface placeholder:text-on-surface-muted focus:border-promo focus:ring-0 tabular-nums" />
+                  </label>
+                </div>
+
+                <div class="flex flex-col gap-xs">
+                  <span class="text-label-sm font-medium text-on-surface">4. Pilih Paket &amp; Masa Aktif (1 Klik)</span>
+                  <input id="qc-plan" type="hidden" value="Pro" />
+                  <input id="qc-days" type="hidden" value="30" />
+                  <div class="grid grid-cols-2 sm:grid-cols-4 gap-xs">
+                    <button type="button" data-plan-btn onclick="selectQuickPlan(this, 'Trial 7 Hari', 7)" class="h-10 px-sm rounded-control border border-border-subtle bg-canvas text-label-xs font-medium text-on-surface-muted hover:text-on-surface transition-colors">Trial · 7 Hari</button>
+                    <button type="button" data-plan-btn onclick="selectQuickPlan(this, 'Pro', 30)" class="h-10 px-sm rounded-control border border-promo/50 bg-promo-container text-label-xs font-semibold text-promo transition-colors">Pro · 30 Hari</button>
+                    <button type="button" data-plan-btn onclick="selectQuickPlan(this, 'VIP', 90)" class="h-10 px-sm rounded-control border border-border-subtle bg-canvas text-label-xs font-medium text-on-surface-muted hover:text-on-surface transition-colors">VIP · 90 Hari</button>
+                    <button type="button" data-plan-btn onclick="selectQuickPlan(this, 'VIP', 365)" class="h-10 px-sm rounded-control border border-border-subtle bg-canvas text-label-xs font-medium text-on-surface-muted hover:text-on-surface transition-colors">VIP · 1 Tahun</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Kanan: Live Kartu Akses & SHA-256 Preview -->
+              <div class="lg:col-span-5 bg-canvas border border-border-subtle rounded-card p-lg flex flex-col justify-between gap-md">
+                <div class="flex flex-col gap-sm">
+                  <div class="flex items-center justify-between">
+                    <span class="text-label-xs uppercase tracking-wider text-on-surface-muted font-medium">Preview Kartu Akses</span>
+                    <span id="qc-preview-plan" class="px-2 py-0.5 rounded-full bg-promo-container text-promo text-label-xs font-semibold">Pro · 30 Hari</span>
+                  </div>
+
+                  <div class="p-md rounded-control bg-surface border border-border-subtle flex flex-col gap-xs">
+                    <div class="flex items-center justify-between gap-sm">
+                      <span class="text-label-xs text-on-surface-muted">Secret Key (SHA-256)</span>
+                      <button type="button" onclick="refreshLiveSha256(true)" class="text-label-xs text-promo hover:underline">Acak Ulang</button>
+                    </div>
+                    <code id="qc-preview-sha" class="font-mono text-label-xs text-success break-all leading-relaxed">Ketik nama / email untuk generate SHA-256 otomatis...</code>
+                  </div>
+
+                  <div class="grid grid-cols-2 gap-xs text-label-xs">
+                    <div class="p-sm rounded-control bg-surface border border-border-subtle">
+                      <span class="text-on-surface-muted block">Berlaku Sampai</span>
+                      <span id="qc-preview-exp" class="font-medium text-on-surface tabular-nums">-</span>
+                    </div>
+                    <div class="p-sm rounded-control bg-surface border border-border-subtle">
+                      <span class="text-on-surface-muted block">Status Awal</span>
+                      <span class="font-medium text-success">Langsung Aktif</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-sm pt-xs">
+                  <button type="submit" class="flex-1 h-10 px-md rounded-control bg-promo text-on-primary text-label-sm font-semibold hover:opacity-90">Simpan &amp; Salin Key</button>
+                  <button type="button" onclick="saveAndSendWa()" class="h-10 px-md rounded-control bg-surface-elevated border border-border-subtle text-label-sm font-medium text-success hover:bg-surface-hover whitespace-nowrap">Simpan &amp; Kirim WA ↗</button>
+                </div>
+              </div>
+            </form>
+          ` : ''}
+
+          ${editorMode === 'visual' ? `
+            <!-- VISUAL TABLE MODE -->
+            <div class="bg-surface border border-border-subtle rounded-card overflow-hidden">
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="border-b border-border-subtle bg-canvas/50 text-label-xs uppercase tracking-wider text-on-surface-muted">
+                      ${mod.columns.map(col => `<th class="py-md px-lg font-medium">${fieldLabels[col] || col}</th>`).join('')}
+                      <th class="py-md px-lg font-medium text-right">Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-border-subtle text-body-sm">
+                    ${filtered.length === 0 ? `
+                      <tr><td colspan="${mod.columns.length + 1}" class="py-2xl text-center text-on-surface-muted">Belum ada data yang cocok. Klik <strong>+ Tambah Data</strong> untuk mulai.</td></tr>
+                    ` : filtered.map(({ item, idx }) => `
+                      <tr class="hover:bg-surface-elevated/50 transition-colors">
+                        ${mod.columns.map((col, cIdx) => {
+                          const val = item[col];
+                          if (mod.id === 'clients' && col === 'status') {
+                            return `<td class="py-md px-lg whitespace-nowrap"><button type="button" onclick="toggleClientStatus(${idx})" title="Klik untuk aktif/nonaktifkan" class="hover:opacity-80">${statusBadge(val)}</button></td>`;
+                          }
+                          if (mod.id === 'clients' && col === 'key') {
+                            const shortKey = String(val || '').length > 16 ? String(val).slice(0, 8) + '…' + String(val).slice(-6) : val;
+                            return `<td class="py-md px-lg whitespace-nowrap"><div class="inline-flex items-center gap-xs"><code class="font-mono text-label-xs text-on-surface bg-canvas px-2 py-1 rounded-badge border border-border-subtle">${shortKey}</code><button type="button" onclick="copyText('${String(val || '').replace(/'/g, '')}', 'Secret Key SHA-256 disalin')" class="h-6 px-2 rounded-badge bg-surface-elevated text-label-xs text-promo hover:bg-surface-hover">Salin</button></div></td>`;
+                          }
+                          if (mod.id === 'clients' && col === 'whatsapp') {
+                            if (!val || val === '-') return `<td class="py-md px-lg text-on-surface-muted whitespace-nowrap">-</td>`;
+                            const waNum = String(val).replace(/[^0-9]/g, '').replace(/^0/, '62');
+                            const waText = encodeURIComponent(`Halo ${item.label || ''}, ini Secret Key LarisData Anda (${item.plan || 'Pro'}):\n${item.key || ''}`);
+                            return `<td class="py-md px-lg whitespace-nowrap"><a href="https://wa.me/${waNum}?text=${waText}" target="_blank" rel="noopener" class="inline-flex items-center gap-xs text-label-sm text-success hover:underline tabular-nums">${val} ↗</a></td>`;
+                          }
+                          if (col === 'status' || col === 'competition' || col === 'priority' || col === 'komisiRange' || col === 'plan') {
+                            return `<td class="py-md px-lg whitespace-nowrap">${statusBadge(val)}</td>`;
+                          }
+                          return `<td class="py-md px-lg ${cIdx === 0 ? 'font-medium text-on-surface max-w-[240px] truncate' : 'text-on-surface-muted tabular-nums whitespace-nowrap'}">${formatValue(val, col)}</td>`;
+                        }).join('')}
+                        <td class="py-md px-lg text-right whitespace-nowrap">
+                          <div class="inline-flex items-center gap-xs">
+                            <button type="button" onclick="openDrawer('${mod.id}', ${idx})" class="h-7 px-sm rounded-badge bg-surface-elevated border border-border-subtle text-label-xs text-on-surface hover:border-promo/50">Edit</button>
+                            <button type="button" onclick="duplicateItem('${mod.id}', ${idx})" class="h-7 px-sm rounded-badge bg-surface-elevated border border-border-subtle text-label-xs text-on-surface-muted hover:text-on-surface">Duplikat</button>
+                            <button type="button" onclick="deleteItem('${mod.id}', ${idx})" class="h-7 px-sm rounded-badge bg-surface-elevated border border-border-subtle text-label-xs text-error hover:bg-error/10">Hapus</button>
+                          </div>
+                        </td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          ` : `
+            <!-- JSON STUDIO MODE -->
+            <div class="bg-surface border border-border-subtle rounded-card p-lg flex flex-col gap-md">
+              <div class="flex items-center justify-between">
+                <span id="json-status-badge" class="text-label-xs font-medium text-success">JSON Valid · ${items.length} item</span>
+                <span class="text-label-xs text-on-surface-muted">Key: <code class="font-mono">${mod.storageKey}</code></span>
+              </div>
+              <textarea id="json-textarea" rows="16" oninput="validateJsonLive()" spellcheck="false" class="w-full rounded-control bg-canvas border border-border-subtle p-md font-mono text-label-md text-on-surface focus:border-promo focus:ring-0">${JSON.stringify(items, null, 2)}</textarea>
+              <div class="flex items-center justify-between gap-md">
+                <p class="text-label-xs text-on-surface-muted">Perubahan JSON otomatis sinkron dengan Tabel Visual &amp; halaman User.</p>
+                <button type="button" onclick="publishJson('${mod.id}')" class="h-9 px-lg rounded-control bg-promo text-on-primary text-label-sm font-semibold hover:opacity-90">Publish Data JSON</button>
+              </div>
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // INTERACTIONS (VISUAL DRAWER, CRUD, JSON SYNC, BACKUP)
+    // =========================================================================
+    function setEditorMode(mode) {
+      editorMode = mode;
+      renderMain();
+    }
+
+    function setFilter(val) {
+      filterValue = val;
+      renderMain();
+    }
+
+    async function sha256Hex(text) {
+      const data = new TextEncoder().encode(text);
+      const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+      return Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    function copyText(text, msg) {
+      if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {});
+      showToast(msg || 'Berhasil disalin');
+    }
+
+    let kontenInputMode = 'auto';
+
+    function setKontenInputMode(mode) {
+      kontenInputMode = mode;
+      const autoBtn = document.getElementById('kt-mode-auto');
+      const manBtn = document.getElementById('kt-mode-manual');
+      const badge = document.getElementById('kt-detect-badge');
+      if (autoBtn && manBtn) {
+        autoBtn.className = mode === 'auto'
+          ? 'h-8 px-md rounded-badge text-label-xs font-semibold bg-promo-container text-promo transition-colors'
+          : 'h-8 px-md rounded-badge text-label-xs font-medium text-on-surface-muted hover:text-on-surface transition-colors';
+        manBtn.className = mode === 'manual'
+          ? 'h-8 px-md rounded-badge text-label-xs font-semibold bg-promo-container text-promo transition-colors'
+          : 'h-8 px-md rounded-badge text-label-xs font-medium text-on-surface-muted hover:text-on-surface transition-colors';
+      }
+      if (badge) {
+        badge.textContent = mode === 'auto'
+          ? 'Mode Auto-Detek aktif — ketik judul untuk deteksi sub-kategori otomatis'
+          : 'Mode Per Sub-Kategori aktif — pilih kategori & sub-kategori secara manual';
+      }
+      if (mode === 'auto') onKontenTitleInput();
+    }
+
+    function syncKontenSubcats(selectedSub, selectedSubSub) {
+      const catEl = document.getElementById('kt-cat');
+      const subEl = document.getElementById('kt-subcat');
+      if (!catEl || !subEl) return;
+      const subs = getSubCategories(catEl.value);
+      const list = subs.length ? subs : ['Umum'];
+      subEl.innerHTML = list.map(s => `<option value="${s}" ${selectedSub === s ? 'selected' : ''}>${s}</option>`).join('');
+      syncKontenSubSubcats(selectedSubSub);
+    }
+
+    function syncKontenSubSubcats(selectedSubSub) {
+      const catEl = document.getElementById('kt-cat');
+      const subEl = document.getElementById('kt-subcat');
+      const subSubEl = document.getElementById('kt-subsubcat');
+      if (!catEl || !subEl || !subSubEl) return;
+      const subSubs = getSubSubCategories(catEl.value, subEl.value);
+      const list = subSubs.length ? subSubs : ['Umum'];
+      subSubEl.innerHTML = list.map(ss => `<option value="${ss}" ${selectedSubSub === ss ? 'selected' : ''}>${ss}</option>`).join('');
+    }
+
+    function detectKontenSubcat(title) {
+      const t = (title || '').toLowerCase();
+      const rules = [
+        { k: ['serum', 'niacinamide', 'jerawat', 'retinol', 'toner', 'skincare', 'moisturizer'], cat: 'Kecantikan', sub: 'Skincare', subSub: 'Serum & Essence' },
+        { k: ['lip', 'liptint', 'lipstick', 'cushion', 'bedak', 'makeup', 'blush'], cat: 'Kecantikan', sub: 'Makeup', subSub: 'Lip Tint & Matte' },
+        { k: ['sunscreen', 'spf', 'uv'], cat: 'Kecantikan', sub: 'Skincare', subSub: 'Sunscreen' },
+        { k: ['parfum', 'body', 'lotion', 'sabun'], cat: 'Kecantikan', sub: 'Bodycare & Parfum', subSub: 'Body Lotion & Scrub' },
+        { k: ['panci', 'wajan', 'granite', 'masak', 'goreng', 'dapur', 'blender'], cat: 'Rumah Tangga', sub: 'Peralatan Dapur', subSub: 'Panci & Wajan Granite' },
+        { k: ['rak', 'organizer', 'kotak', 'storage', 'lemari'], cat: 'Rumah Tangga', sub: 'Penyimpanan', subSub: 'Rak & Organizer' },
+        { k: ['pel', 'vacuum', 'sapu', 'bersih'], cat: 'Rumah Tangga', sub: 'Kebersihan', subSub: 'Alat Pel & Vacuum' },
+        { k: ['tws', 'earbuds', 'headset', 'speaker', 'audio'], cat: 'Elektronik', sub: 'Audio & TWS', subSub: 'TWS Earbuds' },
+        { k: ['kabel', 'charger', 'powerbank', 'casing', 'hp'], cat: 'Elektronik', sub: 'Aksesoris HP', subSub: 'Kabel & Charger' },
+        { k: ['tripod', 'ringlight', 'lampu', 'mic', 'lighting'], cat: 'Elektronik', sub: 'Konten & Studio', subSub: 'Tripod & Lighting' },
+        { k: ['hijab', 'kerudung', 'gamis', 'mukena', 'pashmina'], cat: 'Fashion', sub: 'Busana Muslim', subSub: 'Hijab & Pashmina' },
+        { k: ['tas', 'slingbag', 'ransel', 'dompet'], cat: 'Fashion', sub: 'Tas & Aksesoris', subSub: 'Slingbag & Tote' },
+        { k: ['sepatu', 'sandal', 'sneakers'], cat: 'Fashion', sub: 'Alas Kaki', subSub: 'Sneakers & Sandal' },
+        { k: ['matcha', 'kopi', 'teh', 'minuman'], cat: 'Makanan & Minuman', sub: 'Minuman', subSub: 'Matcha & Kopi' },
+        { k: ['sambal', 'keripik', 'snack', 'basreng', 'pedas'], cat: 'Makanan & Minuman', sub: 'Snack & Bumbu', subSub: 'Sambal & Keripik' },
+        { k: ['madu', 'herbal', 'jamu'], cat: 'Makanan & Minuman', sub: 'Herbal', subSub: 'Madu & Jamu' }
+      ];
+      for (const r of rules) {
+        if (r.k.some(word => t.includes(word))) return { cat: r.cat, sub: r.sub, subSub: r.subSub };
+      }
+      return null;
+    }
+
+    function onKontenTitleInput() {
+      if (kontenInputMode !== 'auto') return;
+      const title = document.getElementById('kt-title')?.value || '';
+      const match = detectKontenSubcat(title);
+      const badge = document.getElementById('kt-detect-badge');
+      if (match) {
+        const catEl = document.getElementById('kt-cat');
+        if (catEl && Array.from(catEl.options).some(o => o.value === match.cat)) {
+          catEl.value = match.cat;
+          syncKontenSubcats(match.sub, match.subSub);
+          if (badge) badge.textContent = `Auto-Detek: ${match.cat} → ${match.sub} → ${match.subSub}`;
+        }
+      } else if (badge) {
+        badge.textContent = 'Mode Auto-Detek aktif — ketik kata kunci produk (misal: serum, panci, tws, hijab)';
+      }
+    }
+
+    function quickAddKonten(e) {
+      e.preventDefault();
+      const title = document.getElementById('kt-title').value.trim();
+      const category = document.getElementById('kt-cat').value;
+      const subCategory = document.getElementById('kt-subcat').value;
+      const subSubCategory = document.getElementById('kt-subsubcat')?.value || 'Umum';
+      const views = Number(document.getElementById('kt-views').value || 0);
+      const gmv = Number(document.getElementById('kt-gmv').value || 0);
+      const status = document.getElementById('kt-status').value;
+      const mod = MODULES_SCHEMA.find(m => m.id === 'konten');
+      const list = getModuleData(mod);
+      list.unshift({
+        id: 'vid-' + Math.floor(100 + Math.random() * 900),
+        title,
+        category,
+        subCategory,
+        subSubCategory,
+        views,
+        gmv,
+        publishedAt: new Date().toISOString().slice(0, 10),
+        status
+      });
+      saveModuleData(mod, list);
+      renderMain();
+      showToast(`Konten ditambahkan ke ${category} → ${subCategory} → ${subSubCategory}`);
+    }
+
+    async function generateDrawerSha256(fieldKey) {
+      const form = document.getElementById('drawer-form');
+      const nama = form.querySelector('[name="label"]')?.value || 'client';
+      const email = form.querySelector('[name="email"]')?.value || 'gmail';
+      const wa = form.querySelector('[name="whatsapp"]')?.value || 'wa';
+      const seed = `${nama}|${email}|${wa}|${Date.now()}|${Math.random().toString(36).slice(2)}`;
+      const hash = await sha256Hex(seed);
+      const input = form.querySelector(`[name="${fieldKey}"]`);
+      if (input) input.value = hash;
+      showToast('Secret Key SHA-256 baru dibuat');
+    }
+
+    let livePreviewSha = '';
+    let liveSalt = Math.random().toString(36).slice(2);
+
+    function calcExpiryDate(days) {
+      const d = new Date();
+      d.setDate(d.getDate() + Number(days || 30));
+      return d.toISOString().slice(0, 10);
+    }
+
+    function appendGmail() {
+      const el = document.getElementById('qc-email');
+      if (!el) return;
+      const val = el.value.trim();
+      if (val && !val.includes('@')) {
+        el.value = val + '@gmail.com';
+        refreshLiveSha256();
+      }
+      el.focus();
+    }
+
+    function selectQuickPlan(btn, plan, days) {
+      document.getElementById('qc-plan').value = plan;
+      document.getElementById('qc-days').value = days;
+      document.querySelectorAll('[data-plan-btn]').forEach(b => {
+        b.className = 'h-10 px-sm rounded-control border border-border-subtle bg-canvas text-label-xs font-medium text-on-surface-muted hover:text-on-surface transition-colors';
+      });
+      btn.className = 'h-10 px-sm rounded-control border border-promo/50 bg-promo-container text-label-xs font-semibold text-promo transition-colors';
+      const badge = document.getElementById('qc-preview-plan');
+      if (badge) badge.textContent = `${plan} · ${days} Hari`;
+      const expEl = document.getElementById('qc-preview-exp');
+      if (expEl) expEl.textContent = calcExpiryDate(days);
+      refreshLiveSha256();
+    }
+
+    async function refreshLiveSha256(forceResalt) {
+      if (forceResalt) liveSalt = Math.random().toString(36).slice(2) + Date.now();
+      const nama = document.getElementById('qc-nama')?.value.trim() || 'larisdata';
+      const email = document.getElementById('qc-email')?.value.trim() || 'client@gmail.com';
+      const wa = document.getElementById('qc-wa')?.value.trim() || '0812';
+      const plan = document.getElementById('qc-plan')?.value || 'Pro';
+      const days = document.getElementById('qc-days')?.value || 30;
+      const expEl = document.getElementById('qc-preview-exp');
+      if (expEl) expEl.textContent = calcExpiryDate(days);
+      livePreviewSha = await sha256Hex(`${nama}|${email}|${wa}|${plan}|${liveSalt}`);
+      const shaEl = document.getElementById('qc-preview-sha');
+      if (shaEl) shaEl.textContent = livePreviewSha;
+    }
+
+    async function saveClientFromForm() {
+      const nama = document.getElementById('qc-nama').value.trim();
+      const email = document.getElementById('qc-email').value.trim() || '-';
+      const wa = document.getElementById('qc-wa').value.trim() || '-';
+      if (!nama) {
+        showToast('Isi Nama Client terlebih dahulu');
+        return null;
+      }
+      const plan = document.getElementById('qc-plan').value;
+      const days = document.getElementById('qc-days').value;
+      if (!livePreviewSha) await refreshLiveSha256();
+      const key = livePreviewSha;
+      const mod = MODULES_SCHEMA.find(m => m.id === 'clients');
+      const list = getModuleData(mod);
+      const entry = {
+        id: 'cli-' + Math.floor(100 + Math.random() * 900),
+        label: nama,
+        email: email,
+        whatsapp: wa,
+        plan: plan,
+        key: key,
+        expiresAt: calcExpiryDate(days),
+        lastPage: 'Login Secret Key',
+        lastActive: 'Baru dibuat',
+        status: 'Aktif'
+      };
+      list.unshift(entry);
+      saveModuleData(mod, list);
+      liveSalt = Math.random().toString(36).slice(2) + Date.now();
+      livePreviewSha = '';
+      renderMain();
+      if (activeView === 'clients') refreshLiveSha256();
+      return entry;
+    }
+
+    async function quickAddClient(e) {
+      e.preventDefault();
+      const entry = await saveClientFromForm();
+      if (entry) copyText(entry.key, `Client "${entry.label}" disimpan & SHA-256 Key disalin!`);
+    }
+
+    async function saveAndSendWa() {
+      const entry = await saveClientFromForm();
+      if (!entry) return;
+      const waDigits = entry.whatsapp.replace(/[^0-9]/g, '');
+      if (!waDigits) {
+        copyText(entry.key, `Client "${entry.label}" disimpan (No. WA kosong, Key disalin)`);
+        return;
+      }
+      const waNum = waDigits.replace(/^0/, '62');
+      const msg = encodeURIComponent(`Halo ${entry.label}, akun LarisData (${entry.plan}) Anda sudah aktif!\n\nSecret Key Login:\n${entry.key}\n\nBerlaku sampai: ${entry.expiresAt}`);
+      window.open(`https://wa.me/${waNum}?text=${msg}`, '_blank', 'noopener');
+      showToast(`Client "${entry.label}" disimpan & membuka WhatsApp`);
+    }
+
+    function toggleClientStatus(index) {
+      const mod = MODULES_SCHEMA.find(m => m.id === 'clients');
+      const list = getModuleData(mod);
+      if (!list[index]) return;
+      list[index].status = list[index].status === 'Nonaktif' ? 'Aktif' : 'Nonaktif';
+      saveModuleData(mod, list);
+      renderMain();
+      showToast(`Akses ${list[index].label} diubah ke ${list[index].status}`);
+    }
+
+    function openDrawer(moduleId, index) {
+      const mod = MODULES_SCHEMA.find(m => m.id === moduleId);
+      if (!mod) return;
+      drawerContext = { moduleId, index };
+      const data = getModuleData(mod);
+      const existing = index >= 0 ? data[index] : {};
+
+      document.getElementById('drawer-title').textContent = index >= 0 ? `Edit ${mod.title}` : `Tambah ${mod.title}`;
+      const form = document.getElementById('drawer-form');
+      form.innerHTML = mod.fields.map(f => {
+        const val = existing[f.key] !== undefined ? existing[f.key] : (f.type === 'select' ? f.options[0] : '');
+        if (f.type === 'select') {
+          return `
+            <label class="flex flex-col gap-xs">
+              <span class="text-label-sm font-medium text-on-surface">${f.label}</span>
+              <select name="${f.key}" class="h-10 rounded-control bg-canvas border border-border-subtle px-md text-body-sm text-on-surface focus:border-promo focus:ring-0">
+                ${f.options.map(opt => `<option value="${opt}" ${String(val) === opt ? 'selected' : ''}>${opt}</option>`).join('')}
+              </select>
+            </label>
+          `;
+        }
+        if (f.type === 'sha256') {
+          return `
+            <div class="flex flex-col gap-xs">
+              <span class="text-label-sm font-medium text-on-surface">${f.label}</span>
+              <div class="flex items-center gap-xs">
+                <input name="${f.key}" type="text" value="${String(val).replace(/"/g, '&quot;')}" placeholder="${f.placeholder || ''}" ${f.required ? 'required' : ''}
+                  class="flex-1 h-10 rounded-control bg-canvas border border-border-subtle px-md font-mono text-label-sm text-on-surface placeholder:text-on-surface-muted focus:border-promo focus:ring-0" />
+                <button type="button" onclick="generateDrawerSha256('${f.key}')" class="h-10 px-md rounded-control bg-promo-container text-promo text-label-xs font-semibold hover:opacity-90 shrink-0">Generate SHA-256</button>
+              </div>
+            </div>
+          `;
+        }
+        return `
+          <label class="flex flex-col gap-xs">
+            <span class="text-label-sm font-medium text-on-surface">${f.label}</span>
+            <input name="${f.key}" type="${f.type === 'number' ? 'number' : (f.type === 'email' ? 'email' : 'text')}" value="${String(val).replace(/"/g, '&quot;')}" placeholder="${f.placeholder || ''}" ${f.required ? 'required' : ''}
+              class="h-10 rounded-control bg-canvas border border-border-subtle px-md text-body-sm text-on-surface placeholder:text-on-surface-muted focus:border-promo focus:ring-0" />
+          </label>
+        `;
+      }).join('');
+
+      document.getElementById('drawer-backdrop').hidden = false;
+    }
+
+    function closeDrawer() {
+      document.getElementById('drawer-backdrop').hidden = true;
+    }
+
+    document.getElementById('drawer-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const mod = MODULES_SCHEMA.find(m => m.id === drawerContext.moduleId);
+      if (!mod) return;
+      const formData = new FormData(e.target);
+      const item = {};
+      mod.fields.forEach(f => {
+        const raw = formData.get(f.key);
+        item[f.key] = f.type === 'number' ? Number(raw || 0) : String(raw || '').trim();
+      });
+      const list = getModuleData(mod);
+      if (drawerContext.index >= 0) list[drawerContext.index] = item;
+      else list.unshift(item);
+
+      saveModuleData(mod, list);
+      closeDrawer();
+      renderMain();
+      showToast(`Data ${mod.title} tersimpan`);
+    });
+
+    function duplicateItem(moduleId, index) {
+      const mod = MODULES_SCHEMA.find(m => m.id === moduleId);
+      const list = getModuleData(mod);
+      const copy = JSON.parse(JSON.stringify(list[index]));
+      if (copy.id) copy.id = copy.id + '-copy';
+      list.splice(index + 1, 0, copy);
+      saveModuleData(mod, list);
+      renderMain();
+      showToast('Item berhasil diduplikat');
+    }
+
+    function deleteItem(moduleId, index) {
+      const mod = MODULES_SCHEMA.find(m => m.id === moduleId);
+      const list = getModuleData(mod);
+      list.splice(index, 1);
+      saveModuleData(mod, list);
+      renderMain();
+      showToast('Item dihapus');
+    }
+
+    function toggleRequestStatus(index) {
+      const mod = MODULES_SCHEMA.find(m => m.id === 'request');
+      const list = getModuleData(mod);
+      if (!list[index]) return;
+      list[index].status = list[index].status === 'Selesai' ? 'Pending' : 'Selesai';
+      saveModuleData(mod, list);
+      renderMain();
+      showToast(`Status request diubah ke ${list[index].status}`);
+    }
+
+    // JSON Studio helpers
+    function validateJsonLive() {
+      const ta = document.getElementById('json-textarea');
+      const badge = document.getElementById('json-status-badge');
+      if (!ta || !badge) return null;
+      try {
+        const parsed = JSON.parse(ta.value);
+        if (!Array.isArray(parsed)) throw new Error('Harus berupa JSON Array [...]');
+        badge.className = 'text-label-xs font-medium text-success';
+        badge.textContent = `JSON Valid · ${parsed.length} item`;
+        return parsed;
+      } catch (err) {
+        badge.className = 'text-label-xs font-medium text-error';
+        badge.textContent = `Format Error: ${err.message}`;
+        return null;
+      }
+    }
+
+    function formatJsonEditor() {
+      const parsed = validateJsonLive();
+      if (parsed) {
+        document.getElementById('json-textarea').value = JSON.stringify(parsed, null, 2);
+        showToast('JSON dirapikan');
+      }
+    }
+
+    function loadSampleJson(moduleId) {
+      const mod = MODULES_SCHEMA.find(m => m.id === moduleId);
+      document.getElementById('json-textarea').value = JSON.stringify(mod.sampleData, null, 2);
+      validateJsonLive();
+      showToast('Contoh JSON dimuat');
+    }
+
+    function publishJson(moduleId) {
+      const mod = MODULES_SCHEMA.find(m => m.id === moduleId);
+      const parsed = validateJsonLive();
+      if (!parsed) { showToast('Perbaiki error JSON terlebih dahulu'); return; }
+      saveModuleData(mod, parsed);
+      showToast(`Berhasil publish ${parsed.length} item ke ${mod.title}`);
+    }
+
+    function uploadModuleJson(event, moduleId) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        document.getElementById('json-textarea').value = reader.result;
+        validateJsonLive();
+        showToast('File JSON dimuat ke editor');
+      };
+      reader.readAsText(file);
+    }
+
+    function downloadModuleJson(moduleId) {
+      const mod = MODULES_SCHEMA.find(m => m.id === moduleId);
+      const data = getModuleData(mod);
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `larisdata-${mod.id}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    // Global Search
+    document.getElementById('global-search').addEventListener('input', function (e) {
+      searchQuery = e.target.value;
+      renderMain();
+    });
+
+    // Global Backup & Restore
+    document.getElementById('btn-backup-all').addEventListener('click', () => {
+      const bundle = {};
+      MODULES_SCHEMA.forEach(m => { bundle[m.id] = getModuleData(m); });
+      const blob = new Blob([JSON.stringify(bundle, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'larisdata-backup-semua-modul.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Backup semua modul berhasil diunduh');
+    });
+
+    document.getElementById('restore-all-input').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const bundle = JSON.parse(reader.result);
+          MODULES_SCHEMA.forEach(m => {
+            if (Array.isArray(bundle[m.id])) saveModuleData(m, bundle[m.id]);
+          });
+          renderMain();
+          showToast('Restore semua modul berhasil');
+        } catch {
+          showToast('File backup JSON tidak valid');
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    // Dual-Mode Theme Toggle
+    function applyTheme(isDark) {
+      document.documentElement.classList.toggle('dark', isDark);
+      document.getElementById('icon-sun').classList.toggle('hidden', !isDark);
+      document.getElementById('icon-moon').classList.toggle('hidden', isDark);
+      document.getElementById('theme-label').textContent = isDark ? 'Mode Terang' : 'Mode Gelap';
+      localStorage.setItem('larisdata_theme', isDark ? 'dark' : 'light');
+    }
+
+    document.getElementById('theme-toggle').addEventListener('click', () => {
+      applyTheme(!document.documentElement.classList.contains('dark'));
+    });
+
+    // Init
+    applyTheme((localStorage.getItem('larisdata_theme') || 'dark') === 'dark');
+    renderSidebar();
+    renderMain();
+  </script>
+
+
+</body></html>

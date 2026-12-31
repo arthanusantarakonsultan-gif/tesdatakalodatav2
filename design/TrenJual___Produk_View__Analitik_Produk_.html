@@ -1,0 +1,736 @@
+<!DOCTYPE html><html lang="id" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LarisData — Produk View (Analitik Produk TikTok Shop)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="7abf474d916b0189===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'canvas': '#18181A',
+        'on-canvas': '#EAE7E1',
+        'sidebar': '#141416',
+        'on-sidebar': '#EAE7E1',
+        'surface': '#202023',
+        'on-surface': '#EAE7E1',
+        'on-surface-muted': '#A3A09A',
+        'surface-elevated': '#28282C',
+        'on-surface-elevated': '#EAE7E1',
+        'surface-hover': '#313136',
+        'border-subtle': '#2E2E33',
+        'primary': '#EAE7E1',
+        'on-primary': '#18181A',
+        'promo': '#F4A261',
+        'promo-container': '#362518',
+        'on-promo-container': '#F4A261',
+        'scrim': '#000000',
+        'success': '#4ADE80',
+        'on-success': '#052E16',
+        'error': '#F87171',
+        'on-error': '#450A0A',
+        'warning': '#FBBF24',
+        'on-warning': '#451A03',
+        'info': '#60A5FA',
+        'on-info': '#082F49',
+      },
+      borderRadius: {
+        'badge': '6px',
+        'control': '8px',
+        'card': '10px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'metric': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+        'metric-val': ['13px', { lineHeight: '18px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', fontWeight: '400' }],
+        'label-xs': ['10px', { lineHeight: '14px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'interactive': '150ms',
+        'preview-delay': '150ms',
+      },
+      transitionDelay: {
+        'interactive': '0ms',
+        'preview-delay': '300ms',
+      },
+      transitionTimingFunction: {
+        'interactive': 'ease-out',
+        'preview-delay': 'ease-out',
+      },
+    },
+  },
+};
+
+if (typeof document !== 'undefined') {
+  (function initLarisDataTheme() {
+    const STYLE_ID = 'larisdata-dual-mode-css';
+    if (!document.getElementById(STYLE_ID)) {
+      const style = document.createElement('style');
+      style.id = STYLE_ID;
+      style.textContent = `
+        html.dark body { background-color: #18181A; color: #EAE7E1; }
+        html.light body, html.light .bg-canvas { background-color: #F6F5F1 !important; color: #1F242A !important; }
+        html.light .bg-sidebar, html.light .bg-sidebar\\/90 { background-color: #FFFFFF !important; }
+        html.light .bg-surface, html.light .bg-surface\\/80, html.light .bg-surface\\/95 { background-color: #FFFFFF !important; }
+        html.light .bg-canvas\\/80, html.light .bg-canvas\\/85 { background-color: rgba(246, 245, 241, 0.92) !important; }
+        html.light .bg-surface-elevated, html.light .bg-surface-elevated\\/95 { background-color: #ECEAE4 !important; }
+        html.light .hover\\:bg-surface-elevated:hover, html.light .hover\\:bg-surface-hover:hover { background-color: #E2DFD7 !important; }
+        html.light .border-border-subtle { border-color: #DFDCD4 !important; }
+        html.light .text-on-canvas, html.light .text-on-surface, html.light .text-on-sidebar, html.light .text-on-surface-elevated { color: #1F242A !important; }
+        html.light .text-on-surface-muted, html.light .placeholder\\:text-on-surface-muted::placeholder { color: #555D68 !important; }
+        html.light .hover\\:text-on-surface:hover { color: #1F242A !important; }
+        html.light .bg-primary { background-color: #1F242A !important; }
+        html.light .text-on-primary { color: #F6F5F1 !important; }
+        html.light .bg-promo-container { background-color: #FEF3C7 !important; }
+        html.light .text-promo { color: #B45309 !important; }
+        html.light .bg-promo { background-color: #C2410C !important; color: #FFFFFF !important; }
+        html.light .border-promo\\/30, html.light .border-promo\\/40, html.light .border-promo\\/50 { border-color: rgba(180, 83, 9, 0.35) !important; }
+        html.light .text-success { color: #15803D !important; }
+        html.light .bg-on-success\\/25, html.light .bg-on-success\\/40 { background-color: #DCFCE7 !important; }
+        html.light .text-error { color: #B91C1C !important; }
+        html.light .bg-on-error\\/20, html.light .bg-on-error\\/30, html.light .bg-on-error\\/40 { background-color: #FEE2E2 !important; }
+        html.light .text-warning { color: #B45309 !important; }
+        html.light .bg-gradient-to-t .text-on-surface,
+        html.light .bg-scrim\\/60.text-on-surface,
+        html.light .bg-scrim\\/75.text-on-surface,
+        html.light .bg-scrim\\/85.text-on-surface { color: #F8FAFC !important; }
+        html.light .bg-scrim\\/70.text-promo,
+        html.light .bg-scrim\\/75.text-promo,
+        html.light .bg-scrim\\/80.text-promo,
+        html.light .bg-scrim\\/85.text-promo { color: #F4A261 !important; }
+        html.light .bg-scrim\\/85.text-success { color: #4ADE80 !important; }
+        html.light .bg-scrim\\/85.text-warning { color: #FBBF24 !important; }
+        html.light .bg-scrim\\/85.text-error { color: #F87171 !important; }
+        html.light .bg-surface\\/90.text-on-surface { background-color: rgba(255, 255, 255, 0.94) !important; color: #1F242A !important; }
+        html.light input, html.light select, html.light textarea { color: #1F242A !important; }
+      `;
+      document.head.appendChild(style);
+    }
+
+    const applyTheme = (mode) => {
+      const root = document.documentElement;
+      if (mode === 'light') {
+        root.classList.remove('dark');
+        root.classList.add('light');
+      } else {
+        root.classList.remove('light');
+        root.classList.add('dark');
+      }
+      document.querySelectorAll('[data-theme-label]').forEach((el) => {
+        el.textContent = mode === 'light' ? 'Mode Gelap' : 'Mode Terang';
+      });
+      document.querySelectorAll('[data-theme-icon-sun]').forEach((el) => {
+        el.style.display = mode === 'light' ? 'none' : 'block';
+      });
+      document.querySelectorAll('[data-theme-icon-moon]').forEach((el) => {
+        el.style.display = mode === 'light' ? 'block' : 'none';
+      });
+    };
+
+    const saved = (() => {
+      try {
+        return localStorage.getItem('larisdata_theme') || localStorage.getItem('larisin_theme');
+      } catch { return null; }
+    })();
+    applyTheme(saved === 'light' ? 'light' : 'dark');
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const current = document.documentElement.classList.contains('light') ? 'light' : 'dark';
+      applyTheme(current);
+      document.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-theme-toggle]');
+        if (!btn) return;
+        const next = document.documentElement.classList.contains('light') ? 'dark' : 'light';
+        try { localStorage.setItem('larisdata_theme', next); } catch {}
+        applyTheme(next);
+      });
+    });
+  })();
+}
+
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    [hidden] { display: none !important; }
+    * { scrollbar-width: thin; scrollbar-color: #2E2E2E #1A1A1A; }
+  </style>
+</head>
+<body class="bg-canvas text-on-canvas font-body min-h-screen antialiased selection:bg-promo-container selection:text-promo">
+  <div class="min-h-screen flex bg-canvas text-on-canvas">
+    <!-- Left Sidebar -->
+    <aside id="app-sidebar" class="w-[236px] bg-sidebar border-r border-border-subtle min-h-screen shrink-0 hidden lg:flex flex-col sticky top-0 h-screen">
+      <div class="h-14 px-lg flex items-center justify-between border-b border-border-subtle shrink-0">
+        <a href="../jelajahi-desktop/JelajahiDesktop.html" class="inline-flex items-center gap-sm text-on-sidebar min-w-0">
+          <svg class="w-7 h-7 shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="8" class="fill-promo-container"></rect><rect x="0.5" y="0.5" width="31" height="31" rx="7.5" class="stroke-promo/40"></rect><path d="M9 21V15M14 21V11M19 21V13M23 9L18 14L14 11L9 16" class="stroke-promo" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="23" cy="9" r="2" class="fill-promo"></circle></svg>
+          <span class="font-headline text-headline-sm tracking-tight truncate">Laris<span class="text-promo">Data</span></span>
+        </a>
+        <span class="w-7 h-7 rounded-control border border-border-subtle bg-surface flex items-center justify-center text-on-surface-muted" title="Sidebar">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M9 3v18"></path></svg>
+        </span>
+      </div>
+
+      <nav aria-label="Navigasi Tools" class="flex-1 overflow-y-auto px-sm py-md flex flex-col gap-md text-label-md">
+        <div class="flex flex-col gap-xs">
+          <span class="px-sm py-xs text-label-xs uppercase tracking-wider text-on-surface-muted">MAIN MENU</span>
+          <a href="../jelajahi-desktop/JelajahiDesktop.html" class="flex items-center gap-sm min-h-9 px-sm rounded-control text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+            <span class="truncate">Beranda</span>
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-xs">
+          <span class="px-sm py-xs text-label-xs uppercase tracking-wider text-on-surface-muted">RESEARCH TOOLS</span>
+          <a href="../jelajahi-desktop/JelajahiDesktop.html" class="flex items-center gap-sm min-h-9 px-sm rounded-control text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg>
+            <span class="truncate">Konten Trending</span>
+          </a>
+          <a href="../produk-trending/ProdukTrending.html" class="flex items-center gap-sm min-h-9 px-sm rounded-control text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path><path d="M3 6h18"></path></svg>
+            <span class="truncate">Produk Trending</span>
+          </a>
+          <a href="../keyword-volume/KeywordVolume.html" class="flex items-center gap-sm min-h-9 px-sm rounded-control text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3v18h18"></path><path d="M18 17V9"></path><path d="M13 17V5"></path><path d="M8 17v-3"></path></svg>
+            <span class="truncate">Keyword Volume</span>
+          </a>
+          <a href="../keyword-per-produk/KeywordPerProduk.html" class="flex items-center gap-sm min-h-9 px-sm rounded-control text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="4"></circle></svg>
+            <span class="truncate">Keyword per Produk</span>
+          </a>
+          <a href="../produk-view/ProdukView.html" aria-current="page" class="flex items-center gap-sm min-h-9 px-sm rounded-control bg-promo-container text-promo border border-promo/30 font-medium">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7V5a2 2 0 0 1 2-2h2"></path><path d="M17 3h2a2 2 0 0 1 2 2v2"></path><path d="M21 17v2a2 2 0 0 1-2 2h-2"></path><path d="M7 21H5a2 2 0 0 1-2-2v-2"></path><circle cx="12" cy="12" r="3"></circle></svg>
+            <span class="truncate">Produk View</span>
+          </a>
+          <a href="../tiktok-tools/TikTokTools.html" class="flex items-center gap-sm min-h-9 px-sm rounded-control text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
+            <span class="truncate">TikTok Tools</span>
+          </a>
+          <a href="../request-produk/RequestProduk.html" class="flex items-center gap-sm min-h-9 px-sm rounded-control text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M12 18v-6"></path><path d="M9 15h6"></path></svg>
+            <span class="truncate">Request Layanan</span>
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-xs">
+          <span class="px-sm py-xs text-label-xs uppercase tracking-wider text-on-surface-muted">WORKSPACE</span>
+          <a href="#recent" class="flex items-center gap-sm min-h-9 px-sm rounded-control text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"></path></svg>
+            <span class="truncate">Koleksi Tersimpan</span>
+          </a>
+          <a href="../request-produk/RequestProduk.html#history" class="flex items-center gap-sm min-h-9 px-sm rounded-control text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+            <span class="truncate">Riwayat</span>
+          </a>
+        </div>
+      </nav>
+
+      <!-- Bottom Member Card & Footer -->
+      <div class="p-sm border-t border-border-subtle flex flex-col gap-sm shrink-0">
+        <div class="p-sm rounded-control bg-surface border border-border-subtle">
+          <div class="flex items-center justify-between gap-xs">
+            <span class="text-label-sm font-semibold text-on-surface truncate">LarisData User</span>
+            <span class="px-1.5 py-0.5 rounded-badge bg-promo-container text-promo text-[10px] font-semibold">MEMBER</span>
+          </div>
+          <p class="text-label-xs text-on-surface-muted mt-1">Sisa akses: 30 hari</p>
+        </div>
+        <div class="flex items-center justify-between px-xs text-label-xs text-on-surface-muted">
+          <span>ID · IDR</span>
+          <span>Keluar</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div id="app" class="flex-1 min-w-0 flex flex-col min-h-screen">
+      <!-- TopBar -->
+      <header class="sticky top-0 z-30 bg-canvas border-b border-border-subtle px-lg sm:px-2xl h-14 flex items-center justify-between gap-md">
+        <div class="flex items-center gap-sm text-label-md text-on-surface-muted">
+          <span class="lg:hidden inline-flex items-center gap-xs text-on-canvas font-semibold"><svg class="w-6 h-6 shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="8" class="fill-promo-container"></rect><rect x="0.5" y="0.5" width="31" height="31" rx="7.5" class="stroke-promo/40"></rect><path d="M9 21V15M14 21V11M19 21V13M23 9L18 14L14 11L9 16" class="stroke-promo" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="23" cy="9" r="2" class="fill-promo"></circle></svg>Laris<span class="text-promo">Data</span></span>
+          <span class="hidden lg:inline">Research Tools</span>
+          <span class="hidden lg:inline">/</span>
+          <span class="hidden lg:inline text-on-surface font-medium">Produk View</span>
+        </div>
+        <div class="flex items-center gap-sm">
+          <button type="button" data-theme-toggle aria-label="Ganti mode warna" class="inline-flex items-center gap-xs h-9 px-md rounded-control bg-surface-elevated text-on-surface border border-border-subtle hover:bg-surface-hover text-label-xs font-medium shrink-0">
+            <svg data-theme-icon-sun class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>
+            <svg data-theme-icon-moon class="w-3.5 h-3.5" style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
+            <span data-theme-label class="hidden sm:inline">Mode Terang</span>
+          </button>
+          <button id="toggle-search-btn" type="button" class="h-9 px-md rounded-control bg-surface border border-border-subtle text-label-sm text-on-surface hover:bg-surface-elevated inline-flex items-center gap-xs">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"></path><path d="M21 3v5h-5"></path></svg>
+            <span>Analisis Produk Lain</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Mobile Horizontal Tools Strip -->
+      <div class="lg:hidden border-b border-border-subtle bg-sidebar px-lg py-sm overflow-x-auto">
+        <div class="flex items-center gap-xs w-max text-label-sm">
+          <a href="../jelajahi-desktop/JelajahiDesktop.html" class="px-md py-1.5 rounded-control text-on-surface-muted hover:text-on-surface whitespace-nowrap">Konten Trending</a>
+          <a href="../produk-trending/ProdukTrending.html" class="px-md py-1.5 rounded-control text-on-surface-muted hover:text-on-surface whitespace-nowrap">Produk Trending</a>
+          <a href="../keyword-volume/KeywordVolume.html" class="px-md py-1.5 rounded-control text-on-surface-muted hover:text-on-surface whitespace-nowrap">Keyword Volume</a>
+          <a href="../keyword-per-produk/KeywordPerProduk.html" class="px-md py-1.5 rounded-control text-on-surface-muted hover:text-on-surface whitespace-nowrap">Keyword per Produk</a>
+          <a href="../produk-view/ProdukView.html" aria-current="page" class="px-md py-1.5 rounded-control bg-promo-container text-promo border border-promo/30 font-medium whitespace-nowrap">Produk View</a>
+          <a href="../tiktok-tools/TikTokTools.html" class="px-md py-1.5 rounded-control text-on-surface-muted hover:text-on-surface whitespace-nowrap">TikTok Tools</a>
+          <a href="../request-produk/RequestProduk.html" class="px-md py-1.5 rounded-control text-on-surface-muted hover:text-on-surface whitespace-nowrap">Request Layanan</a>
+        </div>
+      </div>
+
+      <main class="flex-1 px-lg sm:px-2xl py-2xl max-w-[1240px] w-full mx-auto flex flex-col gap-xl">
+        <!-- Page Heading -->
+        <section class="flex flex-col sm:flex-row sm:items-center justify-between gap-md">
+          <div>
+            <h1 class="font-headline text-headline-lg text-on-canvas">Analitik Produk TikTok Shop</h1>
+            <p class="text-body-md text-on-surface-muted mt-1">Cari dan analisis produk TikTok Shop / Tokopedia Shop menggunakan URL atau Product ID.</p>
+          </div>
+        </section>
+
+        <!-- VIEW 1: SEARCH VIEW (hidden when detail is active, toggled via Analisis Produk Lain) -->
+        <section id="search-view" hidden class="flex flex-col gap-xl">
+          <div class="bg-surface border border-border-subtle rounded-card p-xl flex flex-col gap-lg">
+            <div class="inline-flex items-center p-1 rounded-control bg-canvas border border-border-subtle self-start" role="tablist">
+              <button id="tab-url" type="button" role="tab" aria-selected="true" class="px-md py-1.5 rounded-badge bg-surface-elevated text-on-surface text-label-md font-medium">Product URL</button>
+              <button id="tab-id" type="button" role="tab" aria-selected="false" class="px-md py-1.5 rounded-badge text-on-surface-muted hover:text-on-surface text-label-md font-medium">Product ID</button>
+            </div>
+
+            <form id="product-search-form" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-md">
+              <input id="product-query-input" type="text" placeholder="Tempel URL produk, shortlink, atau teks share TikTok Shop / Tokopedia Shop..." class="flex-1 h-11 px-lg rounded-control bg-canvas border border-border-subtle text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-promo focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <button type="submit" class="h-11 px-xl rounded-control bg-primary text-on-primary font-label text-body-sm font-semibold inline-flex items-center justify-center gap-sm hover:opacity-90 shrink-0">
+                <span>Analisis Produk</span>
+              </button>
+            </form>
+
+            <div class="flex flex-wrap items-center gap-xs text-label-md text-on-surface-muted">
+              <span>Contoh nyata:</span>
+              <button id="fill-example-btn" type="button" class="text-promo hover:underline font-mono text-label-md">shop-id.tokopedia.com/pdp/1738843871477400700</button>
+            </div>
+          </div>
+
+          <div id="recent" class="grid grid-cols-1 md:grid-cols-3 gap-lg">
+            <div class="bg-surface border border-border-subtle rounded-card p-lg flex flex-col gap-md min-h-[150px]">
+              <h2 class="font-headline text-body-md font-semibold text-on-surface">Recently Viewed Products</h2>
+              <button type="button" data-open-detail class="w-full text-left p-sm rounded-control bg-canvas border border-border-subtle hover:border-promo/40 flex items-center justify-between gap-sm">
+                <div class="min-w-0">
+                  <p class="text-body-sm text-on-surface truncate">[HS] Paket Semprotan Air Cuci Mobil Teka...</p>
+                  <p class="text-label-xs text-on-surface-muted font-mono">1733562465263911995</p>
+                </div>
+                <span class="text-label-sm font-medium text-promo shrink-0">Open</span>
+              </button>
+            </div>
+            <div class="bg-surface border border-border-subtle rounded-card p-lg flex flex-col gap-md min-h-[150px]">
+              <h2 class="font-headline text-body-md font-semibold text-on-surface">Recent Product Searches</h2>
+              <button type="button" data-open-detail class="w-full text-left p-sm rounded-control bg-canvas border border-border-subtle hover:border-promo/40 flex items-center justify-between gap-sm">
+                <div class="min-w-0">
+                  <p class="text-body-sm text-on-surface truncate">Serum Niacinamide 10% Brightening</p>
+                  <p class="text-label-xs text-on-surface-muted font-mono">1738843871477400700 · 2026-12-20</p>
+                </div>
+                <span class="text-label-sm font-medium text-promo shrink-0">Open</span>
+              </button>
+            </div>
+            <div class="bg-surface border border-border-subtle rounded-card p-lg flex flex-col gap-md min-h-[150px]">
+              <h2 class="font-headline text-body-md font-semibold text-on-surface">Suggested Trending Products</h2>
+              <button type="button" data-open-detail class="w-full text-left p-sm rounded-control bg-canvas border border-border-subtle hover:border-promo/40 flex items-center justify-between gap-sm">
+                <div class="min-w-0">
+                  <p class="text-body-sm text-on-surface truncate">Panci Granite Anti Lengket 24cm</p>
+                  <p class="text-label-xs text-success">Tren +185% · 4.8rb terjual</p>
+                </div>
+                <span class="text-label-sm font-medium text-promo shrink-0">Open</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 2: FULL PRODUCT ANALYTICS VIEW (Matches all attached screenshots, WITHOUT Top Sales Videos) -->
+        <section id="detail-view" class="flex flex-col gap-xl">
+          <!-- 1. Hero Product Card (Gallery + SKU Selector + Actions) -->
+          <div class="bg-surface border border-border-subtle rounded-card p-lg sm:p-xl grid grid-cols-1 lg:grid-cols-12 gap-xl">
+            <!-- Left: Product Gallery (4 cols) -->
+            <div class="lg:col-span-4 flex flex-col gap-sm">
+              <div class="aspect-square w-full rounded-card overflow-hidden bg-canvas border border-border-subtle relative">
+                <img id="main-gallery-img" src="https://lh3.googleusercontent.com/aida/ALJJyrAHhEkwTaJKHjY9pDnzifbSyl70qWaSGUqO0JbYq0GKOrBecVhh3gq1ibi4GM7gD7aZPox42a0TBbYYZ5y5L1Q2wa24wA7gQFw_NLh8jEs_x2cRlEq5ugUeHDcmRR7W5RhHJgUtCVJnMMS8BEy7pC2CLk8i3Ne0erO_reavvT518Tj1p_NUuh0_eJDPojxI9Q_1z8PHwBvNL3HTq-GgvOnsfV-4xS3Vm0gA0C7EQMmrnmk2g62Etg" alt="Produk" class="w-full h-full object-cover" data-stitch-original-src="3cad13c194edc27d===../../images/thumb_vacuum.jpg">
+                <button type="button" id="zoom-btn" aria-label="Perbesar gambar" class="absolute top-sm right-sm w-8 h-8 rounded-control bg-scrim/60 text-on-surface flex items-center justify-center hover:bg-scrim/80">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+                </button>
+              </div>
+
+              <!-- Thumbnail Strip -->
+              <div class="grid grid-cols-5 gap-xs" id="gallery-thumbs">
+                <button type="button" data-thumb="../../images/thumb_vacuum.jpg" class="aspect-square rounded-badge overflow-hidden border-2 border-promo"><img src="https://lh3.googleusercontent.com/aida/ALJJyrAHhEkwTaJKHjY9pDnzifbSyl70qWaSGUqO0JbYq0GKOrBecVhh3gq1ibi4GM7gD7aZPox42a0TBbYYZ5y5L1Q2wa24wA7gQFw_NLh8jEs_x2cRlEq5ugUeHDcmRR7W5RhHJgUtCVJnMMS8BEy7pC2CLk8i3Ne0erO_reavvT518Tj1p_NUuh0_eJDPojxI9Q_1z8PHwBvNL3HTq-GgvOnsfV-4xS3Vm0gA0C7EQMmrnmk2g62Etg" alt class="w-full h-full object-cover" data-stitch-original-src="3cad13c194edc27d===../../images/thumb_vacuum.jpg"></button>
+                <button type="button" data-thumb="../../images/thumb_pan.jpg" class="aspect-square rounded-badge overflow-hidden border border-border-subtle opacity-75 hover:opacity-100"><img src="https://lh3.googleusercontent.com/aida/ALJJyrALvS4QFLT7bT-ENW9IS9vR4qvV0F3Lea-W7em_AfzMBhIcDZQbaZUvVhJVuBjFNFg0PpSiBUeJyXiTruglvpXwSFaZNIIAJGJ2q5SBm2bED8UenpRM8V7CsRVlwIQBuA0Nu9Q3S_v_A3JCjSn71sLOJRIxKuLwNG3eAwu328tohhnbPXSbwY1sshO2uFAgfVMtRhBWrTFAP_3LhMjuIAlRPTFnzI4JDSDHH5EOx9GIQNqxOw" alt class="w-full h-full object-cover" data-stitch-original-src="95b14c4a26a4d4f5===../../images/thumb_pan.jpg"></button>
+                <button type="button" data-thumb="../../images/thumb_organizer.jpg" class="aspect-square rounded-badge overflow-hidden border border-border-subtle opacity-75 hover:opacity-100"><img src="https://lh3.googleusercontent.com/aida/ALJJyrCq9H-7Y9Fjgs0DWySC3Z5CO6SQWCVtt0ALQGM4yC9zujSCsCLZHwifQZ0OiWzrndsDYpUgMQ0DgTT_5Xy3FC6aaspuyWZHHgCwtf5jMEzSdwH0WZ2ierEk55Et9QeuQ_EfIgep7aFI-jk-rsyREQLRKAH6EpoAeHC1B2_JM88v7zf7bwSJpNqNvMZTrBEYVNJjkcWv8YbNnpxYyZoXtdHjUhMcAmmOV0TSTQDZy5WZFu2dusi1yXwocA" alt class="w-full h-full object-cover" data-stitch-original-src="5ed062e46e22d405===../../images/thumb_organizer.jpg"></button>
+                <button type="button" data-thumb="../../images/thumb_tripod.jpg" class="aspect-square rounded-badge overflow-hidden border border-border-subtle opacity-75 hover:opacity-100"><img src="https://lh3.googleusercontent.com/aida/ALJJyrAd2s3rpUpNG0hVGCsShhXDIjTRlyMz0gx3VXKyxFo2bZpQHVN_v9SAFo-pW9RgUDi-QFzU_86vECEO4Y1xFzuJflD1nKtEhaersxYy4hRHvgu_j3_TXdzd1HiK67JqbGEGifLkiS-8RAgjeNKJnnZNbR_P8UiZkuTv2P44RZWnBA05t17m3E250NyhjlyIznx35klNxG8vmb4cwy_HqIhjQWWOcvy8ldQsPutFGx7Ehldioymr" alt class="w-full h-full object-cover" data-stitch-original-src="962a13e00a4c94a7===../../images/thumb_tripod.jpg"></button>
+                <button type="button" data-thumb="../../images/thumb_earbuds.jpg" class="aspect-square rounded-badge overflow-hidden border border-border-subtle opacity-75 hover:opacity-100"><img src="https://lh3.googleusercontent.com/aida/ALJJyrBZ0C7XWilnuP5XxeUGBprJQyEtC4qitOLB6N72Pi2gDBcN0QzBaLwWcJ7Dsc3j0YvkV4Oxi5OvudScBlXTEgJcuwa0FQaVGIt7_NWH6RlRadlSupRW8Jknntnoy4zXfh3udlnIlm3_2d0n7FCvnWrpeLVFVLmX7s1m012Hg9W3yA2ZQmaU6xdPw1vpERfZ2bEc2sIgtgbgEitTM8yNAb_UqUvEE2AftGmDZmXRb0mMy4YZjlyI8PI" alt class="w-full h-full object-cover" data-stitch-original-src="e3993971f1317617===../../images/thumb_earbuds.jpg"></button>
+              </div>
+
+              <!-- Download Media Row -->
+              <div class="flex items-center gap-xs pt-xs">
+                <button type="button" data-toast="Gambar asli diunduh" class="flex-1 h-9 rounded-control bg-canvas border border-border-subtle text-label-xs text-on-surface hover:border-promo/50">Download Original</button>
+                <span class="h-9 px-md rounded-control bg-canvas border border-border-subtle text-label-xs text-on-surface-muted inline-flex items-center">PNG</span>
+                <button type="button" data-toast="Semua gambar (5) diunduh" class="h-9 px-md rounded-control bg-canvas border border-border-subtle text-label-xs text-on-surface hover:border-promo/50">All (5)</button>
+              </div>
+            </div>
+
+            <!-- Right: Info, Selected SKU Price, Variant Chips, Action Buttons (8 cols) -->
+            <div class="lg:col-span-8 flex flex-col gap-lg min-w-0">
+              <div class="flex flex-col gap-xs">
+                <p class="text-label-xs text-on-surface-muted font-mono truncate">Otomotif &amp; Motor / Pencucian &amp; Perawatan Mobil / Water Gun &amp; Snow Foam Lance · ID: 1733562465263911995</p>
+                <h2 class="font-headline text-headline-sm sm:text-[20px] font-bold text-on-surface leading-snug">[HS] Paket Semprotan Air Cuci Mobil Tekanan tinggi + Tabung Sabun Cuci Mobil Car Washer 100 ML</h2>
+                <div class="flex items-center gap-md text-label-md text-on-surface-muted mt-0.5 flex-wrap">
+                  <span>Han Style Store <span class="text-on-surface">(4.8)</span></span>
+                  <span class="inline-flex items-center gap-1 text-warning font-semibold">★ 4.7 <span class="text-on-surface-muted font-normal">(1.881 ulasan)</span></span>
+                </div>
+              </div>
+
+              <!-- Selected SKU Price Box -->
+              <div class="bg-canvas border border-border-subtle rounded-card p-lg grid grid-cols-1 sm:grid-cols-3 gap-md items-center">
+                <div>
+                  <span class="text-label-xs text-on-surface-muted block">Selected SKU Price</span>
+                  <div class="flex items-center gap-sm mt-xs flex-wrap">
+                    <span id="sku-price" class="font-metric text-[22px] font-bold text-on-surface">Rp11.872</span>
+                    <span id="sku-orig" class="text-label-md text-on-surface-muted line-through">Rp34.918</span>
+                    <span id="sku-disc" class="text-label-md font-semibold text-success">-66%</span>
+                  </div>
+                  <span class="text-label-xs text-on-surface-muted block mt-1">Rentang SKU: Rp11.872 - Rp57.033</span>
+                </div>
+                <div>
+                  <span class="text-label-xs text-on-surface-muted block">SKU Stock</span>
+                  <span id="sku-stock" class="font-metric text-headline-sm font-bold text-success mt-xs block">1.482</span>
+                </div>
+                <div>
+                  <span class="text-label-xs text-on-surface-muted block">Active SKU ID</span>
+                  <span id="sku-id" class="font-mono text-label-md text-on-surface-muted mt-xs block truncate">1733562529737587899</span>
+                </div>
+              </div>
+
+              <!-- Variant Selector -->
+              <div class="flex flex-col gap-sm">
+                <span class="text-label-md text-on-surface-muted">Variasi: <strong id="sku-var-label" class="text-on-surface">Klem Isi 5 Pcs</strong></span>
+                <div class="flex flex-wrap gap-xs" id="variant-chips"></div>
+              </div>
+
+              <!-- Action Buttons Row -->
+              <div class="flex flex-wrap items-center gap-sm pt-xs">
+                <a href="https://www.tiktok.com" target="_blank" rel="noopener noreferrer" class="h-10 px-lg rounded-control bg-primary text-on-primary font-label text-label-md font-semibold inline-flex items-center gap-xs hover:opacity-90">Open TikTok Shop</a>
+                <a href="https://shop-id.tokopedia.com/pdp/1733562465263911995" target="_blank" rel="noopener noreferrer" class="h-10 px-md rounded-control bg-canvas border border-border-subtle text-label-md text-on-surface hover:border-promo/50 inline-flex items-center">Tokopedia PDP</a>
+                <button type="button" data-copy="1733562465263911995" class="h-10 px-md rounded-control bg-canvas border border-border-subtle text-label-md text-on-surface hover:border-promo/50">Copy ID</button>
+                <button type="button" data-copy="https://shop-id.tokopedia.com/pdp/1733562465263911995" class="h-10 px-md rounded-control bg-canvas border border-border-subtle text-label-md text-on-surface hover:border-promo/50">Copy Link</button>
+                <button type="button" data-toast="Produk disimpan ke koleksi" class="h-10 px-md rounded-control bg-canvas border border-border-subtle text-label-md text-promo hover:border-promo/50">Save Product</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. 6 KPI Cards Row -->
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-md">
+            <div class="bg-surface border border-border-subtle rounded-card p-md">
+              <span class="text-label-xs text-on-surface-muted">Total Sold</span>
+              <p class="font-metric text-headline-sm text-on-surface mt-xs">13.704</p>
+            </div>
+            <div class="bg-surface border border-border-subtle rounded-card p-md">
+              <span class="text-label-xs text-on-surface-muted">Total Stock (All SKUs)</span>
+              <p class="font-metric text-headline-sm text-on-surface mt-xs">13.040</p>
+            </div>
+            <div class="bg-surface border border-border-subtle rounded-card p-md">
+              <span class="text-label-xs text-on-surface-muted">Product Rating</span>
+              <p class="font-metric text-headline-sm text-on-surface mt-xs">4.7 / 5</p>
+            </div>
+            <div class="bg-surface border border-border-subtle rounded-card p-md">
+              <span class="text-label-xs text-on-surface-muted">Review Count</span>
+              <p class="font-metric text-headline-sm text-on-surface mt-xs">1.881</p>
+            </div>
+            <div class="bg-surface border border-border-subtle rounded-card p-md">
+              <span class="text-label-xs text-on-surface-muted">Extracted SKUs</span>
+              <p class="font-metric text-headline-sm text-on-surface mt-xs">6</p>
+            </div>
+            <div class="bg-surface border border-border-subtle rounded-card p-md">
+              <span class="text-label-xs text-on-surface-muted">Shipping</span>
+              <p class="font-metric text-body-md font-bold text-on-surface mt-xs">From Rp9.500</p>
+              <span class="text-label-xs text-on-surface-muted">Dec 22</span>
+            </div>
+          </div>
+
+          <!-- 3. Affiliate Performance Snapshot (WITHOUT Top Videos) -->
+          <div class="bg-surface border border-border-subtle rounded-card p-lg flex flex-col gap-md">
+            <div class="flex items-center justify-between gap-md flex-wrap">
+              <h3 class="font-headline text-body-md font-semibold text-promo">Affiliate Performance Snapshot (ID)</h3>
+              <span class="text-label-xs text-on-surface-muted">Periode: live · Otomotif &amp; Motor</span>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-md">
+              <div class="bg-canvas border border-border-subtle rounded-control p-md">
+                <span class="text-label-xs text-on-surface-muted">Harga Referensi</span>
+                <p id="snap-price" class="font-metric text-body-md font-bold text-on-surface mt-1">Rp 11.872</p>
+              </div>
+              <div class="bg-canvas border border-border-subtle rounded-control p-md">
+                <span class="text-label-xs text-on-surface-muted">Komisi Affiliate</span>
+                <p class="font-metric text-body-md font-bold text-success mt-1">10% (Rp 1.187)</p>
+              </div>
+              <div class="bg-canvas border border-border-subtle rounded-control p-md">
+                <span class="text-label-xs text-on-surface-muted">Total Sales (Periode)</span>
+                <p class="font-metric text-body-md font-bold text-on-surface mt-1">13.704</p>
+              </div>
+              <div class="bg-canvas border border-border-subtle rounded-control p-md">
+                <span class="text-label-xs text-on-surface-muted">Pertumbuhan</span>
+                <p class="font-metric text-body-md font-bold text-success mt-1">+24% (live)</p>
+              </div>
+              <div class="bg-canvas border border-border-subtle rounded-control p-md">
+                <span class="text-label-xs text-on-surface-muted">Tingkat Keyakinan</span>
+                <p class="font-metric text-body-md font-bold text-promo mt-1">Data-Live</p>
+              </div>
+            </div>
+            <p class="text-label-xs text-on-surface-muted">Fitur: Terbuat dari ABS berkualitas baik dan paduan aluminium, anti penuaan, tahan aus. Mode semprotan putar 360 derajat.</p>
+          </div>
+
+          <!-- 4. Detail Tabs (WITHOUT Top Sales Videos) -->
+          <div class="flex flex-col gap-lg">
+            <div class="flex items-center gap-xs flex-wrap" role="tablist" aria-label="Detail produk">
+              <button type="button" data-detail-tab="desc" class="detail-tab px-lg py-2 rounded-control bg-primary text-on-primary text-label-md font-semibold">Description &amp; Specs</button>
+              <button type="button" data-detail-tab="skus" class="detail-tab px-lg py-2 rounded-control bg-surface border border-border-subtle text-on-surface-muted hover:text-on-surface text-label-md">Variants &amp; SKUs (6)</button>
+              <button type="button" data-detail-tab="reviews" class="detail-tab px-lg py-2 rounded-control bg-surface border border-border-subtle text-on-surface-muted hover:text-on-surface text-label-md">Buyer Reviews (4)</button>
+            </div>
+
+            <!-- Tab 1: Description & Specs -->
+            <div id="panel-desc" class="grid grid-cols-1 lg:grid-cols-12 gap-lg items-start">
+              <div class="lg:col-span-7 bg-surface border border-border-subtle rounded-card p-lg flex flex-col gap-md">
+                <h3 class="font-headline text-body-md font-semibold text-on-surface">Product Description</h3>
+                <div class="text-body-sm text-on-surface-muted space-y-2 leading-relaxed">
+                  <p>[HS] Paket Semprotan Air Cuci Mobil Tekanan tinggi + Tabung Sabun Cuci Mobil Car Washer 100 ML</p>
+                  <p>Fitur:</p>
+                  <ul class="list-disc pl-lg space-y-1">
+                    <li>Bahan: Terbuat dari ABS berkualitas baik dan paduan aluminium, anti penuaan dan tahan aus.</li>
+                    <li>Mode semprotan: Putar kepala semprotan 360 derajat, menyesuaikan mode semprotan berbeda.</li>
+                    <li>Praktis digunakan: Kepala semprotan besar, aliran air kencang, pegangan ergonomis tidak licin.</li>
+                    <li>Kapasitas Botol Sabun (Water Soap) 100ml untuk busa salju instan.</li>
+                  </ul>
+                </div>
+                <div class="relative rounded-card overflow-hidden border border-border-subtle mt-sm">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrAHhEkwTaJKHjY9pDnzifbSyl70qWaSGUqO0JbYq0GKOrBecVhh3gq1ibi4GM7gD7aZPox42a0TBbYYZ5y5L1Q2wa24wA7gQFw_NLh8jEs_x2cRlEq5ugUeHDcmRR7W5RhHJgUtCVJnMMS8BEy7pC2CLk8i3Ne0erO_reavvT518Tj1p_NUuh0_eJDPojxI9Q_1z8PHwBvNL3HTq-GgvOnsfV-4xS3Vm0gA0C7EQMmrnmk2g62Etg" alt="Detail produk" class="w-full h-56 object-cover" data-stitch-original-src="3cad13c194edc27d===../../images/thumb_vacuum.jpg">
+                  <button type="button" data-toast="Gambar deskripsi diunduh" class="absolute top-sm right-sm px-md py-1.5 rounded-control bg-scrim/75 text-label-xs text-on-surface hover:bg-scrim">Download Original</button>
+                </div>
+              </div>
+
+              <div class="lg:col-span-5 flex flex-col gap-lg">
+                <div class="bg-surface border border-border-subtle rounded-card p-lg flex flex-col gap-md">
+                  <h3 class="font-headline text-body-md font-semibold text-on-surface">Specifications</h3>
+                  <div class="divide-y divide-border-subtle text-body-sm">
+                    <div class="py-sm flex justify-between"><span class="text-on-surface-muted">Imported goods</span><span class="text-on-surface font-medium">Tidak</span></div>
+                    <div class="py-sm flex justify-between"><span class="text-on-surface-muted">Produk Kustom</span><span class="text-on-surface font-medium">Tanpa Kustom</span></div>
+                    <div class="py-sm flex justify-between"><span class="text-on-surface-muted">Jenis Garansi</span><span class="text-on-surface font-medium">Tanpa Garansi</span></div>
+                  </div>
+                </div>
+                <div class="bg-surface border border-border-subtle rounded-card p-lg flex flex-col gap-md">
+                  <h3 class="font-headline text-body-md font-semibold text-on-surface">Logistics &amp; Shipping</h3>
+                  <div class="divide-y divide-border-subtle text-body-sm">
+                    <div class="py-sm flex justify-between"><span class="text-on-surface-muted">Method</span><span class="text-on-surface font-medium">Next-day delivery</span></div>
+                    <div class="py-sm flex justify-between"><span class="text-on-surface-muted">Estimated Delivery</span><span class="text-on-surface font-medium">Dec 22</span></div>
+                    <div class="py-sm flex justify-between"><span class="text-on-surface-muted">Shipping Fee</span><span class="text-on-surface font-medium">From Rp9.500</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tab 2: Variants & SKUs (6) -->
+            <div id="panel-skus" hidden class="bg-surface border border-border-subtle rounded-card overflow-hidden">
+              <div class="p-lg border-b border-border-subtle flex items-center justify-between gap-md flex-wrap">
+                <h3 class="font-headline text-body-md font-semibold text-on-surface">Extracted SKU Matrix</h3>
+                <span class="text-label-xs text-on-surface-muted">Klik baris untuk memilih varian tanpa fetch ulang</span>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="border-b border-border-subtle text-label-xs uppercase tracking-wider text-on-surface-muted bg-canvas/50">
+                      <th class="py-md px-lg">SKU ID</th>
+                      <th class="py-md px-md">Variant</th>
+                      <th class="py-md px-md">Price</th>
+                      <th class="py-md px-md">Original</th>
+                      <th class="py-md px-md">Discount</th>
+                      <th class="py-md px-lg text-right">Stock</th>
+                    </tr>
+                  </thead>
+                  <tbody id="sku-matrix-rows" class="divide-y divide-border-subtle text-body-sm"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Tab 3: Buyer Reviews (4) -->
+            <div id="panel-reviews" hidden class="bg-surface border border-border-subtle rounded-card p-lg flex flex-col gap-md">
+              <h3 class="font-headline text-body-md font-semibold text-on-surface">Buyer Reviews Sample</h3>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+                <div class="p-lg rounded-control bg-canvas border border-border-subtle flex flex-col gap-sm">
+                  <div class="flex items-center justify-between"><span class="font-semibold text-body-sm text-on-surface">K**s</span><span class="text-warning text-label-md">★ 5</span></div>
+                  <span class="text-label-xs text-on-surface-muted">Varian: Water Soap Saja</span>
+                  <p class="text-body-sm text-on-surface-muted">Kualitas pengerjaan rapi, plastik tebal, paket aman sampai tujuan tanpa cacat.</p>
+                </div>
+                <div class="p-lg rounded-control bg-canvas border border-border-subtle flex flex-col gap-sm">
+                  <div class="flex items-center justify-between"><span class="font-semibold text-body-sm text-on-surface">F**y D** A**o</span><span class="text-warning text-label-md">★ 5</span></div>
+                  <span class="text-label-xs text-on-surface-muted">Varian: P50 + Tabung + Klem</span>
+                  <p class="text-body-sm text-on-surface-muted">Mudah dipasang dan digunakan, praktis bisa cuci air biasa dan sabun dalam sekali putar.</p>
+                </div>
+                <div class="p-lg rounded-control bg-canvas border border-border-subtle flex flex-col gap-sm">
+                  <div class="flex items-center justify-between"><span class="font-semibold text-body-sm text-on-surface">I**p</span><span class="text-warning text-label-md">★ 4</span></div>
+                  <span class="text-label-xs text-on-surface-muted">Varian: P50 + Tabung + Klem</span>
+                  <p class="text-body-sm text-on-surface-muted">Lumayan rapi, bahan hard plastic kokoh, pengiriman cepat sesuai pesanan.</p>
+                </div>
+                <div class="p-lg rounded-control bg-canvas border border-border-subtle flex flex-col gap-sm">
+                  <div class="flex items-center justify-between"><span class="font-semibold text-body-sm text-on-surface">R**i</span><span class="text-warning text-label-md">★ 5</span></div>
+                  <span class="text-label-xs text-on-surface-muted">Varian: Klem Isi 5 Pcs</span>
+                  <p class="text-body-sm text-on-surface-muted">Klem pengunci kuat dan tidak bocor saat tekanan air tinggi.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="toast-container" aria-live="polite" class="fixed bottom-xl right-xl z-50 flex flex-col gap-sm pointer-events-none"></div>
+
+  <script>
+    const SKUS = [
+      { id: '1733562529737311291', name: 'C5 + Tabung + Klem', price: 'Rp52.377', orig: 'Rp104.755', disc: '-50%', stock: 0 },
+      { id: '1733562529737376827', name: 'P50 + Tabung + Klem', price: 'Rp57.033', orig: 'Rp116.394', disc: '-51%', stock: 0 },
+      { id: '1733562529737442363', name: 'Water Soap Saja', price: 'Rp32.590', orig: 'Rp69.836', disc: '-53%', stock: 0 },
+      { id: '1733562529737587899', name: 'Klem Isi 5 Pcs', price: 'Rp11.872', orig: 'Rp34.918', disc: '-66%', stock: 1482 },
+      { id: '1733660367425289403', name: 'semprotan', price: 'Rp27.353', orig: 'Rp58.197', disc: '-53%', stock: 5638 },
+      { id: '1733889194648699963', name: 'semprotan Nozzel', price: 'Rp14.549', orig: 'Rp58.197', disc: '-75%', stock: 5920 },
+    ];
+
+    let activeSkuId = '1733562529737587899';
+
+    function showToast(msg) {
+      const el = document.createElement('div');
+      el.className = 'px-lg py-md rounded-control bg-surface-elevated border border-border-subtle text-body-sm text-on-surface shadow-lg';
+      el.textContent = msg;
+      document.getElementById('toast-container').appendChild(el);
+      setTimeout(() => el.remove(), 2000);
+    }
+
+    function renderSkus() {
+      const active = SKUS.find((s) => s.id === activeSkuId) || SKUS[3];
+      document.getElementById('sku-price').textContent = active.price;
+      document.getElementById('sku-orig').textContent = active.orig;
+      document.getElementById('sku-disc').textContent = active.disc;
+      document.getElementById('sku-stock').textContent = active.stock.toLocaleString('id-ID');
+      document.getElementById('sku-id').textContent = active.id;
+      document.getElementById('sku-var-label').textContent = active.name;
+      document.getElementById('snap-price').textContent = active.price;
+
+      document.getElementById('variant-chips').innerHTML = SKUS.map((s) => {
+        const isAct = s.id === activeSkuId;
+        return `<button type="button" data-select-sku="${s.id}" class="px-md py-1.5 rounded-control text-label-sm border transition-colors ${isAct ? 'bg-promo-container text-promo border-promo/50 font-semibold' : 'bg-canvas text-on-surface-muted border-border-subtle hover:text-on-surface'}">${s.name}</button>`;
+      }).join('');
+
+      document.getElementById('sku-matrix-rows').innerHTML = SKUS.map((s) => {
+        const isAct = s.id === activeSkuId;
+        return `
+          <tr data-select-sku="${s.id}" class="cursor-pointer transition-colors ${isAct ? 'bg-promo-container/40' : 'hover:bg-surface-elevated/60'}">
+            <td class="py-md px-lg font-mono text-label-xs text-on-surface-muted">${s.id}</td>
+            <td class="py-md px-md font-medium text-on-surface">${s.name}</td>
+            <td class="py-md px-md font-metric text-on-surface">${s.price}</td>
+            <td class="py-md px-md text-on-surface-muted line-through">${s.orig}</td>
+            <td class="py-md px-md text-success font-metric">${s.disc}</td>
+            <td class="py-md px-lg text-right font-metric text-on-surface">${s.stock.toLocaleString('id-ID')}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    document.addEventListener('click', (e) => {
+      const skuTrigger = e.target.closest('[data-select-sku]');
+      if (skuTrigger) {
+        activeSkuId = skuTrigger.dataset.selectSku;
+        renderSkus();
+        return;
+      }
+      const thumbBtn = e.target.closest('[data-thumb]');
+      if (thumbBtn) {
+        document.getElementById('main-gallery-img').src = thumbBtn.dataset.thumb;
+        document.querySelectorAll('[data-thumb]').forEach((b) => {
+          b.className = b === thumbBtn
+            ? 'aspect-square rounded-badge overflow-hidden border-2 border-promo'
+            : 'aspect-square rounded-badge overflow-hidden border border-border-subtle opacity-75 hover:opacity-100';
+        });
+        return;
+      }
+      const copyBtn = e.target.closest('[data-copy]');
+      if (copyBtn) {
+        navigator.clipboard?.writeText(copyBtn.dataset.copy);
+        showToast('Disalin ke clipboard');
+        return;
+      }
+      const toastBtn = e.target.closest('[data-toast]');
+      if (toastBtn) {
+        showToast(toastBtn.dataset.toast);
+      }
+    });
+
+    document.querySelectorAll('[data-detail-tab]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.detailTab;
+        document.querySelectorAll('[data-detail-tab]').forEach((b) => {
+          const act = b === btn;
+          b.className = act
+            ? 'detail-tab px-lg py-2 rounded-control bg-primary text-on-primary text-label-md font-semibold'
+            : 'detail-tab px-lg py-2 rounded-control bg-surface border border-border-subtle text-on-surface-muted hover:text-on-surface text-label-md';
+        });
+        document.getElementById('panel-desc').hidden = target !== 'desc';
+        document.getElementById('panel-skus').hidden = target !== 'skus';
+        document.getElementById('panel-reviews').hidden = target !== 'reviews';
+      });
+    });
+
+    const searchView = document.getElementById('search-view');
+    const detailView = document.getElementById('detail-view');
+    const toggleBtn = document.getElementById('toggle-search-btn');
+
+    toggleBtn.addEventListener('click', () => {
+      const showingDetail = !detailView.hidden;
+      detailView.hidden = showingDetail;
+      searchView.hidden = !showingDetail;
+      toggleBtn.querySelector('span').textContent = showingDetail ? 'Kembali ke Hasil' : 'Analisis Produk Lain';
+    });
+
+    document.getElementById('product-search-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      searchView.hidden = true;
+      detailView.hidden = false;
+      toggleBtn.querySelector('span').textContent = 'Analisis Produk Lain';
+      showToast('Data produk berhasil dimuat');
+    });
+
+    document.querySelectorAll('[data-open-detail], #fill-example-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        searchView.hidden = true;
+        detailView.hidden = false;
+        toggleBtn.querySelector('span').textContent = 'Analisis Produk Lain';
+      });
+    });
+
+    renderSkus();
+  </script>
+
+
+</body></html>

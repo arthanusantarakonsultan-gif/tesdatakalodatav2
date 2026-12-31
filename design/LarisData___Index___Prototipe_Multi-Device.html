@@ -1,0 +1,731 @@
+<!DOCTYPE html><html lang="id" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LarisData — Index &amp; Prototipe Multi-Device (70 UI)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script data-stitch-original-src="7abf474d916b0189===./tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'canvas': '#18181A',
+        'on-canvas': '#EAE7E1',
+        'sidebar': '#141416',
+        'on-sidebar': '#EAE7E1',
+        'surface': '#202023',
+        'on-surface': '#EAE7E1',
+        'on-surface-muted': '#A3A09A',
+        'surface-elevated': '#28282C',
+        'on-surface-elevated': '#EAE7E1',
+        'surface-hover': '#313136',
+        'border-subtle': '#2E2E33',
+        'primary': '#EAE7E1',
+        'on-primary': '#18181A',
+        'promo': '#F4A261',
+        'promo-container': '#362518',
+        'on-promo-container': '#F4A261',
+        'scrim': '#000000',
+        'success': '#4ADE80',
+        'on-success': '#052E16',
+        'error': '#F87171',
+        'on-error': '#450A0A',
+        'warning': '#FBBF24',
+        'on-warning': '#451A03',
+        'info': '#60A5FA',
+        'on-info': '#082F49',
+      },
+      borderRadius: {
+        'badge': '6px',
+        'control': '8px',
+        'card': '10px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'metric': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+        'metric-val': ['13px', { lineHeight: '18px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', fontWeight: '400' }],
+        'label-xs': ['10px', { lineHeight: '14px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'interactive': '150ms',
+        'preview-delay': '150ms',
+      },
+      transitionDelay: {
+        'interactive': '0ms',
+        'preview-delay': '300ms',
+      },
+      transitionTimingFunction: {
+        'interactive': 'ease-out',
+        'preview-delay': 'ease-out',
+      },
+    },
+  },
+};
+
+if (typeof document !== 'undefined') {
+  (function initLarisDataTheme() {
+    const STYLE_ID = 'larisdata-dual-mode-css';
+    if (!document.getElementById(STYLE_ID)) {
+      const style = document.createElement('style');
+      style.id = STYLE_ID;
+      style.textContent = `
+        html.dark body { background-color: #18181A; color: #EAE7E1; }
+        html.light body, html.light .bg-canvas { background-color: #F6F5F1 !important; color: #1F242A !important; }
+        html.light .bg-sidebar, html.light .bg-sidebar\\/90 { background-color: #FFFFFF !important; }
+        html.light .bg-surface, html.light .bg-surface\\/80, html.light .bg-surface\\/95 { background-color: #FFFFFF !important; }
+        html.light .bg-canvas\\/80, html.light .bg-canvas\\/85 { background-color: rgba(246, 245, 241, 0.92) !important; }
+        html.light .bg-surface-elevated, html.light .bg-surface-elevated\\/95 { background-color: #ECEAE4 !important; }
+        html.light .hover\\:bg-surface-elevated:hover, html.light .hover\\:bg-surface-hover:hover { background-color: #E2DFD7 !important; }
+        html.light .border-border-subtle { border-color: #DFDCD4 !important; }
+        html.light .text-on-canvas, html.light .text-on-surface, html.light .text-on-sidebar, html.light .text-on-surface-elevated { color: #1F242A !important; }
+        html.light .text-on-surface-muted, html.light .placeholder\\:text-on-surface-muted::placeholder { color: #555D68 !important; }
+        html.light .hover\\:text-on-surface:hover { color: #1F242A !important; }
+        html.light .bg-primary { background-color: #1F242A !important; }
+        html.light .text-on-primary { color: #F6F5F1 !important; }
+        html.light .bg-promo-container { background-color: #FEF3C7 !important; }
+        html.light .text-promo { color: #B45309 !important; }
+        html.light .bg-promo { background-color: #C2410C !important; color: #FFFFFF !important; }
+        html.light .border-promo\\/30, html.light .border-promo\\/40, html.light .border-promo\\/50 { border-color: rgba(180, 83, 9, 0.35) !important; }
+        html.light .text-success { color: #15803D !important; }
+        html.light .bg-on-success\\/25, html.light .bg-on-success\\/40 { background-color: #DCFCE7 !important; }
+        html.light .text-error { color: #B91C1C !important; }
+        html.light .bg-on-error\\/20, html.light .bg-on-error\\/30, html.light .bg-on-error\\/40 { background-color: #FEE2E2 !important; }
+        html.light .text-warning { color: #B45309 !important; }
+        html.light .bg-gradient-to-t .text-on-surface,
+        html.light .bg-scrim\\/60.text-on-surface,
+        html.light .bg-scrim\\/75.text-on-surface,
+        html.light .bg-scrim\\/85.text-on-surface { color: #F8FAFC !important; }
+        html.light .bg-scrim\\/70.text-promo,
+        html.light .bg-scrim\\/75.text-promo,
+        html.light .bg-scrim\\/80.text-promo,
+        html.light .bg-scrim\\/85.text-promo { color: #F4A261 !important; }
+        html.light .bg-scrim\\/85.text-success { color: #4ADE80 !important; }
+        html.light .bg-scrim\\/85.text-warning { color: #FBBF24 !important; }
+        html.light .bg-scrim\\/85.text-error { color: #F87171 !important; }
+        html.light .bg-surface\\/90.text-on-surface { background-color: rgba(255, 255, 255, 0.94) !important; color: #1F242A !important; }
+        html.light input, html.light select, html.light textarea { color: #1F242A !important; }
+      `;
+      document.head.appendChild(style);
+    }
+
+    const applyTheme = (mode) => {
+      const root = document.documentElement;
+      if (mode === 'light') {
+        root.classList.remove('dark');
+        root.classList.add('light');
+      } else {
+        root.classList.remove('light');
+        root.classList.add('dark');
+      }
+      document.querySelectorAll('[data-theme-label]').forEach((el) => {
+        el.textContent = mode === 'light' ? 'Mode Gelap' : 'Mode Terang';
+      });
+      document.querySelectorAll('[data-theme-icon-sun]').forEach((el) => {
+        el.style.display = mode === 'light' ? 'none' : 'block';
+      });
+      document.querySelectorAll('[data-theme-icon-moon]').forEach((el) => {
+        el.style.display = mode === 'light' ? 'block' : 'none';
+      });
+    };
+
+    const saved = (() => {
+      try {
+        return localStorage.getItem('larisdata_theme') || localStorage.getItem('larisin_theme');
+      } catch { return null; }
+    })();
+    applyTheme(saved === 'light' ? 'light' : 'dark');
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const current = document.documentElement.classList.contains('light') ? 'light' : 'dark';
+      applyTheme(current);
+      document.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-theme-toggle]');
+        if (!btn) return;
+        const next = document.documentElement.classList.contains('light') ? 'dark' : 'light';
+        try { localStorage.setItem('larisdata_theme', next); } catch {}
+        applyTheme(next);
+      });
+    });
+  })();
+}
+
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: 'Inter', sans-serif; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(163, 160, 154, 0.25); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(163, 160, 154, 0.45); }
+    .device-bezel {
+      transition: width 200ms ease-out, height 200ms ease-out, border-radius 200ms ease-out;
+    }
+  </style>
+</head>
+<body class="bg-canvas text-on-canvas antialiased h-screen overflow-hidden flex flex-col">
+
+  <!-- TOP HEADER -->
+  <header class="h-14 border-b border-border-subtle bg-sidebar px-lg flex items-center justify-between gap-md shrink-0">
+    <div class="flex items-center gap-md min-w-0">
+      <button type="button" onclick="toggleMobileSidebar()" class="lg:hidden h-9 w-9 rounded-control bg-surface border border-border-subtle flex items-center justify-center text-on-surface hover:bg-surface-elevated" title="Daftar Halaman">
+        <span class="material-symbols-outlined text-[20px]">menu</span>
+      </button>
+      <div class="flex items-center gap-sm shrink-0">
+        <div class="w-8 h-8 rounded-control bg-promo-container border border-promo/30 flex items-center justify-center">
+          <span class="material-symbols-outlined text-promo text-[18px]">devices</span>
+        </div>
+        <div class="leading-tight">
+          <div class="flex items-center gap-xs">
+            <span class="font-headline text-body-md font-bold text-on-canvas">LarisData</span>
+            <span class="px-1.5 py-0.5 rounded-badge bg-promo-container text-promo text-label-xs font-semibold tabular-nums">70 UI</span>
+          </div>
+          <p class="text-label-xs text-on-surface-muted hidden sm:block">Index &amp; Prototipe Multi-Device</p>
+        </div>
+      </div>
+
+      <!-- VIEW MODE TABS -->
+      <div class="hidden md:inline-flex p-1 rounded-control bg-surface border border-border-subtle ml-md">
+        <button type="button" id="mode-btn-proto" onclick="setViewMode(&#39;prototype&#39;)" class="h-7 px-md rounded-badge text-label-md font-medium bg-promo-container text-promo transition-colors">Prototipe Device</button>
+        <button type="button" id="mode-btn-grid" onclick="setViewMode(&#39;grid&#39;)" class="h-7 px-md rounded-badge text-label-md font-medium text-on-surface-muted hover:text-on-surface transition-colors">Index Semua UI (70)</button>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-sm">
+      <a id="btn-open-tab" href="screens/beranda/Beranda.html" target="_blank" rel="noopener" class="h-9 px-md rounded-control bg-surface border border-border-subtle text-label-md font-medium text-on-surface hover:bg-surface-elevated inline-flex items-center gap-xs shrink-0">
+        <span class="material-symbols-outlined text-[16px]">open_in_new</span>
+        <span class="hidden sm:inline">Buka Tab Baru</span>
+      </a>
+      <button type="button" data-theme-toggle class="h-9 px-md rounded-control bg-surface border border-border-subtle text-label-md font-medium text-on-surface hover:bg-surface-elevated inline-flex items-center gap-xs shrink-0">
+        <span data-theme-icon-sun class="material-symbols-outlined text-[16px]">light_mode</span>
+        <span data-theme-icon-moon class="material-symbols-outlined text-[16px] hidden">dark_mode</span>
+        <span data-theme-label class="hidden sm:inline">Mode Terang</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN WORKSPACE -->
+  <div class="flex-1 flex min-h-0 overflow-hidden relative">
+
+    <!-- MOBILE SIDEBAR BACKDROP -->
+    <div id="mobile-backdrop" onclick="toggleMobileSidebar(false)" class="hidden lg:hidden fixed inset-0 top-14 bg-scrim/60 z-20"></div>
+
+    <!-- SIDEBAR INDEX DAFTAR 70 UI -->
+    <aside id="index-sidebar" class="w-80 h-full border-r border-border-subtle bg-sidebar flex flex-col shrink-0 z-30 lg:static fixed inset-y-14 left-0 transform -translate-x-full lg:translate-x-0 transition-transform duration-150">
+      <div class="p-md border-b border-border-subtle flex flex-col gap-sm">
+        <div class="relative">
+          <span class="material-symbols-outlined text-on-surface-muted text-[18px] absolute left-3 top-1/2 -translate-y-1/2">search</span>
+          <input id="sidebar-search" type="text" oninput="filterScreens(this.value)" placeholder="Cari dari 70 UI (cth: admin, login, produk)..." class="w-full h-9 rounded-control bg-canvas border border-border-subtle pl-9 pr-3 text-label-md text-on-surface placeholder:text-on-surface-muted focus:border-promo focus:outline-none focus-visible:ring-2 focus-visible:ring-promo">
+        </div>
+        <div id="group-pills" class="flex flex-wrap gap-1"></div>
+      </div>
+
+      <div id="screen-list" class="flex-1 overflow-y-auto p-sm flex flex-col gap-1"></div>
+
+      <div class="p-md border-t border-border-subtle flex items-center justify-between text-label-xs text-on-surface-muted">
+        <span id="sidebar-count" class="tabular-nums">70 halaman</span>
+        <span>UI lama tidak diubah</span>
+      </div>
+    </aside>
+
+    <!-- RIGHT STAGE -->
+    <main class="flex-1 flex flex-col min-w-0 bg-canvas">
+
+      <!-- PROTOTYPE TOOLBAR -->
+      <div id="proto-toolbar" class="border-b border-border-subtle bg-surface px-lg py-sm flex flex-wrap items-center justify-between gap-md">
+        <!-- Active Screen Info + Prev/Next -->
+        <div class="flex items-center gap-sm min-w-0">
+          <div class="flex items-center gap-1 shrink-0">
+            <button type="button" onclick="stepScreen(-1)" title="Halaman Sebelumnya" class="h-8 w-8 rounded-control bg-canvas border border-border-subtle flex items-center justify-center text-on-surface hover:bg-surface-elevated">
+              <span class="material-symbols-outlined text-[18px]">chevron_left</span>
+            </button>
+            <button type="button" onclick="stepScreen(1)" title="Halaman Berikutnya" class="h-8 w-8 rounded-control bg-canvas border border-border-subtle flex items-center justify-center text-on-surface hover:bg-surface-elevated">
+              <span class="material-symbols-outlined text-[18px]">chevron_right</span>
+            </button>
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-xs">
+              <h1 id="active-title" class="font-headline text-body-sm font-semibold text-on-surface truncate">Beranda — Halaman Depan</h1>
+              <span id="active-group-badge" class="px-2 py-0.5 rounded-badge bg-promo-container text-promo text-label-xs font-medium shrink-0">Utama</span>
+            </div>
+            <p id="active-path" class="text-label-xs text-on-surface-muted font-mono truncate">screens/beranda/Beranda.html</p>
+          </div>
+        </div>
+
+        <!-- Multi-Device Controls -->
+        <div class="flex flex-wrap items-center gap-sm min-w-0 max-w-full">
+          <div class="inline-flex flex-wrap p-1 rounded-control bg-canvas border border-border-subtle max-w-full" role="group" aria-label="Pilih Device">
+            <button type="button" data-device="desktop" onclick="setDevice(&#39;desktop&#39;)" class="h-7 px-sm rounded-badge text-label-xs font-medium inline-flex items-center gap-1 transition-colors">
+              <span class="material-symbols-outlined text-[14px]">desktop_windows</span>
+              <span>Desktop 1440</span>
+            </button>
+            <button type="button" data-device="laptop" onclick="setDevice(&#39;laptop&#39;)" class="h-7 px-sm rounded-badge text-label-xs font-medium inline-flex items-center gap-1 transition-colors">
+              <span class="material-symbols-outlined text-[14px]">laptop_mac</span>
+              <span>Laptop 1280</span>
+            </button>
+            <button type="button" data-device="tablet" onclick="setDevice(&#39;tablet&#39;)" class="h-7 px-sm rounded-badge text-label-xs font-medium inline-flex items-center gap-1 transition-colors">
+              <span class="material-symbols-outlined text-[14px]">tablet_mac</span>
+              <span>Tablet 768</span>
+            </button>
+            <button type="button" data-device="mobile" onclick="setDevice(&#39;mobile&#39;)" class="h-7 px-sm rounded-badge text-label-xs font-medium inline-flex items-center gap-1 transition-colors">
+              <span class="material-symbols-outlined text-[14px]">smartphone</span>
+              <span>Mobile 390</span>
+            </button>
+            <button type="button" data-device="full" onclick="setDevice(&#39;full&#39;)" class="h-7 px-sm rounded-badge text-label-xs font-medium inline-flex items-center gap-1 transition-colors">
+              <span class="material-symbols-outlined text-[14px]">fit_screen</span>
+              <span>Penuh</span>
+            </button>
+          </div>
+
+          <button type="button" id="btn-rotate" onclick="toggleOrientation()" title="Putar Orientasi (Portrait / Landscape)" class="h-8 px-sm rounded-control bg-canvas border border-border-subtle text-label-xs font-medium text-on-surface hover:bg-surface-elevated inline-flex items-center gap-1">
+            <span class="material-symbols-outlined text-[15px]">screen_rotation</span>
+            <span id="orientation-label">Portrait</span>
+          </button>
+
+          <select id="zoom-select" onchange="setZoom(this.value)" class="h-8 rounded-control bg-canvas border border-border-subtle px-sm text-label-xs text-on-surface focus:border-promo focus:outline-none focus-visible:ring-2 focus-visible:ring-promo">
+            <option value="auto">Skala: Auto Fit</option>
+            <option value="1">100%</option>
+            <option value="0.75">75%</option>
+            <option value="0.5">50%</option>
+          </select>
+
+          <button type="button" onclick="setViewMode(&#39;grid&#39;)" class="md:hidden h-8 px-sm rounded-control bg-promo-container text-promo text-label-xs font-semibold">Index 70 UI</button>
+        </div>
+      </div>
+
+      <!-- QUICK JOURNEY BAR -->
+      <div id="journey-bar" class="border-b border-border-subtle bg-sidebar/70 px-lg py-xs flex items-center gap-xs overflow-x-auto shrink-0">
+        <span class="text-label-xs font-semibold text-on-surface-muted shrink-0 mr-1">Alur Utama:</span>
+      </div>
+
+      <!-- PROTOTYPE VIEWPORT STAGE -->
+      <div id="prototype-stage" class="flex-1 overflow-auto p-lg flex flex-col items-center justify-start gap-md">
+        <div class="flex items-center gap-md text-label-xs text-on-surface-muted tabular-nums">
+          <span id="dim-readout">1280 × 800 px</span>
+          <span>·</span>
+          <span id="scale-readout">Skala 100%</span>
+        </div>
+
+        <div id="device-scale-wrapper" class="flex justify-center items-start w-full">
+          <div id="device-frame" class="device-bezel bg-surface border border-border-subtle rounded-card overflow-hidden flex flex-col">
+            <div id="device-notch" class="h-6 bg-sidebar border-b border-border-subtle px-md flex items-center justify-between text-label-xs text-on-surface-muted shrink-0">
+              <div class="flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-error/80"></span>
+                <span class="w-2 h-2 rounded-full bg-warning/80"></span>
+                <span class="w-2 h-2 rounded-full bg-success/80"></span>
+              </div>
+              <span id="bezel-url" class="font-mono text-label-xs truncate max-w-[65%]">screens/beranda/Beranda.html</span>
+              <button type="button" onclick="reloadPreview()" class="hover:text-on-surface" title="Muat Ulang">
+                <span class="material-symbols-outlined text-[14px]">refresh</span>
+              </button>
+            </div>
+            <iframe id="preview-iframe" src="screens/beranda/Beranda.html" title="Preview UI" class="w-full flex-1 bg-canvas border-0"></iframe>
+          </div>
+        </div>
+      </div>
+
+      <!-- GRID INDEX VIEW (ALL 70 SCREENS) -->
+      <div id="grid-stage" class="hidden flex-1 overflow-y-auto p-2xl">
+        <div class="max-w-[1440px] mx-auto flex flex-col gap-xl">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-md">
+            <div>
+              <h2 class="font-headline text-headline-lg text-on-canvas">Index Lengkap Semua UI (70 Halaman)</h2>
+              <p class="text-body-sm text-on-surface-muted mt-xs">Klik <strong>Buka di Prototipe</strong> untuk menguji di Desktop, Laptop, Tablet, atau Mobile, atau buka langsung di tab baru.</p>
+            </div>
+            <button type="button" onclick="setViewMode(&#39;prototype&#39;)" class="h-9 px-lg rounded-control bg-promo text-on-primary text-label-md font-semibold self-start hover:opacity-90">Kembali ke Prototipe Device</button>
+          </div>
+          <div id="grid-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-lg"></div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <script>
+    const SCREENS = [
+      // UTAMA & CANVAS AKTIF
+      { title: 'Beranda — Halaman Depan', path: 'screens/beranda/Beranda.html', group: 'utama', device: 'Responsif', journey: true },
+      { title: 'Login Secret Key', path: 'screens/login/SecretKeyLogin.html', group: 'utama', device: 'Responsif', journey: true },
+      { title: 'Konten Trending (Desktop)', path: 'screens/jelajahi-desktop/JelajahiDesktop.html', group: 'utama', device: 'Desktop', journey: true },
+      { title: 'Konten Trending (Mobile)', path: 'screens/jelajahi-mobile/JelajahiMobile.html', group: 'utama', device: 'Mobile' },
+      { title: 'Produk Trending', path: 'screens/produk-trending/ProdukTrending.html', group: 'utama', device: 'Desktop', journey: true },
+      { title: 'Keyword Volume', path: 'screens/keyword-volume/KeywordVolume.html', group: 'utama', device: 'Desktop', journey: true },
+      { title: 'Keyword per Produk', path: 'screens/keyword-per-produk/KeywordPerProduk.html', group: 'utama', device: 'Desktop', journey: true },
+      { title: 'Produk View (Analitik Produk)', path: 'screens/produk-view/ProdukView.html', group: 'utama', device: 'Desktop' },
+      { title: 'TikTok Tools', path: 'screens/tiktok-tools/TikTokTools.html', group: 'utama', device: 'Desktop' },
+      { title: 'Request Data & Layanan', path: 'screens/request-produk/RequestProduk.html', group: 'utama', device: 'Desktop', journey: true },
+      { title: 'Koleksi Tersimpan', path: 'screens/koleksi-tersimpan/KoleksiTersimpan.html', group: 'utama', device: 'Desktop', journey: true },
+      { title: 'Riwayat Riset', path: 'screens/riwayat/Riwayat.html', group: 'utama', device: 'Desktop', journey: true },
+      { title: 'Admin Studio & JSON Manager', path: 'screens/admin-dashboard/AdminDashboard.html', group: 'utama', device: 'Desktop', journey: true },
+
+      // RISET & ANALITIK USER
+      { title: 'Dashboard Ringkasan', path: 'screens/dashboard/Dashboard.html', group: 'riset', device: 'Desktop' },
+      { title: 'Analytics Overview', path: 'screens/analytics/Analytics.html', group: 'riset', device: 'Desktop' },
+      { title: 'Creator Research', path: 'screens/creator-research/CreatorResearch.html', group: 'riset', device: 'Desktop' },
+      { title: 'Shop Research', path: 'screens/shop-research/ShopResearch.html', group: 'riset', device: 'Desktop' },
+      { title: 'Kategori Produk', path: 'screens/kategori-produk/KategoriProduk.html', group: 'riset', device: 'Desktop' },
+      { title: 'Komisi Penjualan', path: 'screens/komisi-penjualan/KomisiPenjualan.html', group: 'riset', device: 'Desktop' },
+      { title: 'Product Detail', path: 'screens/product-detail/ProductDetail.html', group: 'riset', device: 'Desktop' },
+      { title: 'Product Explorer', path: 'screens/product-explorer/ProductExplorer.html', group: 'riset', device: 'Desktop' },
+      { title: 'Showcase Produk', path: 'screens/showcase-produk/ShowcaseProduk.html', group: 'riset', device: 'Desktop' },
+      { title: 'Keyword Volume Trending', path: 'screens/keyword-volume-trending/KeywordVolumeTrending.html', group: 'riset', device: 'Desktop' },
+      { title: 'Produk Tersimpan', path: 'screens/produk-tersimpan/ProdukTersimpan.html', group: 'riset', device: 'Desktop' },
+      { title: 'Video Tersimpan', path: 'screens/video-tersimpan/VideoTersimpan.html', group: 'riset', device: 'Desktop' },
+      { title: 'Request Data', path: 'screens/request-data/RequestData.html', group: 'riset', device: 'Desktop' },
+      { title: 'Riwayat Request', path: 'screens/riwayat-request/RiwayatRequest.html', group: 'riset', device: 'Desktop' },
+      { title: 'Performa Konten', path: 'screens/performa-konten/PerformaKonten.html', group: 'riset', device: 'Desktop' },
+
+      // KONTEN, AKUN & PENGATURAN
+      { title: 'Akun Toko', path: 'screens/akun-toko/AkunToko.html', group: 'konten', device: 'Desktop' },
+      { title: 'Manajemen Konten', path: 'screens/manajemen-konten/ManajemenKonten.html', group: 'konten', device: 'Desktop' },
+      { title: 'Kalender Konten', path: 'screens/kalender-konten/KalenderKonten.html', group: 'konten', device: 'Desktop' },
+      { title: 'Publishing', path: 'screens/publishing/Publishing.html', group: 'konten', device: 'Desktop' },
+      { title: 'Batch Publishing', path: 'screens/batch-publishing/BatchPublishing.html', group: 'konten', device: 'Desktop' },
+      { title: 'Pengaturan', path: 'screens/pengaturan/Pengaturan.html', group: 'konten', device: 'Desktop' },
+      { title: 'Bantuan', path: 'screens/bantuan/Bantuan.html', group: 'konten', device: 'Desktop' },
+
+      // AUTENTIKASI & STATUS AKSES
+      { title: 'Google Login (Desktop)', path: 'screens/login/GoogleLogin.html', group: 'login', device: 'Desktop' },
+      { title: 'Google Login (Mobile)', path: 'screens/login/GoogleLoginMobile.html', group: 'login', device: 'Mobile' },
+      { title: 'Google Handoff', path: 'screens/login/GoogleHandoff.html', group: 'login', device: 'Responsif' },
+      { title: 'Access Verification', path: 'screens/login/AccessVerification.html', group: 'login', device: 'Responsif' },
+      { title: 'Access Denied', path: 'screens/login/AccessDenied.html', group: 'login', device: 'Responsif' },
+      { title: 'Account Suspended', path: 'screens/login/AccountSuspended.html', group: 'login', device: 'Responsif' },
+      { title: 'Membership Expired', path: 'screens/login/MembershipExpired.html', group: 'login', device: 'Responsif' },
+      { title: 'Membership Not Active', path: 'screens/login/MembershipNotActive.html', group: 'login', device: 'Responsif' },
+      { title: 'Auth Cancelled', path: 'screens/login/AuthCancelled.html', group: 'login', device: 'Responsif' },
+      { title: 'Auth Error', path: 'screens/login/AuthError.html', group: 'login', device: 'Responsif' },
+      { title: 'Network Error', path: 'screens/login/NetworkError.html', group: 'login', device: 'Responsif' },
+      { title: 'Session Expired', path: 'screens/login/SessionExpired.html', group: 'login', device: 'Responsif' },
+      { title: 'Too Many Attempts', path: 'screens/login/TooManyAttempts.html', group: 'login', device: 'Responsif' },
+      { title: 'Privacy Policy', path: 'screens/login/PrivacyPolicy.html', group: 'login', device: 'Responsif' },
+      { title: 'Terms & Conditions', path: 'screens/login/TermsConditions.html', group: 'login', device: 'Responsif' },
+
+      // ADMIN CMS & MODUL LAINNYA
+      { title: 'Admin Dashboard CMS', path: 'screens/admin-dashboard-cms/AdminDashboardCms.html', group: 'admin', device: 'Desktop' },
+      { title: 'Admin Analytics CMS', path: 'screens/admin-analytics-cms/AdminAnalyticsCms.html', group: 'admin', device: 'Desktop' },
+      { title: 'Admin Announcements', path: 'screens/admin-announcements/AdminAnnouncements.html', group: 'admin', device: 'Desktop' },
+      { title: 'Admin Audit Settings', path: 'screens/admin-audit-settings/AdminAuditSettings.html', group: 'admin', device: 'Desktop' },
+      { title: 'Admin Categories', path: 'screens/admin-categories/AdminCategories.html', group: 'admin', device: 'Desktop' },
+      { title: 'Admin Category Coverage', path: 'screens/admin-category-coverage/AdminCategoryCoverage.html', group: 'admin', device: 'Desktop' },
+      { title: 'Admin Creators & Shops', path: 'screens/admin-creators-shops/AdminCreatorsShops.html', group: 'admin', device: 'Desktop' },
+      { title: 'Admin Extensions', path: 'screens/admin-extensions/AdminExtensions.html', group: 'admin', device: 'Desktop' },
+      { title: 'Admin Features', path: 'screens/admin-features/AdminFeatures.html', group: 'admin', device: 'Desktop' },
+      { title: 'Admin Help & Bugs', path: 'screens/admin-help-bugs/AdminHelpBugs.html', group: 'admin', device: 'Desktop' },
+      { title: 'Admin Import', path: 'screens/admin-import/AdminImport.html', group: 'admin', device: 'Desktop' },
+      { title: 'Admin Keyword per Produk', path: 'screens/admin-keyword-per-produk/AdminKeywordPerProduk.html', group: 'admin', device: 'Desktop' },
+      { title: 'Admin Keyword Volume', path: 'screens/admin-keyword-volume/AdminKeywordVolume.html', group: 'admin', device: 'Desktop' },
+      { title: 'Admin Media', path: 'screens/admin-media/AdminMedia.html', group: 'admin', device: 'Desktop' },
+      { title: 'Admin Products', path: 'screens/admin-products/AdminProducts.html', group: 'admin', device: 'Desktop' },
+      { title: 'Admin Produk View', path: 'screens/admin-produk-view/AdminProdukView.html', group: 'admin', device: 'Desktop' },
+      { title: 'Admin Request Detail', path: 'screens/admin-request-detail/AdminRequestDetail.html', group: 'admin', device: 'Desktop' },
+      { title: 'Admin Requests', path: 'screens/admin-requests/AdminRequests.html', group: 'admin', device: 'Desktop' },
+      { title: 'Admin Users', path: 'screens/admin-users/AdminUsers.html', group: 'admin', device: 'Desktop' },
+      { title: 'Admin Videos', path: 'screens/admin-videos/AdminVideos.html', group: 'admin', device: 'Desktop' }
+    ];
+
+    const GROUPS = [
+      { id: 'all', label: 'Semua' },
+      { id: 'utama', label: 'Utama' },
+      { id: 'riset', label: 'Riset User' },
+      { id: 'konten', label: 'Konten & Akun' },
+      { id: 'login', label: 'Login & Status' },
+      { id: 'admin', label: 'Admin CMS' }
+    ];
+
+    const DEVICE_SPECS = {
+      desktop: { w: 1440, h: 900, rotatable: false },
+      laptop:  { w: 1280, h: 800, rotatable: false },
+      tablet:  { w: 768,  h: 1024, rotatable: true },
+      mobile:  { w: 390,  h: 844, rotatable: true },
+      full:    { w: null, h: null, rotatable: false }
+    };
+
+    let state = {
+      activeIndex: 0,
+      group: 'all',
+      search: '',
+      device: 'laptop',
+      landscape: false,
+      zoom: 'auto',
+      viewMode: 'prototype' // 'prototype' | 'grid'
+    };
+
+    function getFilteredScreens() {
+      const q = state.search.trim().toLowerCase();
+      return SCREENS.map((s, idx) => ({ ...s, idx })).filter(s => {
+        const matchGroup = state.group === 'all' || s.group === state.group;
+        const matchSearch = !q || s.title.toLowerCase().includes(q) || s.path.toLowerCase().includes(q);
+        return matchGroup && matchSearch;
+      });
+    }
+
+    function renderGroupPills() {
+      const el = document.getElementById('group-pills');
+      el.innerHTML = GROUPS.map(g => {
+        const count = g.id === 'all' ? SCREENS.length : SCREENS.filter(s => s.group === g.id).length;
+        const active = state.group === g.id;
+        return `
+          <button type="button" onclick="setGroup('${g.id}')" class="px-2 py-1 rounded-badge text-label-xs font-medium transition-colors ${active ? 'bg-promo-container text-promo' : 'bg-surface text-on-surface-muted hover:text-on-surface'}">
+            ${g.label} <span class="tabular-nums">(${count})</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderSidebarList() {
+      const list = getFilteredScreens();
+      const el = document.getElementById('screen-list');
+      document.getElementById('sidebar-count').textContent = `${list.length} dari ${SCREENS.length} halaman`;
+      if (!list.length) {
+        el.innerHTML = `<div class="p-lg text-center text-label-md text-on-surface-muted">Tidak ada UI yang cocok.</div>`;
+        return;
+      }
+      el.innerHTML = list.map(s => {
+        const active = s.idx === state.activeIndex;
+        return `
+          <button type="button" onclick="selectScreen(${s.idx})" class="w-full text-left px-md py-sm rounded-control border transition-colors flex items-center justify-between gap-sm ${active ? 'bg-promo-container/70 border-promo/40 text-promo' : 'bg-transparent border-transparent hover:bg-surface text-on-surface'}">
+            <div class="min-w-0">
+              <div class="text-body-sm font-medium truncate">${s.title}</div>
+              <div class="text-label-xs opacity-70 font-mono truncate">${s.path.replace('screens/', '')}</div>
+            </div>
+            <span class="px-1.5 py-0.5 rounded-badge text-label-xs shrink-0 ${s.device === 'Mobile' ? 'bg-info/15 text-info' : (s.device === 'Responsif' ? 'bg-success/15 text-success' : 'bg-surface-elevated text-on-surface-muted')}">${s.device}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderJourneyBar() {
+      const el = document.getElementById('journey-bar');
+      const items = SCREENS.map((s, idx) => ({ ...s, idx })).filter(s => s.journey);
+      el.innerHTML = `<span class="text-label-xs font-semibold text-on-surface-muted shrink-0 mr-1">Alur Utama:</span>` +
+        items.map((s, i) => {
+          const active = s.idx === state.activeIndex;
+          return `
+            <button type="button" onclick="selectScreen(${s.idx})" class="px-sm py-1 rounded-badge text-label-xs font-medium shrink-0 transition-colors ${active ? 'bg-promo text-on-primary' : 'bg-surface border border-border-subtle text-on-surface hover:bg-surface-elevated'}">${i + 1}. ${s.title.split(' — ')[0]}</button>
+          `;
+        }).join('');
+    }
+
+    function renderGridView() {
+      const list = getFilteredScreens();
+      const el = document.getElementById('grid-cards');
+      el.innerHTML = list.map(s => {
+        const groupLabel = GROUPS.find(g => g.id === s.group)?.label || s.group;
+        return `
+          <div class="bg-surface border border-border-subtle rounded-card p-lg flex flex-col justify-between gap-md hover:border-promo/50 transition-colors">
+            <div>
+              <div class="flex items-center justify-between gap-xs mb-xs">
+                <span class="px-2 py-0.5 rounded-badge bg-promo-container text-promo text-label-xs font-medium">${groupLabel}</span>
+                <span class="text-label-xs text-on-surface-muted">${s.device}</span>
+              </div>
+              <h3 class="font-headline text-body-md font-semibold text-on-surface">${s.title}</h3>
+              <p class="text-label-xs text-on-surface-muted font-mono mt-xs break-all">${s.path}</p>
+            </div>
+            <div class="flex items-center gap-xs pt-sm border-t border-border-subtle">
+              <button type="button" onclick="selectScreen(${s.idx}, true)" class="flex-1 h-8 px-sm rounded-control bg-promo text-on-primary text-label-xs font-semibold hover:opacity-90">Buka di Prototipe</button>
+              <a href="${s.path}" target="_blank" rel="noopener" class="h-8 px-sm rounded-control bg-canvas border border-border-subtle text-label-xs text-on-surface hover:bg-surface-elevated inline-flex items-center justify-center">Tab Baru</a>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function updateDeviceStage() {
+      const spec = DEVICE_SPECS[state.device];
+      const frame = document.getElementById('device-frame');
+      const wrapper = document.getElementById('device-scale-wrapper');
+      const stage = document.getElementById('prototype-stage');
+      const btnRotate = document.getElementById('btn-rotate');
+      const oriLabel = document.getElementById('orientation-label');
+
+      document.querySelectorAll('[data-device]').forEach(btn => {
+        const isAct = btn.getAttribute('data-device') === state.device;
+        btn.className = `h-7 px-sm rounded-badge text-label-xs font-medium inline-flex items-center gap-1 transition-colors ${isAct ? 'bg-promo-container text-promo' : 'text-on-surface-muted hover:text-on-surface'}`;
+      });
+
+      btnRotate.disabled = !spec.rotatable;
+      btnRotate.classList.toggle('opacity-40', !spec.rotatable);
+      btnRotate.classList.toggle('cursor-not-allowed', !spec.rotatable);
+      oriLabel.textContent = spec.rotatable && state.landscape ? 'Landscape' : 'Portrait';
+
+      if (state.device === 'full') {
+        frame.style.width = '100%';
+        frame.style.height = Math.max(600, stage.clientHeight - 76) + 'px';
+        frame.style.transform = 'none';
+        wrapper.style.height = 'auto';
+        document.getElementById('dim-readout').textContent = 'Responsif Penuh (100%)';
+        document.getElementById('scale-readout').textContent = 'Skala 100%';
+        return;
+      }
+
+      const w = spec.rotatable && state.landscape ? spec.h : spec.w;
+      const h = spec.rotatable && state.landscape ? spec.w : spec.h;
+      const availW = Math.max(320, stage.clientWidth - 48);
+      let scale = state.zoom === 'auto' ? Math.min(1, availW / w) : Number(state.zoom);
+      scale = Math.max(0.25, Math.min(1, scale));
+
+      frame.style.width = w + 'px';
+      frame.style.height = h + 'px';
+      frame.style.transformOrigin = 'top center';
+      frame.style.transform = scale < 1 ? `scale(${scale})` : 'none';
+      wrapper.style.height = Math.round(h * scale) + 'px';
+
+      document.getElementById('dim-readout').textContent = `${w} × ${h} px`;
+      document.getElementById('scale-readout').textContent = `Skala ${Math.round(scale * 100)}%`;
+    }
+
+    function selectScreen(index, switchToProto) {
+      if (index < 0 || index >= SCREENS.length) return;
+      state.activeIndex = index;
+      const s = SCREENS[index];
+
+      // Auto-suggest mobile device if user picks a mobile-specific screen
+      if (s.device === 'Mobile' && state.device !== 'mobile') {
+        state.device = 'mobile';
+        state.landscape = false;
+      } else if (s.device === 'Desktop' && state.device === 'mobile') {
+        state.device = 'laptop';
+      }
+
+      document.getElementById('active-title').textContent = s.title;
+      document.getElementById('active-group-badge').textContent = GROUPS.find(g => g.id === s.group)?.label || s.group;
+      document.getElementById('active-path').textContent = s.path;
+      document.getElementById('bezel-url').textContent = s.path;
+      document.getElementById('btn-open-tab').href = s.path;
+      document.getElementById('preview-iframe').src = s.path;
+
+      if (switchToProto) setViewMode('prototype');
+      renderSidebarList();
+      renderJourneyBar();
+      updateDeviceStage();
+
+      // Close mobile drawer on selection
+      if (window.innerWidth < 1024) {
+        document.getElementById('index-sidebar').classList.add('-translate-x-full');
+      }
+    }
+
+    function stepScreen(delta) {
+      const next = (state.activeIndex + delta + SCREENS.length) % SCREENS.length;
+      selectScreen(next);
+    }
+
+    function setGroup(groupId) {
+      state.group = groupId;
+      renderGroupPills();
+      renderSidebarList();
+      if (state.viewMode === 'grid') renderGridView();
+    }
+
+    function filterScreens(val) {
+      state.search = val;
+      renderSidebarList();
+      if (state.viewMode === 'grid') renderGridView();
+    }
+
+    function setDevice(dev) {
+      state.device = dev;
+      if (!DEVICE_SPECS[dev].rotatable) state.landscape = false;
+      updateDeviceStage();
+    }
+
+    function toggleOrientation() {
+      if (!DEVICE_SPECS[state.device].rotatable) return;
+      state.landscape = !state.landscape;
+      updateDeviceStage();
+    }
+
+    function setZoom(val) {
+      state.zoom = val;
+      updateDeviceStage();
+    }
+
+    function setViewMode(mode) {
+      state.viewMode = mode;
+      const isGrid = mode === 'grid';
+      document.getElementById('prototype-stage').classList.toggle('hidden', isGrid);
+      document.getElementById('proto-toolbar').classList.toggle('hidden', isGrid);
+      document.getElementById('journey-bar').classList.toggle('hidden', isGrid);
+      document.getElementById('grid-stage').classList.toggle('hidden', !isGrid);
+
+      const btnP = document.getElementById('mode-btn-proto');
+      const btnG = document.getElementById('mode-btn-grid');
+      if (btnP && btnG) {
+        btnP.className = `h-7 px-md rounded-badge text-label-md font-medium transition-colors ${!isGrid ? 'bg-promo-container text-promo' : 'text-on-surface-muted hover:text-on-surface'}`;
+        btnG.className = `h-7 px-md rounded-badge text-label-md font-medium transition-colors ${isGrid ? 'bg-promo-container text-promo' : 'text-on-surface-muted hover:text-on-surface'}`;
+      }
+      if (isGrid) renderGridView();
+      else updateDeviceStage();
+    }
+
+    function reloadPreview() {
+      const iframe = document.getElementById('preview-iframe');
+      iframe.src = SCREENS[state.activeIndex].path;
+    }
+
+    function toggleMobileSidebar(forceOpen) {
+      const sb = document.getElementById('index-sidebar');
+      const bd = document.getElementById('mobile-backdrop');
+      const willOpen = typeof forceOpen === 'boolean' ? forceOpen : sb.classList.contains('-translate-x-full');
+      sb.classList.toggle('-translate-x-full', !willOpen);
+      if (bd) bd.classList.toggle('hidden', !willOpen);
+    }
+
+    function syncIframeTheme() {
+      try {
+        const iframe = document.getElementById('preview-iframe');
+        const doc = iframe?.contentDocument;
+        if (!doc) return;
+        const isLight = document.documentElement.classList.contains('light');
+        doc.documentElement.classList.toggle('light', isLight);
+        doc.documentElement.classList.toggle('dark', !isLight);
+      } catch {}
+    }
+
+    document.getElementById('preview-iframe').addEventListener('load', syncIframeTheme);
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('[data-theme-toggle]')) {
+        setTimeout(syncIframeTheme, 20);
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      if (state.viewMode === 'prototype') updateDeviceStage();
+    });
+
+    // Init
+    renderGroupPills();
+    renderSidebarList();
+    renderJourneyBar();
+    updateDeviceStage();
+  </script>
+
+
+</body></html>

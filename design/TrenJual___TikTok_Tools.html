@@ -1,0 +1,1235 @@
+<!DOCTYPE html><html lang="id" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LarisData — TikTok &amp; TikTok Shop Studio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="7abf474d916b0189===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'canvas': '#18181A',
+        'on-canvas': '#EAE7E1',
+        'sidebar': '#141416',
+        'on-sidebar': '#EAE7E1',
+        'surface': '#202023',
+        'on-surface': '#EAE7E1',
+        'on-surface-muted': '#A3A09A',
+        'surface-elevated': '#28282C',
+        'on-surface-elevated': '#EAE7E1',
+        'surface-hover': '#313136',
+        'border-subtle': '#2E2E33',
+        'primary': '#EAE7E1',
+        'on-primary': '#18181A',
+        'promo': '#F4A261',
+        'promo-container': '#362518',
+        'on-promo-container': '#F4A261',
+        'scrim': '#000000',
+        'success': '#4ADE80',
+        'on-success': '#052E16',
+        'error': '#F87171',
+        'on-error': '#450A0A',
+        'warning': '#FBBF24',
+        'on-warning': '#451A03',
+        'info': '#60A5FA',
+        'on-info': '#082F49',
+      },
+      borderRadius: {
+        'badge': '6px',
+        'control': '8px',
+        'card': '10px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'metric': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+        'metric-val': ['13px', { lineHeight: '18px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', fontWeight: '400' }],
+        'label-xs': ['10px', { lineHeight: '14px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'interactive': '150ms',
+        'preview-delay': '150ms',
+      },
+      transitionDelay: {
+        'interactive': '0ms',
+        'preview-delay': '300ms',
+      },
+      transitionTimingFunction: {
+        'interactive': 'ease-out',
+        'preview-delay': 'ease-out',
+      },
+    },
+  },
+};
+
+if (typeof document !== 'undefined') {
+  (function initLarisDataTheme() {
+    const STYLE_ID = 'larisdata-dual-mode-css';
+    if (!document.getElementById(STYLE_ID)) {
+      const style = document.createElement('style');
+      style.id = STYLE_ID;
+      style.textContent = `
+        html.dark body { background-color: #18181A; color: #EAE7E1; }
+        html.light body, html.light .bg-canvas { background-color: #F6F5F1 !important; color: #1F242A !important; }
+        html.light .bg-sidebar, html.light .bg-sidebar\\/90 { background-color: #FFFFFF !important; }
+        html.light .bg-surface, html.light .bg-surface\\/80, html.light .bg-surface\\/95 { background-color: #FFFFFF !important; }
+        html.light .bg-canvas\\/80, html.light .bg-canvas\\/85 { background-color: rgba(246, 245, 241, 0.92) !important; }
+        html.light .bg-surface-elevated, html.light .bg-surface-elevated\\/95 { background-color: #ECEAE4 !important; }
+        html.light .hover\\:bg-surface-elevated:hover, html.light .hover\\:bg-surface-hover:hover { background-color: #E2DFD7 !important; }
+        html.light .border-border-subtle { border-color: #DFDCD4 !important; }
+        html.light .text-on-canvas, html.light .text-on-surface, html.light .text-on-sidebar, html.light .text-on-surface-elevated { color: #1F242A !important; }
+        html.light .text-on-surface-muted, html.light .placeholder\\:text-on-surface-muted::placeholder { color: #555D68 !important; }
+        html.light .hover\\:text-on-surface:hover { color: #1F242A !important; }
+        html.light .bg-primary { background-color: #1F242A !important; }
+        html.light .text-on-primary { color: #F6F5F1 !important; }
+        html.light .bg-promo-container { background-color: #FEF3C7 !important; }
+        html.light .text-promo { color: #B45309 !important; }
+        html.light .bg-promo { background-color: #C2410C !important; color: #FFFFFF !important; }
+        html.light .border-promo\\/30, html.light .border-promo\\/40, html.light .border-promo\\/50 { border-color: rgba(180, 83, 9, 0.35) !important; }
+        html.light .text-success { color: #15803D !important; }
+        html.light .bg-on-success\\/25, html.light .bg-on-success\\/40 { background-color: #DCFCE7 !important; }
+        html.light .text-error { color: #B91C1C !important; }
+        html.light .bg-on-error\\/20, html.light .bg-on-error\\/30, html.light .bg-on-error\\/40 { background-color: #FEE2E2 !important; }
+        html.light .text-warning { color: #B45309 !important; }
+        html.light .bg-gradient-to-t .text-on-surface,
+        html.light .bg-scrim\\/60.text-on-surface,
+        html.light .bg-scrim\\/75.text-on-surface,
+        html.light .bg-scrim\\/85.text-on-surface { color: #F8FAFC !important; }
+        html.light .bg-scrim\\/70.text-promo,
+        html.light .bg-scrim\\/75.text-promo,
+        html.light .bg-scrim\\/80.text-promo,
+        html.light .bg-scrim\\/85.text-promo { color: #F4A261 !important; }
+        html.light .bg-scrim\\/85.text-success { color: #4ADE80 !important; }
+        html.light .bg-scrim\\/85.text-warning { color: #FBBF24 !important; }
+        html.light .bg-scrim\\/85.text-error { color: #F87171 !important; }
+        html.light .bg-surface\\/90.text-on-surface { background-color: rgba(255, 255, 255, 0.94) !important; color: #1F242A !important; }
+        html.light input, html.light select, html.light textarea { color: #1F242A !important; }
+      `;
+      document.head.appendChild(style);
+    }
+
+    const applyTheme = (mode) => {
+      const root = document.documentElement;
+      if (mode === 'light') {
+        root.classList.remove('dark');
+        root.classList.add('light');
+      } else {
+        root.classList.remove('light');
+        root.classList.add('dark');
+      }
+      document.querySelectorAll('[data-theme-label]').forEach((el) => {
+        el.textContent = mode === 'light' ? 'Mode Gelap' : 'Mode Terang';
+      });
+      document.querySelectorAll('[data-theme-icon-sun]').forEach((el) => {
+        el.style.display = mode === 'light' ? 'none' : 'block';
+      });
+      document.querySelectorAll('[data-theme-icon-moon]').forEach((el) => {
+        el.style.display = mode === 'light' ? 'block' : 'none';
+      });
+    };
+
+    const saved = (() => {
+      try {
+        return localStorage.getItem('larisdata_theme') || localStorage.getItem('larisin_theme');
+      } catch { return null; }
+    })();
+    applyTheme(saved === 'light' ? 'light' : 'dark');
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const current = document.documentElement.classList.contains('light') ? 'light' : 'dark';
+      applyTheme(current);
+      document.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-theme-toggle]');
+        if (!btn) return;
+        const next = document.documentElement.classList.contains('light') ? 'dark' : 'light';
+        try { localStorage.setItem('larisdata_theme', next); } catch {}
+        applyTheme(next);
+      });
+    });
+  })();
+}
+
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    * { scrollbar-width: thin; scrollbar-color: #2E2E2E #1A1A1A; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-canvas text-on-canvas font-body min-h-screen antialiased selection:bg-promo-container selection:text-promo">
+  <div class="min-h-screen flex bg-canvas text-on-canvas">
+    <!-- Sidebar (Shared Shell) -->
+    <aside id="app-sidebar" class="w-[236px] bg-sidebar border-r border-border-subtle min-h-screen shrink-0 hidden lg:flex flex-col sticky top-0 h-screen">
+      <div class="h-14 px-lg flex items-center justify-between border-b border-border-subtle shrink-0">
+        <a href="../jelajahi-desktop/JelajahiDesktop.html" class="inline-flex items-center gap-sm text-on-sidebar min-w-0">
+          <svg class="w-7 h-7 shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="8" class="fill-promo-container"></rect><rect x="0.5" y="0.5" width="31" height="31" rx="7.5" class="stroke-promo/40"></rect><path d="M9 21V15M14 21V11M19 21V13M23 9L18 14L14 11L9 16" class="stroke-promo" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="23" cy="9" r="2" class="fill-promo"></circle></svg>
+          <span class="font-headline text-headline-sm tracking-tight truncate">Laris<span class="text-promo">Data</span></span>
+        </a>
+        <span class="w-7 h-7 rounded-control border border-border-subtle bg-surface flex items-center justify-center text-on-surface-muted"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M9 3v18"></path></svg></span>
+      </div>
+      <nav aria-label="Navigasi Tools" class="flex-1 overflow-y-auto px-sm py-md flex flex-col gap-md text-label-md">
+        <div class="flex flex-col gap-xs">
+          <span class="px-sm py-xs text-label-xs uppercase tracking-wider text-on-surface-muted">MAIN MENU</span>
+          <a href="../jelajahi-desktop/JelajahiDesktop.html" class="flex items-center gap-sm min-h-9 px-sm rounded-control text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+            <span class="truncate">Beranda</span>
+          </a>
+        </div>
+        <div class="flex flex-col gap-xs">
+          <span class="px-sm py-xs text-label-xs uppercase tracking-wider text-on-surface-muted">RESEARCH TOOLS</span>
+          <a href="../jelajahi-desktop/JelajahiDesktop.html" class="flex items-center gap-sm min-h-9 px-sm rounded-control text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg>
+            <span class="truncate">Konten Trending</span>
+          </a>
+          <a href="../produk-trending/ProdukTrending.html" class="flex items-center gap-sm min-h-9 px-sm rounded-control text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path><path d="M3 6h18"></path></svg>
+            <span class="truncate">Produk Trending</span>
+          </a>
+          <a href="../keyword-volume/KeywordVolume.html" class="flex items-center gap-sm min-h-9 px-sm rounded-control text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3v18h18"></path><path d="M18 17V9"></path><path d="M13 17V5"></path><path d="M8 17v-3"></path></svg>
+            <span class="truncate">Keyword Volume</span>
+          </a>
+          <a href="../keyword-per-produk/KeywordPerProduk.html" class="flex items-center gap-sm min-h-9 px-sm rounded-control text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="4"></circle></svg>
+            <span class="truncate">Keyword per Produk</span>
+          </a>
+          <a href="../produk-view/ProdukView.html" class="flex items-center gap-sm min-h-9 px-sm rounded-control text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7V5a2 2 0 0 1 2-2h2"></path><path d="M17 3h2a2 2 0 0 1 2 2v2"></path><path d="M21 17v2a2 2 0 0 1-2 2h-2"></path><path d="M7 21H5a2 2 0 0 1-2-2v-2"></path><circle cx="12" cy="12" r="3"></circle></svg>
+            <span class="truncate">Produk View</span>
+          </a>
+          <a href="../tiktok-tools/TikTokTools.html" aria-current="page" class="flex items-center gap-sm min-h-9 px-sm rounded-control bg-promo-container text-promo border border-promo/30 font-medium">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
+            <span class="truncate">TikTok Tools</span>
+          </a>
+          <a href="../request-produk/RequestProduk.html" class="flex items-center gap-sm min-h-9 px-sm rounded-control text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M12 18v-6"></path><path d="M9 15h6"></path></svg>
+            <span class="truncate">Request Layanan</span>
+          </a>
+        </div>
+        <div class="flex flex-col gap-xs">
+          <span class="px-sm py-xs text-label-xs uppercase tracking-wider text-on-surface-muted">WORKSPACE</span>
+          <a href="../produk-view/ProdukView.html#recent" class="flex items-center gap-sm min-h-9 px-sm rounded-control text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"></path></svg>
+            <span class="truncate">Koleksi Tersimpan</span>
+          </a>
+          <a href="../request-produk/RequestProduk.html#history" class="flex items-center gap-sm min-h-9 px-sm rounded-control text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+            <span class="truncate">Riwayat</span>
+          </a>
+        </div>
+      </nav>
+      <div class="p-sm border-t border-border-subtle flex flex-col gap-sm shrink-0">
+        <div class="p-sm rounded-control bg-surface border border-border-subtle">
+          <div class="flex items-center justify-between gap-xs">
+            <span class="text-label-sm font-semibold text-on-surface truncate">LarisData User</span>
+            <span class="px-1.5 py-0.5 rounded-badge bg-promo-container text-promo text-[10px] font-semibold">MEMBER</span>
+          </div>
+          <p class="text-label-xs text-on-surface-muted mt-1">Sisa akses: 30 hari</p>
+        </div>
+        <div class="flex items-center justify-between px-xs text-label-xs text-on-surface-muted">
+          <span>ID · IDR</span>
+          <span>Keluar</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div id="app" class="flex-1 min-w-0 flex flex-col min-h-screen">
+      <header class="sticky top-0 z-30 bg-canvas border-b border-border-subtle px-lg sm:px-2xl h-14 flex items-center justify-between gap-md">
+        <div class="flex items-center gap-sm text-label-md text-on-surface-muted">
+          <span class="lg:hidden inline-flex items-center gap-xs text-on-canvas font-semibold"><svg class="w-6 h-6 shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="8" class="fill-promo-container"></rect><rect x="0.5" y="0.5" width="31" height="31" rx="7.5" class="stroke-promo/40"></rect><path d="M9 21V15M14 21V11M19 21V13M23 9L18 14L14 11L9 16" class="stroke-promo" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="23" cy="9" r="2" class="fill-promo"></circle></svg>Laris<span class="text-promo">Data</span></span>
+          <span class="hidden lg:inline">Research Tools</span>
+          <span class="hidden lg:inline">/</span>
+          <span class="hidden lg:inline text-on-surface font-medium">TikTok Tools</span>
+        </div>
+        <div class="flex items-center gap-sm">
+          <button type="button" data-theme-toggle aria-label="Ganti mode warna" class="inline-flex items-center gap-xs h-9 px-md rounded-control bg-surface-elevated text-on-surface border border-border-subtle hover:bg-surface-hover text-label-xs font-medium shrink-0">
+            <svg data-theme-icon-sun class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>
+            <svg data-theme-icon-moon class="w-3.5 h-3.5" style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
+            <span data-theme-label class="hidden sm:inline">Mode Terang</span>
+          </button>
+          <button id="btn-reset-studio" type="button" class="px-md py-1.5 rounded-control bg-surface border border-border-subtle text-label-xs text-on-surface-muted hover:text-on-surface hover:border-promo/40 transition-colors">
+            Reset / Cari Video Baru
+          </button>
+        </div>
+      </header>
+
+      <!-- Mobile Horizontal Nav -->
+      <div class="lg:hidden border-b border-border-subtle bg-sidebar px-lg py-sm overflow-x-auto">
+        <div class="flex items-center gap-xs w-max text-label-sm">
+          <a href="../jelajahi-desktop/JelajahiDesktop.html" class="px-md py-1.5 rounded-control text-on-surface-muted hover:text-on-surface whitespace-nowrap">Konten Trending</a>
+          <a href="../produk-trending/ProdukTrending.html" class="px-md py-1.5 rounded-control text-on-surface-muted hover:text-on-surface whitespace-nowrap">Produk Trending</a>
+          <a href="../keyword-volume/KeywordVolume.html" class="px-md py-1.5 rounded-control text-on-surface-muted hover:text-on-surface whitespace-nowrap">Keyword Volume</a>
+          <a href="../keyword-per-produk/KeywordPerProduk.html" class="px-md py-1.5 rounded-control text-on-surface-muted hover:text-on-surface whitespace-nowrap">Keyword per Produk</a>
+          <a href="../produk-view/ProdukView.html" class="px-md py-1.5 rounded-control text-on-surface-muted hover:text-on-surface whitespace-nowrap">Produk View</a>
+          <a href="../tiktok-tools/TikTokTools.html" aria-current="page" class="px-md py-1.5 rounded-control bg-promo-container text-promo border border-promo/30 font-medium whitespace-nowrap">TikTok Tools</a>
+          <a href="../request-produk/RequestProduk.html" class="px-md py-1.5 rounded-control text-on-surface-muted hover:text-on-surface whitespace-nowrap">Request Layanan</a>
+        </div>
+      </div>
+
+      <main class="flex-1 px-lg sm:px-2xl py-2xl pb-24 max-w-[1160px] w-full mx-auto flex flex-col gap-xl">
+        <!-- Studio Heading -->
+        <section class="flex flex-col gap-xs">
+          <h1 class="font-headline text-headline-lg text-on-canvas">TikTok &amp; TikTok Shop Studio</h1>
+          <p class="text-body-md text-on-surface-muted max-w-2xl text-pretty">
+            Unduh video TikTok &amp; TikTok Shop tanpa watermark, ekstrak frame PNG/JPG per detik, pisahkan voice over vs musik, dan salin transkrip audio.
+          </p>
+        </section>
+
+        <!-- Unified Studio Card -->
+        <section class="bg-surface border border-border-subtle rounded-card p-lg sm:p-xl flex flex-col gap-xl">
+          <!-- Input Bar -->
+          <div class="flex flex-col gap-sm">
+            <label for="video-url-input" class="text-label-md font-medium text-on-surface">Tautan atau Video ID Tiktok / TikTok Shop</label>
+            <div class="flex flex-col sm:flex-row gap-sm">
+              <div class="relative flex-1 flex items-center">
+                <input id="video-url-input" type="text" value="7704991935164878087" placeholder="Tempel link tiktok.com, vt.tiktok.com, TikTok Shop, atau Video ID (mis. 7106594312292453675)..." class="w-full h-11 pl-md pr-20 rounded-control bg-canvas border border-border-subtle text-body-sm text-on-surface placeholder:text-on-surface-muted focus:border-promo focus:ring-0">
+                <div class="absolute right-2 flex items-center gap-1">
+                  <button id="btn-clear-input" type="button" title="Bersihkan" class="w-7 h-7 rounded-control text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated flex items-center justify-center">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+                  </button>
+                  <button id="btn-paste-input" type="button" title="Tempel dari Clipboard" class="w-7 h-7 rounded-control text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated flex items-center justify-center">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"></rect><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path></svg>
+                  </button>
+                </div>
+              </div>
+              <button id="btn-fetch-video" type="button" class="h-11 px-xl rounded-control bg-promo text-on-primary font-semibold text-label-md inline-flex items-center justify-center gap-sm hover:opacity-90 transition-opacity shrink-0">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" x2="12" y1="15" y2="3"></line></svg>
+                <span>Ambil Video</span>
+              </button>
+            </div>
+
+            <!-- Helper / Status Row -->
+            <div class="flex flex-wrap items-center justify-between gap-sm text-label-xs">
+              <span id="input-status-idle" hidden class="text-on-surface-muted">Mendukung link lengkap, shortlink, teks bagikan, atau cukup Video ID TikTok saja.</span>
+              <span id="input-status-detected" class="text-success font-medium tabular-nums">Terdeteksi Video ID: <span id="detected-id-text">7704991935164878087</span></span>
+              <button id="btn-try-demo" type="button" class="text-promo hover:underline font-medium">Coba Video Demo</button>
+            </div>
+
+            <!-- Empty-state Footer Note -->
+            <div id="studio-idle-footer" hidden class="pt-md mt-xs border-t border-border-subtle flex flex-wrap items-center justify-between gap-sm text-label-xs text-on-surface-muted">
+              <span>Contoh: tiktok.com/@user/video/.., vt.tiktok.com/.., shop.tiktok.com/.., atau Video ID 7106594312292453675</span>
+              <span class="inline-flex items-center gap-1.5">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" x2="21" y1="14" y2="3"></line></svg>
+                Proxy streaming &amp; studio lokal
+              </span>
+            </div>
+          </div>
+
+          <!-- Loaded Video Studio Content -->
+          <div id="studio-loaded-content" class="flex flex-col gap-xl">
+            <!-- Video Preview Header (Visible on Unduh tab; Ekstrak Frame has its own player workspace below) -->
+            <div id="video-meta-header" class="grid grid-cols-1 md:grid-cols-[210px_1fr] gap-lg items-start">
+              <!-- 9:16 Video Player -->
+              <div class="relative rounded-card overflow-hidden bg-canvas border border-border-subtle aspect-[9/16] max-w-[240px] w-full mx-auto md:mx-0 group">
+                <img id="main-player-poster" src="https://lh3.googleusercontent.com/aida/ALJJyrDCtBd3JJmirQ_3YosP1WtNnOux7GAN-UCm64PXVPeU1ehTCp1rvUVAmDnxBd8HepixkPeDEmxZprWUcuGHkvJwp2PTmQOEiK681QuuM_yv0TzZwAOWP72MwDPeW9WgK1dNljc7jUchho0aLy4Hoxu3faAc3Jq8e4zkdxvbPuJX4xyPallYVsIkXZHd_0mzeP3tZdQA2PTFUkVKeA4nbnRfL2PV3qO2_UTENOhbIgf8FcJSAzo" alt="Preview Video TikTok" class="w-full h-full object-cover" data-stitch-original-src="c6e039532bfee38c===../../images/thumb_hijab.jpg">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent flex flex-col justify-between p-sm">
+                  <div class="flex items-center justify-between">
+                    <span class="px-2 py-0.5 rounded-badge bg-black/60 text-white text-[11px] font-medium tabular-nums">576×1014</span>
+                    <span id="player-playing-badge" hidden class="px-2 py-0.5 rounded-badge bg-promo text-on-primary text-[11px] font-semibold">PLAYING</span>
+                  </div>
+                  <div class="flex flex-col gap-xs">
+                    <div class="w-full h-1 rounded-full bg-white/25 overflow-hidden">
+                      <div id="main-player-progress" class="h-full bg-promo w-0 transition-[width] duration-150"></div>
+                    </div>
+                    <div class="flex items-center justify-between text-white text-label-xs">
+                      <div class="flex items-center gap-sm">
+                        <button id="main-player-toggle" type="button" class="w-7 h-7 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center" aria-label="Putar atau Jeda">
+                          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+                        </button>
+                        <span id="main-player-time" class="tabular-nums">0:00</span>
+                      </div>
+                      <div class="flex items-center gap-xs text-white/80">
+                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6"></path><path d="M9 21H3v-6"></path><path d="M21 3l-7 7"></path><path d="M3 21l7-7"></path></svg>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Video Metadata -->
+              <div class="flex flex-col gap-md min-w-0">
+                <div class="flex flex-wrap items-start justify-between gap-md">
+                  <div class="flex flex-col gap-xs min-w-0">
+                    <h2 id="video-author-name" class="font-headline text-headline-md text-on-surface">Liuxing Sheng</h2>
+                    <div class="flex flex-wrap items-center gap-xs text-label-sm text-on-surface-muted tabular-nums">
+                      <span id="video-author-handle">@liuxingsheng3</span>
+                      <span>·</span>
+                      <span>ID <span id="video-meta-id">7704991935164878087</span></span>
+                      <span>·</span>
+                      <span id="video-duration-label">2:12</span>
+                    </div>
+                  </div>
+                  <button type="button" data-copy-target="video-caption-text" class="copy-btn px-md py-1.5 rounded-control bg-canvas border border-border-subtle text-label-xs text-on-surface hover:border-promo/50 inline-flex items-center gap-1.5 shrink-0">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect width="14" height="14" x="8" y="8" rx="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg>
+                    <span>Salin Caption</span>
+                  </button>
+                </div>
+
+                <p id="video-caption-text" class="text-body-md text-on-surface text-pretty">
+                  Kiara Gamis Motif Premium #gamis #gamiskekinian #dress #dresterbaru
+                </p>
+
+                <div class="flex flex-wrap items-center gap-md text-body-sm text-on-surface-muted tabular-nums">
+                  <span>359.5 rb tayangan</span>
+                  <span>·</span>
+                  <span>2.6 rb suka</span>
+                  <span>·</span>
+                  <span>274 komentar</span>
+                  <span>·</span>
+                  <span>442 dibagikan</span>
+                </div>
+
+                <!-- Quick Demo Switcher -->
+                <div class="pt-sm border-t border-border-subtle flex flex-wrap items-center gap-xs">
+                  <span class="text-label-xs text-on-surface-muted mr-1">Video Contoh Lain:</span>
+                  <button type="button" data-preset="gamis" class="preset-btn px-sm py-1 rounded-control bg-promo-container text-promo border border-promo/30 text-label-xs font-medium">Gamis Premium</button>
+                  <button type="button" data-preset="serum" class="preset-btn px-sm py-1 rounded-control bg-canvas text-on-surface-muted border border-border-subtle hover:text-on-surface text-label-xs">Serum Vitamin C</button>
+                  <button type="button" data-preset="vacuum" class="preset-btn px-sm py-1 rounded-control bg-canvas text-on-surface-muted border border-border-subtle hover:text-on-surface text-label-xs">Vacuum Portable</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Studio Mode Tabs -->
+            <div class="border-b border-border-subtle flex items-center gap-lg overflow-x-auto" role="tablist">
+              <button type="button" role="tab" aria-selected="true" data-tab="unduh" class="studio-tab pb-md px-xs border-b-2 border-promo text-promo font-medium text-label-md inline-flex items-center gap-xs whitespace-nowrap">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" x2="12" y1="15" y2="3"></line></svg>
+                <span>Unduh</span>
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-tab="frame" class="studio-tab pb-md px-xs border-b-2 border-transparent text-on-surface-muted hover:text-on-surface font-medium text-label-md inline-flex items-center gap-xs whitespace-nowrap">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M7 3v18"></path><path d="M17 3v18"></path><path d="M3 12h18"></path></svg>
+                <span>Ekstrak Frame</span>
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-tab="transkrip" class="studio-tab pb-md px-xs border-b-2 border-transparent text-on-surface-muted hover:text-on-surface font-medium text-label-md inline-flex items-center gap-xs whitespace-nowrap">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" x2="12" y1="19" y2="22"></line></svg>
+                <span>Transkrip &amp; Audio</span>
+              </button>
+            </div>
+
+            <!-- TAB 1: UNDUH -->
+            <div id="panel-unduh" class="studio-panel flex flex-col gap-md">
+              <button type="button" data-download="Video Tanpa Watermark (HD) · 19.66 MB" class="download-btn w-full min-h-12 px-lg py-md rounded-control bg-promo text-on-primary font-semibold text-label-md flex items-center justify-between hover:opacity-90 transition-opacity">
+                <span class="inline-flex items-center gap-sm">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" x2="12" y1="15" y2="3"></line></svg>
+                  <span>Unduh Tanpa Watermark (HD)</span>
+                </span>
+                <span class="font-mono text-label-sm tabular-nums">19.66 MB</span>
+              </button>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+                <button type="button" data-download="Video Tanpa Watermark (SD) · 15.81 MB" class="download-btn min-h-11 px-lg py-sm rounded-control bg-canvas border border-border-subtle text-on-surface hover:border-promo/50 text-label-md flex items-center justify-between">
+                  <span>Tanpa Watermark (SD)</span>
+                  <span class="font-mono text-label-xs text-on-surface-muted tabular-nums">15.81 MB</span>
+                </button>
+                <button type="button" data-download="Video Dengan Watermark · 16.88 MB" class="download-btn min-h-11 px-lg py-sm rounded-control bg-canvas border border-border-subtle text-on-surface hover:border-promo/50 text-label-md flex items-center justify-between">
+                  <span>Dengan Watermark</span>
+                  <span class="font-mono text-label-xs text-on-surface-muted tabular-nums">16.88 MB</span>
+                </button>
+              </div>
+
+              <button type="button" data-download="Musik Asli MP3" class="download-btn w-full min-h-11 px-lg py-sm rounded-control bg-canvas border border-border-subtle text-on-surface hover:border-promo/50 text-label-md flex items-center justify-between gap-sm">
+                <span class="inline-flex items-center gap-sm truncate">
+                  <svg class="w-4 h-4 text-promo shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>
+                  <span id="unduh-music-label" class="truncate">Unduh Musik Asli MP3 — original sound - liuxingsheng3</span>
+                </span>
+                <span class="text-label-xs text-on-surface-muted shrink-0">MP3</span>
+              </button>
+            </div>
+
+            <!-- TAB 2: EKSTRAK FRAME -->
+            <div id="panel-frame" hidden class="studio-panel flex flex-col gap-xl">
+              <!-- Submode & Format Toolbar -->
+              <div class="flex flex-wrap items-center justify-between gap-md">
+                <div class="inline-flex p-1 rounded-control bg-canvas border border-border-subtle">
+                  <button id="submode-scrub-btn" type="button" class="px-md py-1.5 rounded-control bg-surface-elevated text-on-surface font-medium text-label-sm inline-flex items-center gap-xs">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" x2="20" y1="21" y2="21"></line><line x1="4" x2="20" y1="14" y2="14"></line><line x1="4" x2="20" y1="7" y2="7"></line></svg>
+                    <span>Putar &amp; Geser Durasi</span>
+                  </button>
+                  <button id="submode-batch-btn" type="button" class="px-md py-1.5 rounded-control text-on-surface-muted hover:text-on-surface font-medium text-label-sm inline-flex items-center gap-xs">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M9 3v18"></path><path d="M15 3v18"></path></svg>
+                    <span>Per Detik / Rentang</span>
+                  </button>
+                </div>
+
+                <div class="flex items-center gap-sm">
+                  <span class="text-label-sm text-on-surface-muted">Format Foto:</span>
+                  <div class="inline-flex p-1 rounded-control bg-canvas border border-border-subtle">
+                    <button type="button" data-fmt="PNG" class="fmt-btn px-md py-1 rounded-control bg-surface-elevated text-on-surface font-semibold text-label-xs">PNG</button>
+                    <button type="button" data-fmt="JPG" class="fmt-btn px-md py-1 rounded-control text-on-surface-muted hover:text-on-surface font-semibold text-label-xs">JPG</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Frame Extractor Workspace -->
+              <div class="grid grid-cols-1 md:grid-cols-[210px_1fr] gap-lg items-start">
+                <!-- Frame Player Preview -->
+                <div class="flex flex-col gap-xs max-w-[240px] w-full mx-auto md:mx-0">
+                  <div class="relative rounded-card overflow-hidden bg-canvas border border-border-subtle aspect-[9/16]">
+                    <img id="frame-player-poster" src="https://lh3.googleusercontent.com/aida/ALJJyrDCtBd3JJmirQ_3YosP1WtNnOux7GAN-UCm64PXVPeU1ehTCp1rvUVAmDnxBd8HepixkPeDEmxZprWUcuGHkvJwp2PTmQOEiK681QuuM_yv0TzZwAOWP72MwDPeW9WgK1dNljc7jUchho0aLy4Hoxu3faAc3Jq8e4zkdxvbPuJX4xyPallYVsIkXZHd_0mzeP3tZdQA2PTFUkVKeA4nbnRfL2PV3qO2_UTENOhbIgf8FcJSAzo" alt="Frame Preview" class="w-full h-full object-cover" data-stitch-original-src="c6e039532bfee38c===../../images/thumb_hijab.jpg">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent flex flex-col justify-end p-sm gap-xs">
+                      <div class="w-full h-1 rounded-full bg-white/25 overflow-hidden">
+                        <div id="frame-player-progress" class="h-full bg-promo w-0"></div>
+                      </div>
+                      <div class="flex items-center justify-between text-white text-label-xs">
+                        <div class="flex items-center gap-sm">
+                          <button id="frame-player-toggle" type="button" class="w-7 h-7 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center" aria-label="Putar Frame">
+                            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+                          </button>
+                          <span id="frame-player-time-short" class="tabular-nums">0:00</span>
+                        </div>
+                        <span class="text-white/75 tabular-nums">576×1014</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="flex items-center justify-between text-label-xs text-on-surface-muted font-mono tabular-nums px-1">
+                    <span><span id="frame-timecode">00:00.0</span> / 02:12.7</span>
+                    <span>576×1014</span>
+                  </div>
+                </div>
+
+                <!-- Right Controls: Mode 1 (Putar & Geser Durasi) -->
+                <div id="frame-mode-scrub" class="flex flex-col gap-md">
+                  <div>
+                    <h3 class="font-headline text-headline-sm text-on-surface">Putar Video &amp; Ambil Frame di Durasi Pilihan</h3>
+                    <p class="text-body-sm text-on-surface-muted mt-1">Putar video langsung di sebelah kiri, jeda di momen yang diinginkan, atau geser slider detik dengan presisi.</p>
+                  </div>
+
+                  <input id="frame-slider" type="range" min="0" max="132.7" step="0.1" value="0" class="w-full accent-[#F5A45D] cursor-pointer">
+
+                  <div class="flex flex-wrap items-center gap-sm">
+                    <button id="btn-scrub-play" type="button" class="h-9 px-md rounded-control bg-canvas border border-border-subtle text-label-sm text-on-surface hover:border-promo/50 inline-flex items-center gap-xs">
+                      <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+                      <span>Putar</span>
+                    </button>
+                    <button type="button" data-step="-1" class="step-btn h-9 px-md rounded-control bg-canvas border border-border-subtle text-label-sm text-on-surface hover:border-promo/50 tabular-nums">-1 dtk</button>
+                    <button type="button" data-step="-0.1" class="step-btn h-9 px-md rounded-control bg-canvas border border-border-subtle text-label-sm text-on-surface hover:border-promo/50 tabular-nums">-0.1 dtk</button>
+                    <button type="button" data-step="0.1" class="step-btn h-9 px-md rounded-control bg-canvas border border-border-subtle text-label-sm text-on-surface hover:border-promo/50 tabular-nums">+0.1 dtk</button>
+                    <button type="button" data-step="1" class="step-btn h-9 px-md rounded-control bg-canvas border border-border-subtle text-label-sm text-on-surface hover:border-promo/50 tabular-nums">+1 dtk</button>
+                    <div class="flex items-center gap-xs ml-auto">
+                      <label for="frame-sec-input" class="text-label-sm text-on-surface-muted">Detik:</label>
+                      <input id="frame-sec-input" type="number" min="0" max="132.7" step="0.1" value="0" class="w-20 h-9 px-sm rounded-control bg-canvas border border-border-subtle text-body-sm text-on-surface tabular-nums">
+                    </div>
+                  </div>
+
+                  <div>
+                    <button id="btn-capture-frame" type="button" class="h-10 px-xl rounded-control bg-promo text-on-promo font-semibold text-label-md inline-flex items-center gap-sm hover:opacity-90 transition-opacity">
+                      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"></path><circle cx="12" cy="13" r="3"></circle></svg>
+                      <span id="capture-btn-label" class="tabular-nums">Ambil Frame (00:00.0 · PNG)</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Right Controls: Mode 2 (Per Detik / Rentang) -->
+                <div id="frame-mode-batch" hidden class="flex flex-col gap-lg">
+                  <div class="grid grid-cols-1 lg:grid-cols-2 gap-lg">
+                    <!-- 1. Cakupan Durasi Video -->
+                    <div class="flex flex-col gap-sm">
+                      <span class="text-label-sm font-semibold text-on-surface">1. Cakupan Durasi Video</span>
+                      <div class="inline-flex p-1 rounded-control bg-canvas border border-border-subtle w-fit">
+                        <button type="button" data-scope="full" class="scope-btn px-md py-1.5 rounded-control bg-surface-elevated text-on-surface font-medium text-label-xs">Seluruh Video</button>
+                        <button type="button" data-scope="range" class="scope-btn px-md py-1.5 rounded-control text-on-surface-muted hover:text-on-surface font-medium text-label-xs">Rentang Tertentu</button>
+                      </div>
+                      <div id="batch-range-inputs" hidden class="flex items-center gap-sm">
+                        <input id="range-start" type="number" min="0" max="132" value="0" class="w-20 h-8 px-sm rounded-control bg-canvas border border-border-subtle text-label-xs text-on-surface tabular-nums">
+                        <span class="text-label-xs text-on-surface-muted">s/d</span>
+                        <input id="range-end" type="number" min="1" max="132.7" value="30" class="w-20 h-8 px-sm rounded-control bg-canvas border border-border-subtle text-label-xs text-on-surface tabular-nums">
+                        <span class="text-label-xs text-on-surface-muted">detik</span>
+                      </div>
+                      <p id="batch-active-range" class="text-label-xs text-on-surface-muted font-mono tabular-nums">Rentang aktif: 00:00.0 - 02:12.7</p>
+                    </div>
+
+                    <!-- 2. Interval Pengambilan Frame -->
+                    <div class="flex flex-col gap-sm">
+                      <span class="text-label-sm font-semibold text-on-surface">2. Interval Pengambilan Frame</span>
+                      <div class="flex flex-wrap gap-xs">
+                        <button type="button" data-interval="0.5" class="interval-btn px-md py-1.5 rounded-control bg-canvas border border-border-subtle text-label-xs text-on-surface-muted hover:text-on-surface tabular-nums">Setiap 0.5 dtk</button>
+                        <button type="button" data-interval="1" class="interval-btn px-md py-1.5 rounded-control bg-promo-container border border-promo/50 text-label-xs text-promo font-semibold tabular-nums">Setiap 1 dtk</button>
+                        <button type="button" data-interval="2" class="interval-btn px-md py-1.5 rounded-control bg-canvas border border-border-subtle text-label-xs text-on-surface-muted hover:text-on-surface tabular-nums">Setiap 2 dtk</button>
+                        <button type="button" data-interval="5" class="interval-btn px-md py-1.5 rounded-control bg-canvas border border-border-subtle text-label-xs text-on-surface-muted hover:text-on-surface tabular-nums">Setiap 5 dtk</button>
+                        <button type="button" data-interval="custom" class="interval-btn px-md py-1.5 rounded-control bg-canvas border border-border-subtle text-label-xs text-on-surface-muted hover:text-on-surface">Kustom</button>
+                      </div>
+                      <div id="custom-interval-wrap" hidden class="flex items-center gap-xs">
+                        <label for="custom-interval-val" class="text-label-xs text-on-surface-muted">Setiap</label>
+                        <input id="custom-interval-val" type="number" min="0.2" step="0.5" value="3" class="w-20 h-8 px-sm rounded-control bg-canvas border border-border-subtle text-label-xs text-on-surface tabular-nums">
+                        <span class="text-label-xs text-on-surface-muted">detik</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Summary & Batch CTA -->
+                  <div class="p-md rounded-control bg-canvas border border-border-subtle flex flex-col sm:flex-row sm:items-center justify-between gap-md">
+                    <div class="flex flex-col gap-1">
+                      <p id="batch-estimate-text" class="text-body-sm text-on-surface tabular-nums">
+                        Estimasi: <strong>120 frame</strong> · Rentang 00:00.0 - 02:12.7 · Format PNG
+                      </p>
+                      <p id="batch-cap-warning" class="text-label-xs text-warning">
+                        Total titik (133) dibatasi maksimal 120 frame per sesi agar memori tetap stabil.
+                      </p>
+                    </div>
+                    <button id="btn-extract-batch" type="button" class="h-10 px-lg rounded-control bg-promo text-on-promo font-semibold text-label-md inline-flex items-center justify-center gap-sm hover:opacity-90 transition-opacity shrink-0">
+                      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M9 3v18"></path><path d="M15 3v18"></path></svg>
+                      <span id="batch-cta-label">Ekstrak 120 Frame</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Hasil Frame -->
+              <div class="flex flex-col gap-md pt-md border-t border-border-subtle">
+                <div class="flex flex-wrap items-center justify-between gap-sm">
+                  <h4 class="font-headline text-headline-sm text-on-surface">Hasil Frame (<span id="frames-count">0</span>)</h4>
+                  <div id="frames-actions" hidden class="flex items-center gap-xs">
+                    <button id="btn-download-all-frames" type="button" class="px-md py-1.5 rounded-control bg-promo-container text-promo border border-promo/30 text-label-xs font-medium hover:opacity-90">Unduh Semua</button>
+                    <button id="btn-clear-frames" type="button" class="px-md py-1.5 rounded-control bg-canvas border border-border-subtle text-label-xs text-on-surface-muted hover:text-on-surface">Hapus Semua</button>
+                  </div>
+                </div>
+
+                <div id="frames-empty-state" class="p-2xl rounded-card border border-dashed border-border-subtle bg-canvas/50 text-center flex flex-col items-center gap-xs">
+                  <p class="text-label-md font-medium text-on-surface">Belum ada frame yang diekstrak</p>
+                  <p class="text-body-sm text-on-surface-muted max-w-lg">Putar video atau geser durasi untuk mengambil satu foto frame, atau pilih mode Per Detik / Rentang untuk mengekstrak banyak foto sekaligus.</p>
+                </div>
+
+                <div id="frames-grid" hidden class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-md"></div>
+              </div>
+            </div>
+
+            <!-- TAB 3: TRANSKRIP & AUDIO -->
+            <div id="panel-transkrip" hidden class="studio-panel flex flex-col gap-xl">
+              <!-- Section 1: Pemisahan Audio -->
+              <div class="flex flex-col gap-md">
+                <div class="flex flex-wrap items-start justify-between gap-md">
+                  <div>
+                    <h3 class="font-headline text-headline-sm text-on-surface">Pemisahan Audio: Voice Over vs Musik</h3>
+                    <p class="text-body-sm text-on-surface-muted mt-1">Memisahkan jalur ucapan (voice over) dari musik latar secara lokal di browser agar dapat diputar &amp; diunduh terpisah.</p>
+                  </div>
+                  <button id="btn-separate-audio" type="button" class="h-10 px-lg rounded-control bg-promo text-on-promo font-semibold text-label-md inline-flex items-center gap-sm hover:opacity-90 transition-opacity shrink-0">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path></svg>
+                    <span id="separate-btn-label">Pisahkan Voice Over &amp; Musik</span>
+                  </button>
+                </div>
+
+                <!-- Always visible: Track Musik Asli Platform -->
+                <div class="p-md rounded-card bg-canvas border border-border-subtle flex flex-col sm:flex-row sm:items-center justify-between gap-md">
+                  <div class="flex items-center gap-md min-w-0">
+                    <span class="w-10 h-10 rounded-control bg-surface border border-border-subtle flex items-center justify-center text-on-surface-muted shrink-0">
+                      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>
+                    </span>
+                    <div class="min-w-0">
+                      <p class="text-label-md font-semibold text-on-surface truncate">Track Musik Asli Platform (MP3)</p>
+                      <p id="audio-orig-sub" class="text-label-xs text-on-surface-muted truncate">original sound - liuxingsheng3 · Liuxing Sheng</p>
+                    </div>
+                  </div>
+                  <button type="button" data-download="Track Musik Asli Platform (MP3)" class="download-btn h-9 px-md rounded-control bg-surface border border-border-subtle text-label-xs font-medium text-on-surface hover:border-promo/50 inline-flex items-center gap-xs shrink-0">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" x2="12" y1="15" y2="3"></line></svg>
+                    <span>Unduh Musik Asli</span>
+                  </button>
+                </div>
+
+                <!-- Revealed after clicking Pisahkan Voice Over & Musik -->
+                <div id="separated-tracks-list" hidden class="flex flex-col gap-sm">
+                  <!-- Voice Over -->
+                  <div class="p-md rounded-card bg-canvas border border-border-subtle flex flex-col lg:flex-row lg:items-center justify-between gap-md">
+                    <div class="flex items-center gap-md min-w-0">
+                      <span class="w-10 h-10 rounded-control bg-promo-container border border-promo/30 flex items-center justify-center text-promo shrink-0">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path></svg>
+                      </span>
+                      <div class="min-w-0">
+                        <p class="text-label-md font-semibold text-on-surface">Voice Over (Vokal Terisolasi) <span class="text-label-xs font-normal text-on-surface-muted ml-1">WAV · 11.16 MB</span></p>
+                        <p class="text-label-xs text-on-surface-muted">Fokus pita bicara tengah (130 Hz – 6.8 kHz) untuk suara narasi jernih.</p>
+                      </div>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-sm shrink-0">
+                      <div class="h-9 px-md rounded-full bg-surface border border-border-subtle inline-flex items-center gap-sm text-label-xs text-on-surface tabular-nums">
+                        <button type="button" class="audio-mini-play text-promo hover:opacity-80" data-track="vo" aria-label="Putar Voice Over">▶</button>
+                        <span class="audio-mini-time">0:00 / 2:12</span>
+                        <span class="w-16 h-1 rounded-full bg-border-subtle overflow-hidden hidden sm:inline-block"><span class="audio-mini-bar block h-full bg-promo w-1/4"></span></span>
+                      </div>
+                      <button type="button" data-download="Voice Over (WAV · 11.16 MB)" class="download-btn h-9 px-md rounded-control bg-promo text-on-promo font-semibold text-label-xs inline-flex items-center gap-xs hover:opacity-90">
+                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" x2="12" y1="15" y2="3"></line></svg>
+                        <span>Unduh Voice Over</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Musik / Instrumental -->
+                  <div class="p-md rounded-card bg-canvas border border-border-subtle flex flex-col lg:flex-row lg:items-center justify-between gap-md">
+                    <div class="flex items-center gap-md min-w-0">
+                      <span class="w-10 h-10 rounded-control bg-surface-elevated border border-border-subtle flex items-center justify-center text-success shrink-0">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>
+                      </span>
+                      <div class="min-w-0">
+                        <p class="text-label-md font-semibold text-on-surface">Musik / Instrumental Dipisahkan <span class="text-label-xs font-normal text-on-surface-muted ml-1">WAV · 11.16 MB</span></p>
+                        <p class="text-label-xs text-on-surface-muted">Sumber audio mono: redaman pita vokal sambil menjaga bas &amp; instrumen.</p>
+                      </div>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-sm shrink-0">
+                      <div class="h-9 px-md rounded-full bg-surface border border-border-subtle inline-flex items-center gap-sm text-label-xs text-on-surface tabular-nums">
+                        <button type="button" class="audio-mini-play text-success hover:opacity-80" data-track="bgm" aria-label="Putar Musik">▶</button>
+                        <span class="audio-mini-time">0:00 / 2:12</span>
+                        <span class="w-16 h-1 rounded-full bg-border-subtle overflow-hidden hidden sm:inline-block"><span class="audio-mini-bar block h-full bg-success w-1/3"></span></span>
+                      </div>
+                      <button type="button" data-download="Musik Instrumental (WAV · 11.16 MB)" class="download-btn h-9 px-md rounded-control bg-surface border border-border-subtle text-label-xs font-medium text-on-surface hover:border-promo/50 inline-flex items-center gap-xs">
+                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" x2="12" y1="15" y2="3"></line></svg>
+                        <span>Unduh Musik</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Audio Penuh Video -->
+                  <div class="p-md rounded-card bg-canvas border border-border-subtle flex flex-col lg:flex-row lg:items-center justify-between gap-md">
+                    <div class="flex items-center gap-md min-w-0">
+                      <span class="w-10 h-10 rounded-control bg-surface border border-border-subtle flex items-center justify-center text-on-surface-muted shrink-0">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+                      </span>
+                      <div class="min-w-0">
+                        <p class="text-label-md font-semibold text-on-surface">Audio Penuh Video <span class="text-label-xs font-normal text-on-surface-muted ml-1">WAV · 22.33 MB</span></p>
+                        <p class="text-label-xs text-on-surface-muted">Gabungan utuh vokal dan musik langsung dari file video asli.</p>
+                      </div>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-sm shrink-0">
+                      <div class="h-9 px-md rounded-full bg-surface border border-border-subtle inline-flex items-center gap-sm text-label-xs text-on-surface tabular-nums">
+                        <button type="button" class="audio-mini-play text-on-surface hover:text-promo" data-track="full" aria-label="Putar Audio Penuh">▶</button>
+                        <span class="audio-mini-time">0:00 / 2:12</span>
+                        <span class="w-16 h-1 rounded-full bg-border-subtle overflow-hidden hidden sm:inline-block"><span class="audio-mini-bar block h-full bg-on-surface-muted w-1/2"></span></span>
+                      </div>
+                      <button type="button" data-download="Audio Penuh Video (WAV · 22.33 MB)" class="download-btn h-9 px-md rounded-control bg-surface border border-border-subtle text-label-xs font-medium text-on-surface hover:border-promo/50 inline-flex items-center gap-xs">
+                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" x2="12" y1="15" y2="3"></line></svg>
+                        <span>Unduh Audio Penuh</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Section 2: Transkrip Ucapan & Voice Over -->
+              <div class="flex flex-col gap-md pt-lg border-t border-border-subtle">
+                <div class="flex flex-wrap items-start justify-between gap-md">
+                  <div>
+                    <h3 class="font-headline text-headline-sm text-on-surface">Transkrip Ucapan &amp; Voice Over</h3>
+                    <p class="text-body-sm text-on-surface-muted mt-1">Ekstrak seluruh kata yang diucapkan beserta penanda waktu agar mudah disalin menjadi skrip atau subtitle.</p>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-sm">
+                    <div class="inline-flex p-1 rounded-control bg-canvas border border-border-subtle">
+                      <button type="button" data-source="vo" class="tx-source-btn px-md py-1 rounded-control bg-surface-elevated text-on-surface font-medium text-label-xs">Dari Voice Over</button>
+                      <button type="button" data-source="full" class="tx-source-btn px-md py-1 rounded-control text-on-surface-muted hover:text-on-surface font-medium text-label-xs">Audio Penuh</button>
+                    </div>
+                    <button id="btn-extract-transcript" type="button" class="h-10 px-lg rounded-control bg-promo text-on-promo font-semibold text-label-md inline-flex items-center gap-sm hover:opacity-90 transition-opacity">
+                      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"></path></svg>
+                      <span id="transcript-btn-label">Ekstrak Transkrip</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Teks Caption / Deskripsi Asli -->
+                <div class="p-md rounded-card bg-canvas border border-border-subtle flex items-start justify-between gap-md">
+                  <div class="flex flex-col gap-1 min-w-0">
+                    <span class="text-label-xs font-semibold text-on-surface">Teks Caption / Deskripsi Asli</span>
+                    <p id="tx-caption-box" class="text-body-sm text-on-surface-muted">Kiara Gamis Motif Premium #gamis #gamiskekinian #dress #dresterbaru</p>
+                  </div>
+                  <button type="button" data-copy-target="tx-caption-box" class="copy-btn px-md py-1.5 rounded-control bg-surface border border-border-subtle text-label-xs text-on-surface hover:border-promo/50 inline-flex items-center gap-1.5 shrink-0">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect width="14" height="14" x="8" y="8" rx="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg>
+                    <span>Salin Caption</span>
+                  </button>
+                </div>
+
+                <!-- Empty State Transcript -->
+                <div id="transcript-empty-state" class="p-2xl rounded-card border border-dashed border-border-subtle bg-canvas/50 text-center flex flex-col items-center gap-xs">
+                  <p class="text-label-md font-medium text-on-surface">Siap mentranskripsikan ucapan &amp; voice over</p>
+                  <p class="text-body-sm text-on-surface-muted max-w-lg">Klik tombol Ekstrak Transkrip untuk mengubah suara pembicara menjadi teks lengkap beserta penanda waktu.</p>
+                </div>
+
+                <!-- Transcript Result -->
+                <div id="transcript-result-card" hidden class="rounded-card bg-canvas border border-border-subtle overflow-hidden">
+                  <div class="px-lg py-md border-b border-border-subtle flex flex-wrap items-center justify-between gap-sm">
+                    <div class="text-label-sm text-on-surface">
+                      <span class="font-semibold">Hasil Transkrip</span>
+                      <span class="text-on-surface-muted ml-2">· Bahasa: Terdeteksi Otomatis · <span id="tx-seg-count">12 segmen</span></span>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-xs">
+                      <button id="btn-copy-tx-full" type="button" class="px-md py-1.5 rounded-control bg-surface border border-border-subtle text-label-xs text-on-surface hover:border-promo/50">Salin Lengkap</button>
+                      <button id="btn-copy-tx-plain" type="button" class="px-md py-1.5 rounded-control bg-surface border border-border-subtle text-label-xs text-on-surface hover:border-promo/50">Salin Teks Saja</button>
+                      <button type="button" data-download="Transkrip (.TXT)" class="download-btn px-md py-1.5 rounded-control bg-surface border border-border-subtle text-label-xs text-on-surface hover:border-promo/50">.TXT</button>
+                      <button type="button" data-download="Subtitle (.SRT)" class="download-btn px-md py-1.5 rounded-control bg-surface border border-border-subtle text-label-xs text-on-surface hover:border-promo/50">.SRT</button>
+                    </div>
+                  </div>
+                  <div id="transcript-segments-list" class="max-h-72 overflow-y-auto divide-y divide-border-subtle"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="studio-toast" hidden class="fixed bottom-6 right-6 z-50 px-lg py-sm rounded-control bg-surface-elevated border border-promo/40 text-label-sm text-on-surface shadow-lg"></div>
+
+  <script data-stitch-original-script="c6e039532bfee38c===../../images/thumb_hijab.jpg|||a8d1611c78358ec3===../../images/thumb_serum.jpg|||3cad13c194edc27d===../../images/thumb_vacuum.jpg">
+    const PRESETS = {
+      gamis: {
+        id: '7704991935164878087',
+        author: 'Liuxing Sheng',
+        handle: '@liuxingsheng3',
+        duration: '2:12',
+        caption: 'Kiara Gamis Motif Premium #gamis #gamiskekinian #dress #dresterbaru',
+        stats: '359.5 rb tayangan · 2.6 rb suka · 274 komentar · 442 dibagikan',
+        poster: 'https://lh3.googleusercontent.com/aida/ALJJyrDCtBd3JJmirQ_3YosP1WtNnOux7GAN-UCm64PXVPeU1ehTCp1rvUVAmDnxBd8HepixkPeDEmxZprWUcuGHkvJwp2PTmQOEiK681QuuM_yv0TzZwAOWP72MwDPeW9WgK1dNljc7jUchho0aLy4Hoxu3faAc3Jq8e4zkdxvbPuJX4xyPallYVsIkXZHd_0mzeP3tZdQA2PTFUkVKeA4nbnRfL2PV3qO2_UTENOhbIgf8FcJSAzo',
+        music: 'original sound - liuxingsheng3',
+        segments: [
+          ['00:00', 'Ya Allah cepat banget yang checkout.'],
+          ['00:02', 'Allahu Akbar kaget.'],
+          ['00:05', 'Sayang beneran ini mah enggak peres harganya lagi turun, Guys.'],
+          ['00:08', 'BB 55 pakai ukuran SL ya.'],
+          ['00:11', 'Punyaku udah sampai aku sama ih cantik banget ya Allah terima kasih banyak.'],
+          ['00:13', 'Sayang lancar rezekinya ya Teh ya, sehat-sehat ya sayangku.'],
+          ['00:16', 'Jangan lupa bintang limanya ya di ulasan sayang.'],
+          ['00:21', 'Bahannya adem jatuh dan tidak menerawang sama sekali ya Kak.'],
+          ['00:26', 'Motifnya eksklusif cocok buat acara kondangan maupun pengajian.'],
+          ['00:31', 'Stok warna sage sama mocca tinggal sedikit, langsung klik keranjang kuning.']
+        ]
+      },
+      serum: {
+        id: '7391827461029384756',
+        author: 'Skincare Harian ID',
+        handle: '@skincareharian',
+        duration: '0:58',
+        caption: 'Review jujur Serum Vitamin C 10% untuk bekas jerawat membandel #skincare #serumvitc #fyp',
+        stats: '512.0 rb tayangan · 18.4 rb suka · 620 komentar · 1.1 rb dibagikan',
+        poster: 'https://lh3.googleusercontent.com/aida/ALJJyrAxu0gZcaQqW02ROxDkYB2T85aHj_BvBwMiDXV-46iIJ9-qBNV95qYGrpREcG5erUnBeiEM8aV5uCukpDLxfZD6eay-rnYJeVehSDQ1jvKt_ctknM_deV3_MQeQGqfwhl2VnhV0qG8MPhWs_RKrKWKZr_648xQJxIzkBdc3jzZv-apHozcdQFkwzDrpSASurweo3fvdI_XHRIU_mmXfq9S3hitu0GChLh31rHI6FkBxWFdOip5D',
+        music: 'soft lo-fi morning - skincareharian',
+        segments: [
+          ['00:00', 'Banyak yang tanya serum apa yang paling cepat pudarin bekas jerawat.'],
+          ['00:04', 'Ini aku pakai Vitamin C 10% setiap pagi sebelum sunscreen.'],
+          ['00:09', 'Teksturnya ringan banget, cepat meresap dan nggak lengket di kulit berminyak.'],
+          ['00:15', 'Dalam dua minggu pemakaian rutin, noda gelap mulai kelihatan memudar.'],
+          ['00:22', 'Cek keranjang kuning mumpung lagi promo bundle dua botol lebih hemat.']
+        ]
+      },
+      vacuum: {
+        id: '7410293847561029384',
+        author: 'Rumah Rapi Official',
+        handle: '@rumahrapi.id',
+        duration: '1:15',
+        caption: 'Vacuum cleaner mini daya hisap kuat buat sofa & mobil #homedecor #vacuumportable',
+        stats: '240.8 rb tayangan · 9.1 rb suka · 310 komentar · 890 dibagikan',
+        poster: 'https://lh3.googleusercontent.com/aida/ALJJyrAHhEkwTaJKHjY9pDnzifbSyl70qWaSGUqO0JbYq0GKOrBecVhh3gq1ibi4GM7gD7aZPox42a0TBbYYZ5y5L1Q2wa24wA7gQFw_NLh8jEs_x2cRlEq5ugUeHDcmRR7W5RhHJgUtCVJnMMS8BEy7pC2CLk8i3Ne0erO_reavvT518Tj1p_NUuh0_eJDPojxI9Q_1z8PHwBvNL3HTq-GgvOnsfV-4xS3Vm0gA0C7EQMmrnmk2g62Etg',
+        music: 'clean home beat - rumahrapi.id',
+        segments: [
+          ['00:00', 'Debu halus di sela-sela sofa sering susah dibersihkan pakai sapu biasa.'],
+          ['00:05', 'Pakai vacuum portable ini daya hisapnya kencang dan kabelnya bebas ribet.'],
+          ['00:11', 'Sudah dapat tiga kepala nosel untuk sudut sempit, karpet, dan jok mobil.'],
+          ['00:18', 'Filter HEPA-nya bisa dicuci ulang jadi lebih awet dan hemat.']
+        ]
+      }
+    };
+
+    let currentPreset = PRESETS.gamis;
+    let currentTab = 'unduh';
+    let currentFormat = 'PNG';
+    let currentSec = 0;
+    let maxSec = 132.7;
+    let playTimer = null;
+    let batchScope = 'full';
+    let batchInterval = 1;
+    let extractedFrames = [];
+
+    function showToast(msg) {
+      const t = document.getElementById('studio-toast');
+      t.textContent = msg;
+      t.hidden = false;
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => { t.hidden = true; }, 2200);
+    }
+
+    function fmtTimecode(sec) {
+      const s = Math.max(0, Math.min(maxSec, Number(sec) || 0));
+      const m = Math.floor(s / 60);
+      const rem = (s % 60).toFixed(1).padStart(4, '0');
+      return `${String(m).padStart(2, '0')}:${rem}`;
+    }
+
+    function fmtShortTime(sec) {
+      const s = Math.floor(Math.max(0, Number(sec) || 0));
+      const m = Math.floor(s / 60);
+      const r = String(s % 60).padStart(2, '0');
+      return `${m}:${r}`;
+    }
+
+    function syncTimeUI() {
+      const pct = Math.min(100, (currentSec / maxSec) * 100);
+      document.getElementById('frame-slider').value = currentSec.toFixed(1);
+      document.getElementById('frame-sec-input').value = currentSec.toFixed(1);
+      document.getElementById('frame-timecode').textContent = fmtTimecode(currentSec);
+      document.getElementById('frame-player-time-short').textContent = fmtShortTime(currentSec);
+      document.getElementById('main-player-time').textContent = fmtShortTime(currentSec);
+      document.getElementById('frame-player-progress').style.width = pct + '%';
+      document.getElementById('main-player-progress').style.width = pct + '%';
+      document.getElementById('capture-btn-label').textContent = `Ambil Frame (${fmtTimecode(currentSec)} · ${currentFormat})`;
+    }
+
+    function loadPreset(key) {
+      currentPreset = PRESETS[key] || PRESETS.gamis;
+      document.getElementById('video-url-input').value = currentPreset.id;
+      document.getElementById('detected-id-text').textContent = currentPreset.id;
+      document.getElementById('video-meta-id').textContent = currentPreset.id;
+      document.getElementById('video-author-name').textContent = currentPreset.author;
+      document.getElementById('video-author-handle').textContent = currentPreset.handle;
+      document.getElementById('video-duration-label').textContent = currentPreset.duration;
+      document.getElementById('video-caption-text').textContent = currentPreset.caption;
+      document.getElementById('tx-caption-box').textContent = currentPreset.caption;
+      document.getElementById('main-player-poster').src = currentPreset.poster;
+      document.getElementById('frame-player-poster').src = currentPreset.poster;
+      document.getElementById('unduh-music-label').textContent = `Unduh Musik Asli MP3 — ${currentPreset.music}`;
+      document.getElementById('audio-orig-sub').textContent = `${currentPreset.music} · ${currentPreset.author}`;
+
+      document.querySelectorAll('.preset-btn').forEach((b) => {
+        const active = b.dataset.preset === key;
+        b.className = active
+          ? 'preset-btn px-sm py-1 rounded-control bg-promo-container text-promo border border-promo/30 text-label-xs font-medium'
+          : 'preset-btn px-sm py-1 rounded-control bg-canvas text-on-surface-muted border border-border-subtle hover:text-on-surface text-label-xs';
+      });
+
+      document.getElementById('studio-loaded-content').hidden = false;
+      document.getElementById('studio-idle-footer').hidden = true;
+      document.getElementById('input-status-idle').hidden = true;
+      document.getElementById('input-status-detected').hidden = false;
+      renderTranscript();
+    }
+
+    function setIdleState() {
+      document.getElementById('video-url-input').value = '';
+      document.getElementById('studio-loaded-content').hidden = true;
+      document.getElementById('studio-idle-footer').hidden = false;
+      document.getElementById('input-status-idle').hidden = false;
+      document.getElementById('input-status-detected').hidden = true;
+    }
+
+    function switchTab(tab) {
+      currentTab = tab;
+      document.querySelectorAll('.studio-tab').forEach((t) => {
+        const active = t.dataset.tab === tab;
+        t.setAttribute('aria-selected', active ? 'true' : 'false');
+        t.className = active
+          ? 'studio-tab pb-md px-xs border-b-2 border-promo text-promo font-medium text-label-md inline-flex items-center gap-xs whitespace-nowrap'
+          : 'studio-tab pb-md px-xs border-b-2 border-transparent text-on-surface-muted hover:text-on-surface font-medium text-label-md inline-flex items-center gap-xs whitespace-nowrap';
+      });
+      document.getElementById('panel-unduh').hidden = tab !== 'unduh';
+      document.getElementById('panel-frame').hidden = tab !== 'frame';
+      document.getElementById('panel-transkrip').hidden = tab !== 'transkrip';
+    }
+
+    function updateBatchEstimate() {
+      const start = batchScope === 'range' ? Math.max(0, Number(document.getElementById('range-start').value) || 0) : 0;
+      const end = batchScope === 'range' ? Math.min(maxSec, Math.max(start + 1, Number(document.getElementById('range-end').value) || 30)) : maxSec;
+      const step = batchInterval === 'custom' ? Math.max(0.2, Number(document.getElementById('custom-interval-val').value) || 3) : Number(batchInterval);
+      const rawCount = Math.floor((end - start) / step) + 1;
+      const capped = Math.min(120, rawCount);
+      document.getElementById('batch-active-range').textContent = `Rentang aktif: ${fmtTimecode(start)} - ${fmtTimecode(end)}`;
+      document.getElementById('batch-estimate-text').innerHTML = `Estimasi: <strong>${capped} frame</strong> · Rentang ${fmtTimecode(start)} - ${fmtTimecode(end)} · Format ${currentFormat}`;
+      const warn = document.getElementById('batch-cap-warning');
+      if (rawCount > 120) {
+        warn.textContent = `Total titik (${rawCount}) dibatasi maksimal 120 frame per sesi agar memori tetap stabil.`;
+        warn.hidden = false;
+      } else {
+        warn.hidden = true;
+      }
+      document.getElementById('batch-cta-label').textContent = `Ekstrak ${capped} Frame`;
+      return { start, end, step, capped };
+    }
+
+    function renderFrames() {
+      const countEl = document.getElementById('frames-count');
+      const emptyEl = document.getElementById('frames-empty-state');
+      const gridEl = document.getElementById('frames-grid');
+      const actionsEl = document.getElementById('frames-actions');
+      countEl.textContent = extractedFrames.length;
+      if (extractedFrames.length === 0) {
+        emptyEl.hidden = false;
+        gridEl.hidden = true;
+        actionsEl.hidden = true;
+        gridEl.innerHTML = '';
+        return;
+      }
+      emptyEl.hidden = true;
+      gridEl.hidden = false;
+      actionsEl.hidden = false;
+      gridEl.innerHTML = extractedFrames.map((f, idx) => `
+        <div class="rounded-control bg-canvas border border-border-subtle overflow-hidden flex flex-col">
+          <div class="aspect-[9/16] relative overflow-hidden">
+            <img src="${currentPreset.poster}" alt="Frame ${f.time}" class="w-full h-full object-cover" />
+            <span class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded-badge bg-black/75 text-white text-[10px] font-mono tabular-nums">${f.time}</span>
+            <span class="absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded-badge bg-promo text-on-promo text-[10px] font-semibold">${f.fmt}</span>
+          </div>
+          <div class="p-xs flex items-center justify-between gap-1">
+            <span class="text-[11px] text-on-surface-muted font-mono">#${idx + 1}</span>
+            <button type="button" data-download="Frame ${f.time} (${f.fmt})" class="download-btn text-[11px] text-promo hover:underline font-medium">Unduh</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderTranscript() {
+      const list = document.getElementById('transcript-segments-list');
+      document.getElementById('tx-seg-count').textContent = `${currentPreset.segments.length} segmen`;
+      list.innerHTML = currentPreset.segments.map(([time, text]) => `
+        <div class="px-lg py-sm flex items-start gap-md hover:bg-surface/60">
+          <button type="button" data-jump="${time}" class="tx-jump-btn px-2 py-0.5 rounded-control bg-surface border border-border-subtle text-label-xs font-mono text-on-surface-muted hover:text-promo shrink-0 tabular-nums">▶ ${time}</button>
+          <p class="text-body-sm text-on-surface">${text}</p>
+        </div>
+      `).join('');
+    }
+
+    // Event Bindings
+    document.getElementById('btn-clear-input').addEventListener('click', setIdleState);
+    document.getElementById('btn-reset-studio').addEventListener('click', setIdleState);
+    document.getElementById('btn-try-demo').addEventListener('click', () => loadPreset('gamis'));
+    document.getElementById('btn-fetch-video').addEventListener('click', () => {
+      const val = document.getElementById('video-url-input').value.trim();
+      if (!val) {
+        loadPreset('gamis');
+        showToast('Video demo dimuat.');
+        return;
+      }
+      const match = val.match(/\d{12,22}/);
+      if (match) {
+        PRESETS.gamis.id = match[0];
+      }
+      loadPreset('gamis');
+      showToast('Metadata video berhasil diambil.');
+    });
+
+    document.getElementById('btn-paste-input').addEventListener('click', async () => {
+      try {
+        const text = await navigator.clipboard.readText();
+        if (text) document.getElementById('video-url-input').value = text;
+      } catch (_) {}
+      showToast('Siap ditempel dari clipboard.');
+    });
+
+    document.querySelectorAll('.preset-btn').forEach((b) => {
+      b.addEventListener('click', () => loadPreset(b.dataset.preset));
+    });
+
+    document.querySelectorAll('.studio-tab').forEach((t) => {
+      t.addEventListener('click', () => switchTab(t.dataset.tab));
+    });
+
+    // Submodes in Ekstrak Frame
+    document.getElementById('submode-scrub-btn').addEventListener('click', function () {
+      this.className = 'px-md py-1.5 rounded-control bg-surface-elevated text-on-surface font-medium text-label-sm inline-flex items-center gap-xs';
+      document.getElementById('submode-batch-btn').className = 'px-md py-1.5 rounded-control text-on-surface-muted hover:text-on-surface font-medium text-label-sm inline-flex items-center gap-xs';
+      document.getElementById('frame-mode-scrub').hidden = false;
+      document.getElementById('frame-mode-batch').hidden = true;
+    });
+
+    document.getElementById('submode-batch-btn').addEventListener('click', function () {
+      this.className = 'px-md py-1.5 rounded-control bg-surface-elevated text-on-surface font-medium text-label-sm inline-flex items-center gap-xs';
+      document.getElementById('submode-scrub-btn').className = 'px-md py-1.5 rounded-control text-on-surface-muted hover:text-on-surface font-medium text-label-sm inline-flex items-center gap-xs';
+      document.getElementById('frame-mode-scrub').hidden = true;
+      document.getElementById('frame-mode-batch').hidden = false;
+      updateBatchEstimate();
+    });
+
+    document.querySelectorAll('.fmt-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        currentFormat = btn.dataset.fmt;
+        document.querySelectorAll('.fmt-btn').forEach((b) => {
+          b.className = b.dataset.fmt === currentFormat
+            ? 'fmt-btn px-md py-1 rounded-control bg-surface-elevated text-on-surface font-semibold text-label-xs'
+            : 'fmt-btn px-md py-1 rounded-control text-on-surface-muted hover:text-on-surface font-semibold text-label-xs';
+        });
+        syncTimeUI();
+        updateBatchEstimate();
+      });
+    });
+
+    document.getElementById('frame-slider').addEventListener('input', (e) => {
+      currentSec = Number(e.target.value);
+      syncTimeUI();
+    });
+
+    document.getElementById('frame-sec-input').addEventListener('input', (e) => {
+      currentSec = Math.max(0, Math.min(maxSec, Number(e.target.value) || 0));
+      syncTimeUI();
+    });
+
+    document.querySelectorAll('.step-btn').forEach((b) => {
+      b.addEventListener('click', () => {
+        currentSec = Math.max(0, Math.min(maxSec, currentSec + Number(b.dataset.step)));
+        syncTimeUI();
+      });
+    });
+
+    function togglePlay() {
+      if (playTimer) {
+        clearInterval(playTimer);
+        playTimer = null;
+        document.getElementById('player-playing-badge').hidden = true;
+        document.getElementById('btn-scrub-play').querySelector('span').textContent = 'Putar';
+      } else {
+        document.getElementById('player-playing-badge').hidden = false;
+        document.getElementById('btn-scrub-play').querySelector('span').textContent = 'Jeda';
+        playTimer = setInterval(() => {
+          currentSec = currentSec + 0.5 >= maxSec ? 0 : currentSec + 0.5;
+          syncTimeUI();
+        }, 500);
+      }
+    }
+
+    document.getElementById('main-player-toggle').addEventListener('click', togglePlay);
+    document.getElementById('frame-player-toggle').addEventListener('click', togglePlay);
+    document.getElementById('btn-scrub-play').addEventListener('click', togglePlay);
+
+    document.getElementById('btn-capture-frame').addEventListener('click', () => {
+      extractedFrames.unshift({ time: fmtTimecode(currentSec), fmt: currentFormat });
+      renderFrames();
+      showToast(`Frame ${fmtTimecode(currentSec)} (${currentFormat}) ditambahkan.`);
+    });
+
+    document.querySelectorAll('.scope-btn').forEach((b) => {
+      b.addEventListener('click', () => {
+        batchScope = b.dataset.scope;
+        document.querySelectorAll('.scope-btn').forEach((x) => {
+          x.className = x.dataset.scope === batchScope
+            ? 'scope-btn px-md py-1.5 rounded-control bg-surface-elevated text-on-surface font-medium text-label-xs'
+            : 'scope-btn px-md py-1.5 rounded-control text-on-surface-muted hover:text-on-surface font-medium text-label-xs';
+        });
+        document.getElementById('batch-range-inputs').hidden = batchScope !== 'range';
+        updateBatchEstimate();
+      });
+    });
+
+    document.querySelectorAll('.interval-btn').forEach((b) => {
+      b.addEventListener('click', () => {
+        batchInterval = b.dataset.interval;
+        document.querySelectorAll('.interval-btn').forEach((x) => {
+          x.className = x.dataset.interval === batchInterval
+            ? 'interval-btn px-md py-1.5 rounded-control bg-promo-container border border-promo/50 text-label-xs text-promo font-semibold tabular-nums'
+            : 'interval-btn px-md py-1.5 rounded-control bg-canvas border border-border-subtle text-label-xs text-on-surface-muted hover:text-on-surface tabular-nums';
+        });
+        document.getElementById('custom-interval-wrap').hidden = batchInterval !== 'custom';
+        updateBatchEstimate();
+      });
+    });
+
+    ['range-start', 'range-end', 'custom-interval-val'].forEach((id) => {
+      document.getElementById(id).addEventListener('input', updateBatchEstimate);
+    });
+
+    document.getElementById('btn-extract-batch').addEventListener('click', () => {
+      const { start, step, capped } = updateBatchEstimate();
+      const previewCount = Math.min(12, capped);
+      extractedFrames = Array.from({ length: previewCount }, (_, i) => ({
+        time: fmtTimecode(start + i * step),
+        fmt: currentFormat
+      }));
+      renderFrames();
+      showToast(`Berhasil mengekstrak ${capped} frame (${currentFormat}).`);
+    });
+
+    document.getElementById('btn-clear-frames').addEventListener('click', () => {
+      extractedFrames = [];
+      renderFrames();
+    });
+
+    document.getElementById('btn-download-all-frames').addEventListener('click', () => {
+      showToast(`Mengunduh ${extractedFrames.length} frame (${currentFormat})...`);
+    });
+
+    // Tab 3: Pemisahan Audio & Transkrip
+    document.getElementById('btn-separate-audio').addEventListener('click', () => {
+      document.getElementById('separated-tracks-list').hidden = false;
+      document.getElementById('separate-btn-label').textContent = 'Proses Ulang Audio';
+      showToast('Voice Over & Musik berhasil dipisahkan.');
+    });
+
+    document.querySelectorAll('.tx-source-btn').forEach((b) => {
+      b.addEventListener('click', () => {
+        document.querySelectorAll('.tx-source-btn').forEach((x) => {
+          x.className = x === b
+            ? 'tx-source-btn px-md py-1 rounded-control bg-surface-elevated text-on-surface font-medium text-label-xs'
+            : 'tx-source-btn px-md py-1 rounded-control text-on-surface-muted hover:text-on-surface font-medium text-label-xs';
+        });
+      });
+    });
+
+    document.getElementById('btn-extract-transcript').addEventListener('click', () => {
+      document.getElementById('transcript-empty-state').hidden = true;
+      document.getElementById('transcript-result-card').hidden = false;
+      document.getElementById('transcript-btn-label').textContent = 'Buat Ulang Transkrip';
+      renderTranscript();
+      showToast('Transkrip ucapan berhasil diekstrak.');
+    });
+
+    document.getElementById('btn-copy-tx-full').addEventListener('click', () => {
+      const txt = currentPreset.segments.map(([t, s]) => `[${t}] ${s}`).join('\n');
+      navigator.clipboard?.writeText(txt);
+      showToast('Transkrip lengkap dengan timestamp disalin.');
+    });
+
+    document.getElementById('btn-copy-tx-plain').addEventListener('click', () => {
+      const txt = currentPreset.segments.map(([, s]) => s).join(' ');
+      navigator.clipboard?.writeText(txt);
+      showToast('Teks transkrip disalin.');
+    });
+
+    document.addEventListener('click', (e) => {
+      const dl = e.target.closest('.download-btn');
+      if (dl) showToast(`Mengunduh ${dl.dataset.download}...`);
+
+      const cp = e.target.closest('.copy-btn');
+      if (cp) {
+        const target = document.getElementById(cp.dataset.copyTarget);
+        if (target) navigator.clipboard?.writeText(target.textContent.trim());
+        showToast('Caption disalin ke clipboard.');
+      }
+
+      const jump = e.target.closest('.tx-jump-btn');
+      if (jump) {
+        const [m, s] = jump.dataset.jump.split(':').map(Number);
+        currentSec = (m * 60) + s;
+        syncTimeUI();
+        showToast(`Melompat ke ${jump.dataset.jump}`);
+      }
+
+      const mini = e.target.closest('.audio-mini-play');
+      if (mini) {
+        const playing = mini.textContent === '❚❚';
+        document.querySelectorAll('.audio-mini-play').forEach((p) => { p.textContent = '▶'; });
+        mini.textContent = playing ? '▶' : '❚❚';
+      }
+    });
+
+    // Init
+    loadPreset('gamis');
+    syncTimeUI();
+  </script>
+
+
+</body></html>

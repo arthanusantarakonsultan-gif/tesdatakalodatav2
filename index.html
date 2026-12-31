@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="id" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LarisData — Platform Riset Produk Laris &amp; Konten Trending TikTok Shop Indonesia</title>
+    <meta
+      name="description"
+      content="LarisData adalah platform riset produk laris, analisis konten video viral, komisi affiliate tertinggi, dan volume keyword TikTok Shop Indonesia."
+    />
+    <meta property="og:title" content="LarisData — Riset Produk Laris &amp; Konten Trending TikTok Shop" />
+    <meta
+      property="og:description"
+      content="Temukan produk paling laris, video viral, komisi affiliate tertinggi, dan volume keyword TikTok Shop Indonesia dalam satu ruang kerja cepat."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      try {
+        var t = window.localStorage.getItem('larisdata_theme');
+        var root = document.documentElement;
+        if (t === 'light') {
+          root.classList.remove('dark');
+          root.setAttribute('data-theme', 'light');
+          root.style.colorScheme = 'light';
+        } else {
+          root.classList.add('dark');
+          root.setAttribute('data-theme', 'dark');
+          root.style.colorScheme = 'dark';
+        }
+      } catch (e) {}
+    </script>
+  </head>
+  <body class="bg-canvas text-on-canvas font-body antialiased selection:bg-promo-container selection:text-promo">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
